@@ -5,8 +5,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>GlucoSentinel</title>
 <meta name="claude:search" content="A continuous glucose monitoring (CGM) tool with four views. One patient: load a CGM export for a low-glucose forecast, clinic brief, time-in-range report and daily profile. My clinic: load many files to see who to look at first. Quick check: type two readings 15 minutes apart for the risk of a low, with a printable card. Evidence: trial results quoted word for word and combined after human review. Opens on synthetic demo data. Resembles an AGP report joined to a clinic worklist.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#0e0e0e);--ink:light-dark(#111,#f1f1f1);--mute:light-dark(#5d5d5d,#a4a4a4);--line:light-dark(#e3e3e3,#2a2a2a);--soft:light-dark(#f4f4f4,#171717);
 --vlow:#a3001b;--low:#e4002b;--ok:light-dark(#1f7a4a,#3fbf7a);--high:#f0a400;--vhigh:#c46a00}
@@ -17,21 +15,21 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,syste
 header.wrap{border-top:10px solid var(--ink);padding-top:18px;padding-bottom:4px}.top{display:flex;flex-wrap:wrap;gap:8px 32px;align-items:center;justify-content:space-between}
 nav{display:flex;overflow-x:auto;border-bottom:3px solid var(--ink);max-width:100%}nav a{flex:none;font-weight:700;text-decoration:none;padding:0 14px;min-height:44px;display:flex;align-items:center}nav a[aria-current]{background:var(--ink);color:var(--bg)}nav a:focus-visible{outline:3px solid var(--low);outline-offset:-3px}
 #v-clinic>section:first-child,#v-check>section:first-child,#v-research>section:first-child{border-top:0}
-#list{list-style:none;margin:0;padding:0;counter-reset:n}#list li{counter-increment:n;display:grid;grid-template-columns:34px minmax(0,1.1fr) minmax(0,1.5fr) minmax(0,1.4fr) auto;gap:4px 18px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}#list li::before{content:counter(n);font:800 24px/1 Archivo;font-variant-numeric:tabular-nums}
+#list{list-style:none;margin:0;padding:0;counter-reset:n}#list li{counter-increment:n;display:grid;grid-template-columns:34px minmax(0,1.1fr) minmax(0,1.5fr) minmax(0,1.4fr) auto;gap:4px 18px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}#list li::before{content:counter(n);font:800 24px/1 Archivo,system-ui,sans-serif;font-variant-numeric:tabular-nums}
 #list b{overflow-wrap:anywhere}#list .mini{display:flex;height:26px;background:var(--soft)}#list .mini i{display:block;height:100%}#list .g{padding-top:26px;border-top:3px solid var(--ink)}
 @media(max-width:760px){#list li{grid-template-columns:30px minmax(0,1fr) auto}#list .why,#list .mini{grid-column:2/-1}#list button{grid-column:3;grid-row:1}}
 @media(max-width:480px){nav{width:100%;justify-content:space-between}nav a{padding:0 7px;font-size:14px}}
-.quick{display:flex;flex-wrap:wrap;gap:16px;margin:16px 0}.quick label{font-weight:700;display:grid;gap:4px;flex:1 1 130px;max-width:220px}.quick input[type=text],.quick select{min-width:0;width:100%;height:64px;font:800 34px Archivo;font-variant-numeric:tabular-nums}.quick select{font:600 18px Archivo}
+.quick{display:flex;flex-wrap:wrap;gap:16px;margin:16px 0}.quick label{font-weight:700;display:grid;gap:4px;flex:1 1 130px;max-width:220px}.quick input[type=text],.quick select{min-width:0;width:100%;height:64px;font:800 34px Archivo,system-ui,sans-serif;font-variant-numeric:tabular-nums}.quick select{font:600 18px Archivo,system-ui,sans-serif}
 #qout{max-width:700px}.pocket{border:3px solid var(--ink);padding:18px 22px;max-width:480px}.pocket ol{font-size:19px;padding-left:24px;margin:10px 0}.pocket li{margin:6px 0}.pocket .eg{background:var(--soft);padding:10px 12px;font-variant-numeric:tabular-nums}
-h1{font:800 clamp(28px,4vw,40px)/1.05 Archivo;font-stretch:112%;margin:0}
+h1{font:800 clamp(28px,4vw,40px)/1.05 Archivo,system-ui,sans-serif;font-stretch:112%;margin:0}
 #warngrid td.here{outline:3px solid var(--ink);outline-offset:-3px;font-weight:700}
-h3.vd{font:800 24px/1.15 Archivo;margin:2px 0 4px}
+h3.vd{font:800 24px/1.15 Archivo,system-ui,sans-serif;margin:2px 0 4px}
 a{color:inherit;text-underline-offset:3px}
-h2{font:800 26px/1.1 Archivo;font-stretch:112%;margin:0 0 6px}
+h2{font:800 26px/1.1 Archivo,system-ui,sans-serif;font-stretch:112%;margin:0 0 6px}
 p{margin:.3em 0;max-width:70ch}.mute{color:var(--mute)}.small{font-size:13px}
 section{padding:28px 0;border-top:3px solid var(--ink)}
 .bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:14px 0}
-button,select,label.file{font:600 16px Archivo;min-height:44px;padding:0 16px;border:2px solid var(--ink);background:var(--bg);color:var(--ink);border-radius:0;cursor:pointer;display:inline-flex;align-items:center}
+button,select,label.file{font:600 16px Archivo,system-ui,sans-serif;min-height:44px;padding:0 16px;border:2px solid var(--ink);background:var(--bg);color:var(--ink);border-radius:0;cursor:pointer;display:inline-flex;align-items:center}
 button.pri{background:var(--ink);color:var(--bg)}
 button:disabled{opacity:.4;cursor:not-allowed}
 button:focus-visible,select:focus-visible,label.file:focus-within{outline:3px solid var(--low);outline-offset:2px}
@@ -41,13 +39,13 @@ input[type=file]{position:absolute;opacity:0;width:1px}
 #chart{width:100%;height:340px;display:block}
 .alert{padding:18px;border:3px solid var(--ok);display:flex;flex-direction:column;gap:6px}
 .alert.on{border-color:var(--low);background:color-mix(in srgb,var(--low) 10%,transparent)}
-.alert b{font:800 22px/1.15 Archivo}
-.big{font:800 64px/1 Archivo;font-stretch:112%;font-variant-numeric:tabular-nums}
+.alert b{font:800 22px/1.15 Archivo,system-ui,sans-serif}
+.big{font:800 64px/1 Archivo,system-ui,sans-serif;font-stretch:112%;font-variant-numeric:tabular-nums}
 .figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:0;border-left:1px solid var(--line)}
 .figs div{padding:10px 16px;border-right:1px solid var(--line)}
-.figs strong{display:block;font:800 40px/1.1 Archivo;font-variant-numeric:tabular-nums}
+.figs strong{display:block;font:800 40px/1.1 Archivo,system-ui,sans-serif;font-variant-numeric:tabular-nums}
 .stack{display:flex;height:44px;margin:12px 0 6px}
-.stack span{display:flex;align-items:center;justify-content:center;color:#fff;font:700 13px Archivo;overflow:hidden;white-space:nowrap}
+.stack span{display:flex;align-items:center;justify-content:center;color:#fff;font:700 13px Archivo,system-ui,sans-serif;overflow:hidden;white-space:nowrap}
 .rows{display:grid;gap:2px;margin-top:12px}
 .row{display:grid;grid-template-columns:minmax(0,1.6fr) 80px 120px 70px;gap:10px;padding:8px 0;border-bottom:1px solid var(--line);align-items:center;font-variant-numeric:tabular-nums}
 .row .v{text-align:right;font-weight:700}.pass{color:var(--ok);font-weight:700}.fail{color:var(--low);font-weight:700}
@@ -67,11 +65,11 @@ details{margin-top:12px}summary{cursor:pointer;font-weight:700;min-height:44px;d
 pre{overflow-x:auto;background:var(--soft);padding:12px}
 .llm{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px;margin-top:14px}
 .card{border-top:4px solid var(--ink);padding-top:10px}
-.card pre{white-space:pre-wrap;background:none;padding:0;font:15px/1.55 Archivo}
+.card pre{white-space:pre-wrap;background:none;padding:0;font:15px/1.55 Archivo,system-ui,sans-serif}
 mark{background:color-mix(in srgb,var(--low) 25%,transparent);color:inherit;outline:1px solid var(--low)}
 #mon{width:100%;height:90px;display:block;margin-top:6px}
-.tag{display:inline-block;font:700 13px Archivo;padding:2px 8px;margin:4px 6px 4px 0;border:2px solid currentColor}
-input[type=text]{font:16px Archivo;min-height:44px;padding:0 12px;border:2px solid var(--ink);background:var(--bg);color:var(--ink);min-width:min(420px,100%)}
+.tag{display:inline-block;font:700 13px Archivo,system-ui,sans-serif;padding:2px 8px;margin:4px 6px 4px 0;border:2px solid currentColor}
+input[type=text]{font:16px Archivo,system-ui,sans-serif;min-height:44px;padding:0 12px;border:2px solid var(--ink);background:var(--bg);color:var(--ink);min-width:min(420px,100%)}
 input[type=text]:focus-visible{outline:3px solid var(--low);outline-offset:2px}
 [hidden]{display:none!important}
 .seg{display:inline-flex}.seg button{padding:0 10px;font-size:14px}.seg button+button{border-left:0}.seg button[aria-pressed=true],#evtabs button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
@@ -87,14 +85,14 @@ input[type=text]:focus-visible{outline:3px solid var(--low);outline-offset:2px}
 @media(max-width:640px){.fr{grid-template-columns:minmax(0,1fr) auto;gap:0 10px;padding:4px 0}.fr .t{grid-column:1/-1;grid-row:2}.fr.ax .t{grid-row:auto}}
 #gap td,#gap th{text-align:center;padding:4px}#gap td:first-child,#gap th:first-child{text-align:left}#gap button{width:100%;justify-content:center;border:0;background:color-mix(in srgb,var(--ok) var(--a),var(--soft))}#gap button.z{background:none;border:2px dashed var(--low)}
 @media print{.np,nav,footer details,#v-patient>*:not(#brief),#v-check>*:not(#card){display:none!important}#card .pocket,#list .mini i{print-color-adjust:exact;-webkit-print-color-adjust:exact}#list button{display:none}#list li{break-inside:avoid;padding:7px 0;grid-template-columns:34px minmax(0,1fr) minmax(0,1.7fr) minmax(0,1.2fr)}#list .why,#list .mini{grid-column:auto}:root{color-scheme:light}section{border:0}}
-svg text{fill:var(--mute);font:12px Archivo}
+svg text{fill:var(--mute);font:12px Archivo,system-ui,sans-serif}
 @media(prefers-reduced-motion:no-preference){.alert{transition:border-color .3s}}
 </style>
 </head>
 <body>
 <header class="wrap">
   <div class="top"><h1>GlucoSentinel</h1>
-  <nav aria-label="Views"><a href="#patient">One patient</a><a href="#clinic">My clinic</a><a href="#check">Quick check</a><a href="#research">Evidence</a></nav></div>
+  <nav aria-label="Views"><a href="#patient">One patient</a><a href="#clinic">My clinic</a><a href="#check">Quick check</a><a href="#research">Evidence</a></nav><select id="unit" class="np" aria-label="Glucose unit"><option value="mg">mg/dL</option><option value="mmol">mmol/L</option></select></div>
   <p class="small mute np">Research prototype, not a medical device. Files are read in this browser and never uploaded.</p>
 </header>
 
@@ -103,6 +101,8 @@ svg text{fill:var(--mute);font:12px Archivo}
   <div class="bar np">
     <label class="file" for="file">Load CGM file<input type="file" id="file" accept=".csv,.txt,.xml"></label>
     <button id="demo" type="button">Demo data</button>
+    <select id="period" aria-label="Period of the report"><option value="14">Last 14 days</option><option value="30">Last 30 days</option><option value="90">Last 90 days</option><option value="0">Whole file</option></select>
+    <select id="ptfor" aria-label="Targets"><option value="0">Targets for most adults</option><option value="1">Targets for older or high-risk adults</option></select>
     <a href="#clinic" id="back" hidden>Back to the clinic list</a>
     <span id="src" class="small mute" role="status"></span>
   </div>
@@ -114,6 +114,7 @@ svg text{fill:var(--mute);font:12px Archivo}
       <span id="range" class="mute"></span>
       <b id="verdict">Load data to start</b>
       <span id="why" class="small"></span>
+      <span id="asof" class="small mute"></span>
     </div>
   </div>
   <details class="np"><summary>Forecast settings</summary><div class="bar">
@@ -153,16 +154,17 @@ svg text{fill:var(--mute);font:12px Archivo}
 
   <section>
     <h2 id="headline">Consensus CGM report</h2>
-    <p class="mute small" id="period"></p>
+    <p class="mute small" id="perioddates"></p>
     <div class="stack" id="tirbar"></div>
+    <div id="change"></div>
     <div class="figs" id="figs"></div>
     <div class="rows" id="targets"></div>
-    <p class="small mute">Targets: International Consensus on Time in Range (Battelino et al., Diabetes Care 2019). For older or high-risk adults the consensus uses TIR &gt;50% and time below 70 &lt;1%. GRI: Klonoff et al., 2023.</p>
+    <p class="small mute">Targets: International Consensus on Time in Range (Battelino et al., Diabetes Care 2019). Older or high-risk adults have their own targets; choose them at the top. Pregnancy has a different range, which this report does not use. GRI: Klonoff et al., 2023.</p>
   </section>
 
   <section>
     <h2>Ambulatory glucose profile</h2>
-    <p class="mute small">Median (line), 25–75th (dark band) and 5–95th percentile (light band) by time of day; target range 70–180 shaded.</p>
+    <p class="mute small">Median (line), 25–75th (dark band) and 5–95th percentile (light band) by time of day; target range {70}–{180} {u} shaded.</p>
     <svg id="agp" role="img" aria-label="Ambulatory glucose profile"></svg>
   </section>
 
@@ -170,6 +172,7 @@ svg text{fill:var(--mute);font:12px Archivo}
     <h2>Hypoglycaemia events</h2>
     <p class="mute small">≥15 min below threshold; an event ends after ≥15 min at or above it.</p>
     <div class="scroll"><table><thead><tr><th>Start</th><th>Duration</th><th>Nadir</th><th>Level</th></tr></thead><tbody id="ev"></tbody></table></div>
+    <p class="small mute" id="evmore"></p>
   </section>
 
   <section class="two">
@@ -196,14 +199,14 @@ svg text{fill:var(--mute);font:12px Archivo}
     </div>
     <div>
       <h2>Why this forecast</h2>
-      <p class="mute small">How much the forecast moves (mg/dL) when each input is replaced by its typical value. Exact for the linear model, an approximation for the network.</p>
+      <p class="mute small">How much the forecast moves ({u}) when each input is replaced by its typical value. Exact for the linear model, an approximation for the network.</p>
       <div id="contrib"></div>
     </div>
   </section>
 
   <section>
     <h2>AI interpretation</h2>
-    <p class="mute small">Built-in rules write a summary offline, with no language model. A language model, through the local server, can write one instead; every number comes from the computed metrics above. Each number is checked against them and treatment advice is flagged. Only the aggregate summary below is sent, never raw readings.</p>
+    <p class="mute small">Built-in rules write a summary offline, with no language model. A language model, through the local server, can write one instead; every number comes from the computed metrics above. Each number is checked against them and treatment advice is flagged; a correct number attached to the wrong measure would still pass, so read it. Only the aggregate summary below is sent, never raw readings.</p>
     <div class="bar">
       <select id="prov" aria-label="Interpretation source"><option value="rules">Built-in rules (no LLM, offline)</option><option value="claude">Claude (Anthropic)</option><option value="openai">GPT (OpenAI)</option><option value="gemini">Gemini (Google)</option><option value="all">Compare all three</option></select>
       <button class="pri" id="narr" type="button">Write interpretation</button>
@@ -217,7 +220,7 @@ svg text{fill:var(--mute);font:12px Archivo}
 <div id="v-clinic" hidden>
   <section>
     <h2 id="listtitle">Who to look at first</h2>
-    <p id="listline">Choose one CGM file per patient. The list puts serious lows first.</p>
+    <p id="listline">Choose one CGM file per patient. The list uses the last 14 days of each and puts serious lows first.</p>
     <div class="bar np">
       <label class="file" for="clinicfiles">Choose patient files<input type="file" id="clinicfiles" accept=".csv,.txt,.xml" multiple></label>
       <button id="democlinic" type="button">Demo clinic</button>
@@ -230,10 +233,10 @@ svg text{fill:var(--mute);font:12px Archivo}
     <div class="bar np"><button data-print="clinic" type="button">Print list</button><button id="listcsv" type="button">Export CSV</button><span class="small mute">Patients are named by their file name. Nothing is stored.</span></div>
     <details class="np"><summary>How well this order works, and what it misses</summary>
       <p class="small">Tested on 1,296 people from 7 type 1 diabetes cohorts (DiaData). Each cohort was ranked on days 1–14. The table shows how much of the trouble in days 15–28 fell to the first fifth of the list. A random order would give 20%.</p>
-      <div class="scroll"><table><thead><tr><th>Order</th><th>Events below 54 in the next two weeks (95% CI)</th><th>Time above 250 in the next two weeks (95% CI)</th></tr></thead><tbody id="triagerows"></tbody></table></div>
+      <div class="scroll"><table><thead><tr><th>Order</th><th>Events below {54} in the next two weeks (95% CI)</th><th>Time above {250} in the next two weeks (95% CI)</th></tr></thead><tbody id="triagerows"></tbody></table></div>
       <ul class="small"><li><b>No single order finds both.</b> Lows first misses most highs, and highs first misses most lows. Use both.</li>
         <li><b>The first fifth is not everyone.</b> More than half of the serious events happened to people further down.</li>
-        <li><b>A flag is not a forecast.</b> Of 522 people with a “time below 54” flag, 49% were again at 1% or more in the next two weeks.</li>
+        <li><b>A flag is not a forecast.</b> Of 526 people with a “time below {54}” flag, 49% were again at 1% or more in the next two weeks.</li>
         <li>The limits are consensus targets (Battelino et al., Diabetes Care 2019). The lows-first order is a design choice, fixed before this test. The highs-first order was added after seeing its first result. Not tested in type 2 diabetes, pregnancy or hospital care, and not shown to improve outcomes. Pregnancy has its own targets, which this list does not use.</li>
         <li>Stanford’s clinic uses a similar list; it was linked to less review time per patient (<a href="https://doi.org/10.1111/pedi.13256" target="_blank" rel="noopener">Ferstad et al., 2021</a>).</li></ul>
     </details>
@@ -260,20 +263,20 @@ svg text{fill:var(--mute);font:12px Archivo}
   <section class="np">
     <h2>How often a low followed</h2>
     <div class="scroll"><table id="warngrid"></table></div>
-    <p class="small mute">Share of 15-minute checks followed by a reading below 70 mg/dL (3.9 mmol/L) within 30 minutes, in 1,702 people with type 1 diabetes. Columns show the change over the last 15 minutes. The outlined cell matches the two readings above; it averages its whole band, so it can differ from the figure in the box. The box turns red at a risk of 10% or more, or when the same change again would end below 70.</p>
+    <p class="small mute">Share of 15-minute checks followed by a reading below {70} {u} within 30 minutes, in 1,702 people with type 1 diabetes. Columns show the change over the last 15 minutes. The outlined cell matches the two readings above; it averages its whole band, so it can differ from the figure in the box. The box turns red at a risk of 10% or more, or when the same change again would end below {70}.</p>
     <details class="np"><summary>How well this works, and where it does not</summary>
       <p class="small">Each of 11 cohorts was predicted by models trained only on the others (1,702 people, 47,658 patient-days, 34,401 lows; DiaData, CC BY-NC 4.0). Averages with 95% confidence intervals.</p>
       <div class="scroll"><table><thead><tr><th>Alarm</th><th>Lows caught</th><th>False alerts per 24 h</th></tr></thead><tbody>
-        <tr><td>Glucose below 80 now</td><td>70% (63–77)</td><td>0.92 (0.80–1.03)</td></tr>
-        <tr><td>Below 70 if the last 15-min fall repeats</td><td>79% (76–81)</td><td>0.76 (0.55–0.97)</td></tr>
-        <tr><td>Two-number risk, at the false alerts of the 80 alarm</td><td>86%</td><td>same as the 80 alarm</td></tr>
-        <tr><td>Neural network, at the false alerts of the 80 alarm</td><td>86%</td><td>same as the 80 alarm</td></tr>
-        <tr><td>Larger neural network on 5-minute readings</td><td>90%</td><td>same as the 80 alarm</td></tr></tbody></table></div>
+        <tr><td>Glucose below {80} now</td><td>70% (63–77)</td><td>0.92 (0.80–1.03)</td></tr>
+        <tr><td>Below {70} if the last 15-min fall repeats</td><td>79% (76–81)</td><td>0.76 (0.55–0.97)</td></tr>
+        <tr><td>Two-number risk, at the false alerts of the {80} alarm</td><td>86%</td><td>same as the {80} alarm</td></tr>
+        <tr><td>Neural network, at the false alerts of the {80} alarm</td><td>86%</td><td>same as the {80} alarm</td></tr>
+        <tr><td>Larger neural network on 5-minute readings</td><td>90%</td><td>same as the {80} alarm</td></tr></tbody></table></div>
       <ul class="small"><li><b>Found after looking at the data.</b> The planned test compared other models; the two-number version came later and still has to be confirmed on data nobody has opened.</li>
         <li><b>Type 2 diabetes:</b> the risk figures were about 3 times too high in 97 Shanghai patients. Do not read them for type 2.</li>
-        <li><b>The gain depends on the alarm setting:</b> at equal false alerts, the two-number risk caught 22 points more lows than an alarm at 75, 16 more than one at 80, 5 more than one at 90 and 2 more than one at 100.</li>
+        <li><b>The gain depends on the alarm setting:</b> at equal false alerts, the two-number risk caught 22 points more lows than an alarm at {75}, 16 more than one at {80}, 5 more than one at {90} and 2 more than one at {100}.</li>
         <li><b>A larger neural network does slightly better:</b> with 5-minute readings it caught 3 points more lows than the two-number risk (1 to 5).</li>
-        <li><b>Night:</b> between midnight and 6 am the falling-glucose alarm caught no more lows than the 80 alarm at the same number of false alerts.</li>
+        <li><b>Night:</b> between midnight and 6 am the falling-glucose alarm caught no more lows than the {80} alarm at the same number of false alerts.</li>
         <li><b>Notice is short:</b> only about 40% of lows were flagged 30 minutes ahead or more.</li>
         <li><b>A new clinic can differ:</b> observed lows may be 0.73 to 1.38 times the expected number. Treatment matters: in the closed-loop trial this ratio fell from 0.97 in week 1 to 0.74 in week 6.</li></ul>
     </details>
@@ -281,9 +284,9 @@ svg text{fill:var(--mute);font:12px Archivo}
   <section id="card">
     <h2>Pocket card</h2>
     <div class="pocket"><h3 class="vd">Is a low on its way?</h3>
-      <ol><li>Read glucose now, and the value 15 minutes ago.</li><li>If it fell, take the same fall off again.</li><li>Below <span class="u70">70 mg/dL</span>? Check with a fingerstick or your CGM.</li></ol>
+      <ol><li>Read glucose now, and the value 15 minutes ago.</li><li>If it fell, take the same fall off again.</li><li>Below {70} {u}? Check with a fingerstick or your CGM.</li></ol>
       <p class="eg" id="qeg"></p>
-      <p class="small">Type 1 diabetes only. In past recordings this caught 79% of lows, with about 3 false alerts every 4 days, and it was no better than a plain 80 mg/dL alarm at night. Research version, still to be confirmed. It does not replace your CGM’s alarms.</p></div>
+      <p class="small">Type 1 diabetes only. In past recordings this caught 79% of lows, with about 3 false alerts every 4 days, and it was no better than a plain {80} {u} alarm at night. Research version, still to be confirmed. It does not replace your CGM’s alarms.</p></div>
     <div class="bar np"><button data-print="card" type="button">Print card</button></div>
   </section>
 </div>
@@ -335,7 +338,7 @@ svg text{fill:var(--mute);font:12px Archivo}
   <p class="mute">Data stays in this browser: files are read locally and never uploaded. Demo data is synthetic, generated by a seeded simulator.</p>
   <details><summary>File formats</summary><pre>time,glucose
 2026-11-01T00:00:00,142
-2026-11-01T00:05:00,139</pre><p>CSV exports laid out like Dexcom Clarity, LibreView, Glooko or CareLink, or any file with a time column and a glucose column. “Low” and “High” readings are kept as 39 and 401 mg/dL. mmol/L is detected and converted. Regular readings (5-minute, or 15-minute as from FreeStyle Libre; the interval is detected) are needed for the forecaster: at least 300 forecast windows, about 1.5 days at 5 minutes or 4 days at 15 minutes. OhioT1DM <code>*-ws-*.xml</code> files are also read (glucose_level only).</p></details>
+2026-11-01T00:05:00,139</pre><p>The report covers the last 14 days unless you choose another period. CSV exports laid out like Dexcom Clarity, LibreView, Glooko or CareLink, or any file with a time column and a glucose column. “Low” and “High” readings are kept as 39 and 401 mg/dL. mmol/L is detected and converted. Regular readings (5-minute, or 15-minute as from FreeStyle Libre; the interval is detected) are needed for the forecaster: at least 300 forecast windows, about 1.5 days at 5 minutes or 4 days at 15 minutes. OhioT1DM <code>*-ws-*.xml</code> files are also read (glucose_level only).</p></details>
 </footer>
 
 <script>/* GlucoSentinel core — CGM consensus metrics + conformal glucose forecaster.
@@ -354,7 +357,9 @@ svg text{fill:var(--mute);font:12px Archivo}
 
   // CSV with a time column and a glucose column (mg/dL or mmol/L, auto-detected).
   /* Plain time,glucose files and the CSV layouts of Dexcom Clarity, LibreView, Glooko and CareLink. The header may follow title rows.
-     "Low"/"High" (outside the sensor's range) are kept as 39/401: dropping them would hide the deepest lows. Fingerstick rows are skipped. */
+     "Low"/"High", "<40"/">400" (outside the sensor's range) are kept as 39/401: dropping them would hide the deepest lows. Fingerstick rows are skipped.
+     Readings closer together than a sensor makes them (two receivers, 1-minute data, the repeated hour when clocks go back) are thinned:
+     counted twice, they inflate wear and time in range. */
   function parseCSV(text) {
     const lines = text.replace(/^\uFEFF/, '').trim().split(/\r?\n/), T = /time|date/, G = /glucose|sgv|value|\bbg\b/;
     const cut = (l, d) => { const c = []; let v = '', q = false; for (const ch of l) { if (ch === '"') q = !q; else if (ch === d && !q) { c.push(v.trim()); v = ''; } else v += ch; } c.push(v.trim()); return c; };
@@ -371,13 +376,19 @@ svg text{fill:var(--mute);font:12px Archivo}
     const read = dayFirst => { let bad = 0, a = Infinity, b = -Infinity; const t = raw.map(r => { const v = at(r[0], dayFirst); isFinite(v) ? (a = Math.min(a, v), b = Math.max(b, v)) : bad++; return v; }); return { t, bad, span: b - a }; };
     let D = read(false); if (raw.length && P.test(raw[0][0])) { const E = read(true); if (E.bad < D.bad || (E.bad === D.bad && E.span < D.span)) D = E; }
     const out = [];
-    raw.forEach(([, v, e], i) => { if (egv && e !== 'EGV') return; const lim = /^lo(w)?$/i.test(v) ? 39 : /^hi(gh)?$/i.test(v) ? 401 : 0, g = lim || parseFloat(v.replace(',', '.')); if (isFinite(D.t[i]) && g > 0) out.push({ t: D.t[i], g, lim }); });
+    raw.forEach(([, v, e], i) => { if (egv && e !== 'EGV') return; const lim = /^(lo(w)?$|<)/i.test(v) ? 39 : /^(hi(gh)?$|>)/i.test(v) ? 401 : 0, g = lim || parseFloat(v.replace(',', '.')); if (isFinite(D.t[i]) && g > 0) out.push({ t: D.t[i], g, lim }); });
     out.sort((a, b) => a.t - b.t);
     const num = out.filter(r => !r.lim), unit = num.length && quantile(num.map(r => r.g), 0.5) < 30 ? 'mmol/L' : 'mg/dL';
     for (const r of out) { if (unit === 'mmol/L' && !r.lim) r.g *= MMOL; delete r.lim; }
-    out.unit = unit;
-    return out;
+    const kept = thin(out); kept.unit = unit;
+    return kept;
   }
+  function thin(rs) {
+    const d = rs.slice(1, 4001).map((r, i) => r.t - rs[i].t).filter(x => x > 0), min = (d.length && quantile(d, 0.5) < 4 * MIN ? 4.5 : 2.5) * MIN;
+    let last = -Infinity; return rs.filter(r => r.t - last >= min && (last = r.t, true));
+  }
+  // The most recent `days` of a record, ending at its last reading. `skip` steps back that many days first.
+  const recent = (rs, days, skip = 0) => { if (!rs.length) return rs; const e = rs[rs.length - 1].t - skip * 1440 * MIN; return rs.filter(r => r.t > e - days * 1440 * MIN && r.t <= e); };
 
   // OhioT1DM XML (Marling & Bunescu 2020): <glucose_level><event ts="DD-MM-YYYY HH:MM:SS" value="mg/dL"/>
   function parseOhioXML(text) {
@@ -417,10 +428,10 @@ svg text{fill:var(--mute);font:12px Archivo}
   }
 
   // International Consensus on Time in Range (Battelino, Diabetes Care 2019) + GRI (Klonoff 2023).
-  // Sampling interval in minutes (median gap, rounded to 5): 5 for Dexcom/Medtronic, 15 for FreeStyle Libre.
+  // Sampling interval in minutes (median gap; near a multiple of 5 it is that multiple): 5 for Dexcom/Medtronic, 15 for FreeStyle Libre.
   function inferStep(rs) {
     const d = []; for (let i = 1; i < Math.min(rs.length, 2000); i++) d.push((rs[i].t - rs[i - 1].t) / MIN);
-    return Math.max(1, Math.round(quantile(d, 0.5) / 5) * 5 || 5);
+    const m = quantile(d, 0.5), r5 = Math.round(m / 5) * 5; return !(m > 0) ? 5 : Math.abs(m - r5) <= 0.75 ? r5 : Math.max(1, Math.round(m));
   }
 
   function metrics(rs, step = inferStep(rs)) {
@@ -428,36 +439,42 @@ svg text{fill:var(--mute);font:12px Archivo}
     if (n < 2) return null;
     const mean = sum(g) / n;
     const sd = Math.sqrt(sum(g.map(x => (x - mean) ** 2)) / (n - 1));
-    const pct = f => 100 * g.filter(f).length / n;
+    // Ranges use whole mg/dL: 10.0 mmol/L is 180.2 and belongs in range, 13.9 is 250.4 and is not above 250. Rounding the readings themselves would cost the forecaster accuracy.
+    const w = g.map(Math.round), pct = f => 100 * w.filter(f).length / n;
     const vlow = pct(x => x < 54), low = pct(x => x >= 54 && x < 70), tir = pct(x => x >= 70 && x <= 180),
       high = pct(x => x > 180 && x <= 250), vhigh = pct(x => x > 250);
     const spanMin = (rs[n - 1].t - rs[0].t) / MIN + step;
     const hypoC = vlow + 0.8 * low, hyperC = vhigh + 0.5 * high, gri = Math.min(100, 3 * hypoC + 1.6 * hyperC);
     return {
-      n, days: spanMin / 1440, wear: Math.min(100, 100 * n * step / spanMin),
+      n, step, days: spanMin / 1440, wear: Math.min(100, 100 * n * step / spanMin),
       mean, sd, cv: 100 * sd / mean, gmi: 3.31 + 0.02392 * mean,
       vlow, low, tir, high, vhigh, hypoC, hyperC, gri, griZone: 'ABCDE'[Math.min(4, Math.floor(gri / 20))],
       l1: events(rs, 70, step), l2: events(rs, 54, step)
     };
   }
 
-  // Consensus targets for most adults with T1D/T2D (older / high-risk: tbr70 <1%, tir >50%).
+  // {70} marks a glucose value, so the page can show it in mg/dL or mmol/L.
+  const say = (s, mmol = false) => s.replace(/\{(\d+)\}/g, (_, v) => (mmol ? (v / MMOL).toFixed(1) : v));
+  const enough = M => M.days >= 13.5 && M.wear >= 70, prolonged = M => M.l2.filter(e => e.end - e.start + (M.step || 0) * MIN >= 120 * MIN).length;
+  // Consensus targets for most adults with T1D/T2D. The consensus gives older or high-risk adults their own limits and none for time above 180.
+  const LIMITS = strict => (strict ? { tbr: 1, vlow: 1, vhigh: 10, tir: 50 } : { tbr: 4, vlow: 1, vhigh: 5, tir: 70 });
+  const targets = strict => { const L = LIMITS(strict); return TARGETS.filter(t => !strict || t.k !== 'tar').map(t => (strict && L[t.k] ? { ...t, goal: `${t.k === 'tir' ? '>' : '<'}${L[t.k]}%`, ok: m => (t.k === 'tir' ? m.tir > L.tir : (t.v ? t.v(m) : m[t.k]) < L[t.k]) } : t)); };
   const TARGETS = [
-    { k: 'tir', label: 'Time in range 70–180', ok: m => m.tir > 70, goal: '>70%' },
-    { k: 'tbr', label: 'Time below 70', ok: m => m.vlow + m.low < 4, goal: '<4%', v: m => m.vlow + m.low },
-    { k: 'vlow', label: 'Time below 54', ok: m => m.vlow < 1, goal: '<1%' },
-    { k: 'tar', label: 'Time above 180', ok: m => m.high + m.vhigh < 25, goal: '<25%', v: m => m.high + m.vhigh },
-    { k: 'vhigh', label: 'Time above 250', ok: m => m.vhigh < 5, goal: '<5%' },
+    { k: 'tir', label: 'Time in range {70}–{180}', ok: m => m.tir > 70, goal: '>70%' },
+    { k: 'tbr', label: 'Time below {70}', ok: m => m.vlow + m.low < 4, goal: '<4%', v: m => m.vlow + m.low },
+    { k: 'vlow', label: 'Time below {54}', ok: m => m.vlow < 1, goal: '<1%' },
+    { k: 'tar', label: 'Time above {180}', ok: m => m.high + m.vhigh < 25, goal: '<25%', v: m => m.high + m.vhigh },
+    { k: 'vhigh', label: 'Time above {250}', ok: m => m.vhigh < 5, goal: '<5%' },
     { k: 'cv', label: 'Glycaemic variability (CV)', ok: m => m.cv <= 36, goal: '≤36%' },
-    { k: 'wear', label: 'Sensor wear', ok: m => m.wear >= 70 && m.days >= 14, goal: '≥70% over 14 d' }
+    { k: 'wear', label: 'Sensor wear', ok: enough, goal: '≥70% over 14 d' }
   ];
 
   /* Clinic list: who to look at first. Limits are the consensus targets (Battelino 2019), for most adults or for older/high-risk adults;
      2 h or more below 54 is the consensus "prolonged" event. The order (lows, highs, missing data, the rest) is a design choice, fixed before
      scripts/triage.js was run. Short records keep a low or high flag; without one they are "cannot judge", never "on target". */
-  const GROUPS = { serious: 'Time below 54', low: 'Time below 70', high: 'Time above 250', short: 'Not enough data', tir: 'Time in range', ok: 'Targets met' };
+  const GROUPS = { serious: 'Time below {54}', low: 'Time below {70}', high: 'Time above {250}', short: 'Not enough data', tir: 'Time in range', ok: 'Targets met' };
   function triage(M, strict = false) {
-    const L = strict ? { tbr: 1, vhigh: 10, tir: 50 } : { tbr: 4, vhigh: 5, tir: 70 }, tbr = M.vlow + M.low, long = M.l2.filter(e => e.end - e.start >= 120 * MIN).length, short = M.days < 13.5 || M.wear < 70;
+    const L = LIMITS(strict), tbr = M.vlow + M.low, long = prolonged(M), short = !enough(M);
     const hit = { serious: M.vlow >= 1 || long > 0, low: tbr >= L.tbr, high: M.vhigh >= L.vhigh, short, tir: M.tir <= L.tir, ok: true };
     const group = Object.keys(GROUPS).find(k => hit[k]), key = { serious: M.vlow, low: tbr, high: M.vhigh, short: -M.wear, tir: -M.tir, ok: -M.tir }[group];
     return { group, key, short, long, tbr, vhigh: M.vhigh, hit };
@@ -720,7 +737,7 @@ svg text{fill:var(--mute);font:12px Archivo}
     const fx = f(x), yh = rs[i].g + fx, qi = model.mondrian ? model.qG[band(rs[i].g)] : q;
     const occl = ks => { const z = x.slice(); ks.forEach(k => { z[k] = model.means[k]; }); return fx - f(z); };
     return {
-      t: rs[i].t + model.horizon * MIN, now: rs[i].g, yhat: yh, lo: yh - qi, hi: yh + qi, risk: model.risk(rs[i].g, fx),
+      t: rs[i].t + model.horizon * MIN, now: rs[i].g, low: rs[i].g < 70, yhat: yh, lo: yh - qi, hi: yh + qi, risk: model.risk(rs[i].g, fx),
       alert: model.alert === 'interval' ? yh - qi < 70 : model.risk(rs[i].g, fx) >= model.alert,
       band: BANDS[band(rs[i].g)], clamped: Math.abs(model.predict(x)) > lim,
       contrib: [{ f: 'Current level', v: occl([1]) }, ...Array.from({ length: lags }, (_, k) => ({ f: `Change over ${(k + 1) * step} min`, v: occl([k + 2]) })),
@@ -761,8 +778,8 @@ svg text{fill:var(--mute);font:12px Archivo}
   // ---------- LLM layer: numbers come from code, language from the model, every number is checked ----------
   const r1 = x => Math.round(x * 10) / 10;
   // De-identified, aggregate facts only. No raw readings, timestamps or identifiers leave the device.
-  function llmSummary(M, rs, model) {
-    const P = agp(rs), block = k => P.slice(k * 8, k * 8 + 8);
+  function llmSummary(M, rs, model, strict = false) {
+    const P = agp(rs), L = LIMITS(strict), block = k => P.slice(k * 8, k * 8 + 8);
     const med = (b, j) => r1(quantile(b.map(p => p[j]).filter(isFinite), 0.5));
     return {
       period_days: r1(M.days), sensor_wear_pct: r1(M.wear), mean_mgdl: r1(M.mean), gmi_pct: r1(M.gmi), cv_pct: r1(M.cv),
@@ -770,7 +787,8 @@ svg text{fill:var(--mute);font:12px Archivo}
       tar_above180_pct: r1(M.high + M.vhigh), tar_above250_pct: r1(M.vhigh), gri: r1(M.gri), gri_zone: M.griZone,
       hypo_events_below70: M.l1.length, hypo_events_below54: M.l2.length,
       nocturnal_hypo_events_00_06: M.l1.filter(e => new Date(e.start).getHours() < 6).length,
-      targets_met: Object.fromEntries(TARGETS.map(t => [t.label, t.ok(M)])),
+      targets_for: strict ? 'older or high-risk adults' : 'most adults', target_limits_pct: { tir_above: L.tir, tbr70_below: L.tbr, tbr54_below: L.vlow, tar250_below: L.vhigh },
+      targets_met: Object.fromEntries(targets(strict).map(t => [say(t.label), t.ok(M)])),
       profile_4h_blocks: ['00-04', '04-08', '08-12', '12-16', '16-20', '20-24'].map((w, k) => ({ window: w, median: med(block(k), 2), p5: med(block(k), 0), p95: med(block(k), 4) })),
       forecast_validation: model ? { horizon_min: model.horizon, mae_mgdl: r1(model.test.mae), no_change_mae_mgdl: r1(model.test.persistenceMae),
         interval_coverage_pct: r1(100 * model.test.coverage), low_sensitivity_pct: r1(100 * model.test.sens) } : null
@@ -811,15 +829,15 @@ Rules:
      from the summary, so it always passes checkGrounding. Also the non-LLM comparator arm in Study B. */
   function narrative(s) {
     const met = (v, ok, goal) => `${v}% (target ${goal}, ${ok ? 'met' : 'not met'})`;
-    const tbr70 = s.tbr_below70_pct < 4, tbr54 = s.tbr_below54_pct < 1;
+    const T = s.target_limits_pct, tbr70 = s.tbr_below70_pct < T.tbr70_below, tbr54 = s.tbr_below54_pct < T.tbr54_below;
     const blocks = s.profile_4h_blocks.filter(b => isFinite(b.median));
     const peak = blocks.reduce((p, c) => (c.median > p.median ? c : p), blocks[0]);
     const trough = blocks.reduce((p, c) => (c.p5 < p.p5 ? c : p), blocks[0]);
-    const enough = s.period_days >= 14 && s.sensor_wear_pct >= 70;
+    const full = enough({ days: s.period_days, wear: s.sensor_wear_pct });
     const out = [
-      `1. Data: ${s.period_days} days with ${s.sensor_wear_pct}% sensor wear, ${enough ? 'sufficient for interpretation' : 'below the 14-day, 70% standard, so interpret with caution'}.`,
-      `2. Hypoglycaemia${tbr70 && tbr54 ? '' : ' (priority)'}: time below 70 is ${met(s.tbr_below70_pct, tbr70, '<4%')} and below 54 is ${met(s.tbr_below54_pct, tbr54, '<1%')}; ${s.hypo_events_below70} events below 70, ${s.hypo_events_below54} below 54, ${s.nocturnal_hypo_events_00_06} starting between 00-06.`,
-      `3. Time in range 70-180 is ${met(s.tir_70_180_pct, s.tir_70_180_pct > 70, '>70%')}; above 180 is ${s.tar_above180_pct}% and above 250 is ${s.tar_above250_pct}%. Mean glucose ${s.mean_mgdl} mg/dL, GMI ${s.gmi_pct}%.`,
+      `1. Data: ${s.period_days} days with ${s.sensor_wear_pct}% sensor wear, ${full ? 'sufficient for interpretation' : 'below the 14-day, 70% standard, so interpret with caution'}.`,
+      `2. Hypoglycaemia${tbr70 && tbr54 ? '' : ' (priority)'}: time below 70 is ${met(s.tbr_below70_pct, tbr70, `<${T.tbr70_below}%`)} and below 54 is ${met(s.tbr_below54_pct, tbr54, `<${T.tbr54_below}%`)}; ${s.hypo_events_below70} events below 70, ${s.hypo_events_below54} below 54, ${s.nocturnal_hypo_events_00_06} starting between 00-06.`,
+      `3. Time in range 70-180 is ${met(s.tir_70_180_pct, s.tir_70_180_pct > T.tir_above, `>${T.tir_above}%`)}; above 180 is ${s.tar_above180_pct}% and above 250 is ${s.tar_above250_pct}%. Mean glucose ${s.mean_mgdl} mg/dL, GMI ${s.gmi_pct}%.`,
       `4. Variability: CV ${s.cv_pct}%, ${s.cv_pct <= 36 ? 'stable (target ≤36%)' : 'unstable (target ≤36%), which raises hypoglycaemia risk'}. GRI ${s.gri}, zone ${s.gri_zone}.`,
       `5. Daily pattern: median glucose is highest in ${peak.window} (${peak.median} mg/dL); the lowest 5th percentile, ${trough.p5} mg/dL, falls in ${trough.window}.`,
       `6. Questions for the visit: ${s.nocturnal_hypo_events_00_06 > 0 ? 'What precedes the night-time lows?' : tbr70 ? 'Are hypoglycaemia symptoms still recognised?' : 'When do the lows happen, and are they felt?'} ${s.tar_above180_pct >= 25 ? `What drives the rise in ${peak.window}?` : 'Which daily routines keep glucose in range, and are they sustainable?'}`,
@@ -842,7 +860,7 @@ Rules:
      Insufficient: fewer than 5 assessable days, so no judgement (never reported as "no pattern"). */
   function patterns(rs, step = inferStep(rs)) {
     const cells = new Map(), key = t => { const d = new Date(t); return `${d.getFullYear()}-${d.getMonth()}-${d.getDate()}|${Math.floor(d.getHours() / 6)}`; };
-    for (const r of rs) { const k = key(r.t); const c = cells.get(k) || cells.set(k, { n: 0, hi: 0, low: false, part: +k.split('|')[1], t: r.t }).get(k); c.n++; if (r.g > 180) c.hi += step; }
+    for (const r of rs) { const k = key(r.t); const c = cells.get(k) || cells.set(k, { n: 0, hi: 0, low: false, part: +k.split('|')[1], t: r.t }).get(k); c.n++; if (Math.round(r.g) > 180) c.hi += step; }
     for (const e of events(rs, 70, step)) for (let t = e.start; t <= e.end; t += step * MIN) { const c = cells.get(key(t)); if (c) c.low = true; }
     const need = 0.7 * 360 / step, out = [];
     for (const kind of ['low', 'high']) DAYPARTS.forEach(([part, hours], i) => {
@@ -854,17 +872,30 @@ Rules:
   // One-page brief for a visit. Data below the consensus standard (14 days, 70% wear) caps every pattern at Review. Questions, never treatment.
   const ASK = { low: { night: 'What happens before night-time lows, and does the person wake?', morning: 'What precedes the morning lows: breakfast timing, activity, a missed meal?', afternoon: 'What precedes the afternoon lows: activity, a late or missed meal?', evening: 'What precedes the evening lows: activity earlier in the day, a delayed meal?' },
     high: { night: 'What does the late evening look like before glucose stays high overnight?', morning: 'What does breakfast time look like on the high mornings?', afternoon: 'What does lunch time look like on the high afternoons?', evening: 'What do dinner and evening snacks look like on the high days?' } };
-  function brief(rs, M = metrics(rs)) {
-    const enough = M.days >= 13.5 && M.wear >= 70, rank = { Confirmed: 0, Review: 1, Insufficient: 2, NotSeen: 3 };
-    const P = patterns(rs).map(p => ({ ...p, raw: p.tier, tier: p.tier === 'Confirmed' && !enough ? 'Review' : p.tier, question: ASK[p.kind][p.part] }));
+  function brief(rs, M = metrics(rs), strict = false) {
+    const full = enough(M), L = LIMITS(strict), rank = { Confirmed: 0, Review: 1, Insufficient: 2, NotSeen: 3 };
+    const P = patterns(rs).map(p => ({ ...p, raw: p.tier, tier: p.tier === 'Confirmed' && !full ? 'Review' : p.tier, question: ASK[p.kind][p.part] }));
     const tbr = M.vlow + M.low, flags = [];
-    if (M.vlow >= 1) flags.push(`Time below 54 mg/dL is ${r1(M.vlow)}% (target <1%), ${M.l2.length} events`);
-    if (tbr >= 4) flags.push(`Time below 70 mg/dL is ${r1(tbr)}% (target <4%)`);
-    const long = M.l2.filter(e => e.end - e.start >= 120 * MIN).length; if (long) flags.push(`${long} prolonged event${long > 1 ? 's' : ''} below 54 mg/dL lasting 2 h or more`);
-    return { enough, days: M.days, wear: M.wear, safety: flags, patterns: P.sort((a, b) => rank[a.tier] - rank[b.tier] || (a.kind === 'low' ? 0 : 1) - (b.kind === 'low' ? 0 : 1) || b.rate - a.rate) };
+    if (M.vlow >= 1) flags.push(`Time below {54} is ${r1(M.vlow)}% (target <1%), ${M.l2.length} events`);
+    if (tbr >= L.tbr) flags.push(`Time below {70} is ${r1(tbr)}% (target <${L.tbr}%)`);
+    const long = prolonged(M); if (long) flags.push(`${long} prolonged event${long > 1 ? 's' : ''} below {54} lasting 2 h or more`);
+    return { enough: full, days: M.days, wear: M.wear, safety: flags, patterns: P.sort((a, b) => rank[a.tier] - rank[b.tier] || (a.kind === 'low' ? 0 : 1) - (b.kind === 'low' ? 0 : 1) || b.rate - a.rate) };
   }
 
-  const api = { parseCSV, parseOhioXML, llmSummary, checkGrounding, safetyFlags, narrative, NARRATIVE_PROMPT, patterns, brief, probRate, metrics, events, agp, fit, compare, forecast, windows, trainMLP, stability, inferStep, avgPrecision, netBenefit, decisionCurve, riskCalibration, BANDS, simulate, quantile, TARGETS, MMOL, GROUPS, triage, rankList };
+  /* Did the last two weeks differ from the two before, beyond this person's own day-to-day swings? Welch interval on daily values (a day needs 70% of
+     its readings; 10 such days on each side). 99%, because a clinic list repeats the test for every patient. scripts/change.js measures how often it is wrong. */
+  function change(rs, days = 14, step = inferStep(rs)) {
+    const e = rs.length ? rs[rs.length - 1].t : 0, D = Array.from({ length: 2 * days }, () => []); for (const r of rs) { const k = Math.floor((e - r.t) / (1440 * MIN)); if (k < 2 * days) D[k].push(Math.round(r.g)); }
+    const full = D.map(g => g.length >= 0.7 * 1440 / step), A = D.filter((_, k) => k < days && full[k]), B = D.filter((_, k) => k >= days && full[k]);
+    return A.length < 10 || B.length < 10 ? null : { tir: welch(A, B, x => x >= 70 && x <= 180), tbr: welch(A, B, x => x < 70), days: [A.length, B.length] };
+  }
+  function welch(A, B, f) { // difference in mean daily share of readings, percentage points
+    const v = [A, B].map(S => S.map(g => 100 * g.filter(f).length / g.length)), m = v.map(x => sum(x) / x.length), s = v.map((x, i) => sum(x.map(y => (y - m[i]) ** 2)) / (x.length - 1) / x.length), se2 = s[0] + s[1];
+    const df = se2 ? se2 ** 2 / (s[0] ** 2 / (v[0].length - 1) + s[1] ** 2 / (v[1].length - 1)) : 1, z = 2.5758, t = z + (z ** 3 + z) / (4 * df) + (5 * z ** 5 + 16 * z ** 3 + 3 * z) / (96 * df * df), w = t * Math.sqrt(se2), d = m[0] - m[1];
+    return { diff: d, lo: d - w, hi: d + w, clear: w > 0 && Math.abs(d) > w };
+  }
+
+  const api = { parseCSV, thin, recent, change, targets, say, enough, parseOhioXML, llmSummary, checkGrounding, safetyFlags, narrative, NARRATIVE_PROMPT, patterns, brief, probRate, metrics, events, agp, fit, compare, forecast, windows, trainMLP, stability, inferStep, avgPrecision, netBenefit, decisionCurve, riskCalibration, BANDS, simulate, quantile, TARGETS, MMOL, GROUPS, triage, rankList };
   if (typeof module === 'object' && module.exports) module.exports = api; else root.GS = api;
 })(typeof self !== 'undefined' ? self : this);
 </script>
@@ -880,9 +911,11 @@ Rules:
   const cell = (now, prev) => { const d = prev - now; let i = GRID.glucose.length - 1; while (i > 0 && now < GRID.glucose[i]) i--; return [i, d >= 45 ? 0 : d >= 30 ? 1 : d >= 15 ? 2 : d > -15 ? 3 : 4]; };
 
   // Readings -> 15-min slots: centre 5-min bin, else the earlier neighbour, else the later. Gaps stay empty.
+  // Values outside the sensor's range count as the limit, never as missing: a reading of 35 is a low, not a gap. (The study plan dropped them; see README.)
+  const clip = g => Math.min(401, Math.max(39, g));
   function slots(rs) {
     const m = new Map();
-    for (const r of rs) { if (!(r.g >= 39 && r.g <= 401)) continue; const t = Math.round(r.t / 300000), s = Math.floor((t + 1) / 3), p = [1, 0, 2][(((t + 1) % 3) + 3) % 3], o = m.get(s); if (!o || p < o.p) m.set(s, { p, g: r.g }); }
+    for (const r of rs) { if (!(r.g > 0)) continue; const t = Math.round(r.t / 300000), s = Math.floor((t + 1) / 3), p = [1, 0, 2][(((t + 1) % 3) + 3) % 3], o = m.get(s); if (!o || p < o.p) m.set(s, { p, g: clip(r.g) }); }
     const k = [...m.keys()].sort((a, b) => a - b), a = Array(k.length ? k[k.length - 1] - k[0] + 1 : 0).fill(NaN); k.forEach(s => (a[s - k[0]] = m.get(s).g)); return { a, first: k[0] };
   }
   // One record: how often lows followed, how often they were expected, and what two alarms would have done.
@@ -898,8 +931,10 @@ Rules:
     return { points, days: points / DAY, lows, expected, events: ev.length, at80: judge(g => g < 80), fall: judge((g, p) => next(g, p) < LOW) };
   }
   function now(rs) {
-    const { a } = slots(rs), g = a[a.length - 1], p = a[a.length - 2]; if (!(g >= 39) || !(p >= 39)) return null;
-    return { now: g, prev: p, change: g - p, next: next(g, p), risk: risk(g, p), low: g < LOW, alert: g >= LOW && next(g, p) < LOW, cell: cell(g, p) };
+    // Always the latest reading itself and the one nearest to 15 min before it, not the slot centres: those can be 5 min old.
+    const L = rs[rs.length - 1]; if (!L || !(L.g > 0)) return null; const want = L.t - 900000, q = rs.slice(-30).filter(r => r.g > 0 && r.t < L.t && Math.abs(r.t - want) <= 330000).sort((x, y) => Math.abs(x.t - want) - Math.abs(y.t - want))[0];
+    if (L.g < LOW) return { t: L.t, now: L.g, prev: q ? q.g : NaN, low: true, alert: true }; if (!q) return null; const g = clip(L.g), p = clip(q.g);
+    return { t: L.t, now: L.g, prev: q.g, change: g - p, next: next(g, p), risk: risk(g, p), low: false, alert: next(g, p) < LOW, cell: cell(g, p) };
   }
   // A clinic's own records: are the risks right here? Range 0.80-1.25 and 20 patients x 14 days come from the analysis plan and its result.
   function clinic(S, B = 1000) {
@@ -1444,58 +1479,63 @@ intervention on the outcome. Prefer results or conclusions over background. If t
 </script>
 <script>
 {
+  document.querySelector('main').innerHTML = document.querySelector('main').innerHTML.replace(/\{(\d+)\}/g, '<span data-g="$1">$1</span>').replace(/\{u\}/g, '<span class="un">mg/dL</span>');
+  if (window.claude) { const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = 'https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap'; document.head.append(l); } // hosted page only: a local copy contacts nobody
   const $ = id => document.getElementById(id), MIN = 60000;
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
   const f0 = x => Math.round(x), f1 = x => x.toFixed(1);
   const fmtT = t => new Date(t).toLocaleString([], { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' });
   const col = g => g < 54 ? 'var(--vlow)' : g < 70 ? 'var(--low)' : g <= 180 ? 'var(--ok)' : g <= 250 ? 'var(--high)' : 'var(--vhigh)';
-  let rs = null, M = null, model = null, fc = null, err = '';
+  let rs = null, V = null, M = null, model = null, fc = null, err = '', busy = false, mmol = false, strict = false; // rs: whole record; V: the chosen period of it
+  const gs = g => (mmol ? (g / GS.MMOL).toFixed(1) : f0(g)), gd = d => (mmol ? (d / GS.MMOL).toFixed(2) : f1(d)), un = () => (mmol ? 'mmol/L' : 'mg/dL'), tx = s => GS.say(s, mmol);
 
   const opts = () => ({ horizon: +$('horizon').value, alpha: +$('alpha').value, model: $('model').value, mondrian: $('cal').value === 'band', alert: $('rule').value === 'interval' ? 'interval' : +$('rule').value });
   function run() {
     if (!rs) return;
-        M = GS.metrics(rs);
-    $('split').textContent = 'Training…';
+    const d = +$('period').value; V = d ? GS.recent(rs, d) : rs; M = GS.metrics(V); if (!M) M = GS.metrics(V = rs);
+    // Clear everything that belongs to the previous record before the slow part, so one patient's name never sits above another's results.
+    model = fc = null; err = ''; busy = true; $('cmpout').innerHTML = $('llmout').innerHTML = ''; $('cmpst').textContent = $('stabout').textContent = '';
+    render();
     setTimeout(() => {
-      try { model = GS.fit(rs, opts()); fc = GS.forecast(model, rs); err = ''; }
-      catch (e) { model = fc = null; err = e.message; }
-      $('cmpout').innerHTML = ''; $('cmpst').textContent = ''; $('stabout').textContent = '';
-      render();
+      const L = GS.recent(rs, 90);
+      try { model = GS.fit(L, opts()); fc = GS.forecast(model, L); } catch (e) { err = e.message; }
+      busy = false; render();
     }, 20);
   }
 
   function render() {
     const tbr = M.vlow + M.low, tar = M.high + M.vhigh;
-    $('headline').textContent = `${f0(M.tir)}% of time in range, ${f1(tbr)}% below 70`;
-    $('period').textContent = `${fmtT(rs[0].t)} – ${fmtT(rs[rs.length - 1].t)} · ${f1(M.days)} days · ${M.n.toLocaleString()} readings · ${f0(M.wear)}% sensor wear`;
-    const segs = [['vlow', M.vlow, '<54'], ['low', M.low, '54–69'], ['ok', M.tir, '70–180'], ['high', M.high, '181–250'], ['vhigh', M.vhigh, '>250']];
+    $('headline').textContent = `${f0(M.tir)}% of time in range, ${f1(tbr)}% below ${gs(70)}`;
+    $('perioddates').textContent = `${fmtT(V[0].t)} – ${fmtT(V[V.length - 1].t)} · ${f1(M.days)} days · ${M.n.toLocaleString()} readings · ${f0(M.wear)}% sensor wear`;
+    const segs = [['vlow', M.vlow, ['<54', '<3.0']], ['low', M.low, ['54–69', '3.0–3.8']], ['ok', M.tir, ['70–180', '3.9–10.0']], ['high', M.high, ['181–250', '10.1–13.9']], ['vhigh', M.vhigh, ['>250', '>13.9']]].map(([c, v, l]) => [c, v, l[+mmol]]);
     $('tirbar').innerHTML = segs.map(([c, v, l]) => `<span style="width:${v}%;background:var(--${c})" title="${l}: ${f1(v)}%">${v >= 6 ? `${l} ${f0(v)}%` : ''}</span>`).join('');
-    const figs = [['GMI', `${f1(M.gmi)}%`], ['Mean glucose', `${f0(M.mean)}`], ['CV', `${f1(M.cv)}%`], ['GRI', `${f0(M.gri)} · ${M.griZone}`], ['Events <70', M.l1.length], ['Events <54', M.l2.length]];
+    const figs = [['GMI', `${f1(M.gmi)}%`], [`Mean glucose, ${un()}`, gs(M.mean)], ['CV', `${f1(M.cv)}%`], ['GRI', `${f0(M.gri)} · ${M.griZone}`], [`Events <${gs(70)}`, M.l1.length], [`Events <${gs(54)}`, M.l2.length]];
     $('figs').innerHTML = figs.map(([k, v]) => `<div><span class="small mute">${k}</span><strong>${v}</strong></div>`).join('');
-    $('targets').innerHTML = GS.TARGETS.map(t => {
+    $('targets').innerHTML = GS.targets(strict).map(t => {
       const v = t.v ? t.v(M) : M[t.k], ok = t.ok(M);
-      return `<div class="row"><span>${t.label}</span><span class="v">${f1(v)}%</span><span class="g mute">goal ${t.goal}</span><span class="${ok ? 'pass' : 'fail'}">${ok ? 'Met' : 'Not met'}</span></div>`;
+      return `<div class="row"><span>${tx(t.label)}</span><span class="v">${f1(v)}%</span><span class="g mute">goal ${t.goal}</span><span class="${ok ? 'pass' : 'fail'}">${ok ? 'Met' : 'Not met'}</span></div>`;
     }).join('');
 
-    drawBrief(); drawWarn();
+    drawBrief(); drawWarn(); drawChange();
 
     // forecast panel
-    const al = $('alert');
+    const al = $('alert'), end = rs[rs.length - 1], low = end.g < 70;
+    $('asof').textContent = Date.now() - end.t > 30 * MIN ? `This record ended ${fmtT(end.t)}. This is a look back, not a live warning.` : `Latest reading ${fmtT(end.t)}.`;
     if (fc) {
-      al.classList.toggle('on', fc.alert);
-      $('yhat').textContent = f0(fc.yhat);
-      $('range').textContent = `mg/dL at ${new Date(fc.t).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })} · ${100 - model.alpha * 100}% interval ${f0(fc.lo)}–${f0(fc.hi)} · now ${f0(fc.now)} · risk of a low ${fc.risk < 0.01 ? '<1' : f0(100 * fc.risk)}%`;
-      $('verdict').textContent = fc.alert ? `Low-glucose risk within ${model.horizon} min` : `No low predicted in ${model.horizon} min`;
-      const rule = model.alert === 'interval' ? 'the lower edge of the interval is below 70 mg/dL' : `the risk of going below 70 mg/dL is ${f0(100 * fc.risk)}%, at or above the ${f0(100 * model.alert)}% alert threshold`;
-      $('why').textContent = fc.alert ? `Alert because ${rule}. Check with a fingerstick or your CGM before acting.` : model.alert === 'interval' ? 'The whole interval stays at or above 70 mg/dL.' : `Risk of a low is below the ${f0(100 * model.alert)}% alert threshold.${fc.lo < 70 && !model.mondrian ? ' The interval dips below 70 because it uses errors from all glucose levels; the risk uses errors seen at this level, which are smaller. Choose "Per glucose band" to match them.' : ''}`;
+      al.classList.toggle('on', low || fc.alert);
+      $('yhat').textContent = gs(fc.yhat);
+      $('range').textContent = `${un()} at ${new Date(fc.t).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })} · ${100 - model.alpha * 100}% interval ${gs(fc.lo)}–${gs(fc.hi)} · last reading ${gs(fc.now)} · risk of a low ${fc.risk < 0.01 ? '<1' : f0(100 * fc.risk)}%`;
+      $('verdict').textContent = low ? `Glucose is low now: ${gs(end.g)}` : fc.alert ? `Low-glucose risk within ${model.horizon} min` : `No low predicted in ${model.horizon} min`;
+      const rule = model.alert === 'interval' ? `the lower edge of the interval is below ${gs(70)} ${un()}` : `the risk of going below ${gs(70)} ${un()} is ${f0(100 * fc.risk)}%, at or above the ${f0(100 * model.alert)}% alert threshold`;
+      $('why').textContent = low ? `The latest reading is below ${gs(70)} ${un()}, whatever the forecast says. Check with a fingerstick or your CGM.` : fc.alert ? `Alert because ${rule}. Check with a fingerstick or your CGM before acting.` : model.alert === 'interval' ? `The whole interval stays at or above ${gs(70)} ${un()}.` : `Risk of a low is below the ${f0(100 * model.alert)}% alert threshold.${fc.lo < 70 && !model.mondrian ? ' The interval dips below that line because it uses errors from all glucose levels; the risk uses errors seen at this level, which are smaller. Choose "Per glucose band" to match them.' : ''}`;
     } else {
-      al.classList.remove('on');
+      al.classList.toggle('on', low);
       $('yhat').textContent = '–'; $('range').textContent = '';
-      $('verdict').textContent = err ? 'Forecast unavailable' : 'Not enough recent data';
-      $('why').textContent = err || 'The latest readings must be evenly spaced, with no gaps.';
+      $('verdict').textContent = low ? `Glucose is low now: ${gs(end.g)}` : busy ? 'Calculating the forecast…' : err ? 'Forecast unavailable' : 'Not enough recent data';
+      $('why').textContent = low ? 'Check with a fingerstick or your CGM.' : busy ? '' : err || 'The latest readings must be evenly spaced, with no gaps.';
     }
     drawChart(); drawAgp();
-    $('payload').textContent = JSON.stringify(GS.llmSummary(M, rs, model), null, 1);
+    $('payload').textContent = JSON.stringify(summary(), null, 1);
 
     // validation
     if (model) {
@@ -1503,29 +1543,29 @@ intervention on the outcome. Prefer results or conclusions over background. If t
       $('split').textContent = `Trained on the first ${model.nTrain.toLocaleString()} windows, calibrated on the next ${model.nCal.toLocaleString()}, scored on the last ${model.nTest.toLocaleString()} it never saw (in time order).`;
       const bars = [['Model MAE', T.mae, ''], ['No-change MAE', T.persistenceMae, 'neg'], ['Model RMSE', T.rmse, '']];
       const rates = [['Interval coverage', T.coverage, `target ${100 - model.alpha * 100}%`], ['Average precision', T.ap, `for lows; chance level ${f1(100 * T.prevalence)}%`], ['Sensitivity for lows', T.sens, `${T.tp} of ${T.tp + T.fn} lows caught`], ['Specificity', T.spec, `${T.fp} false alerts`], ['PPV', T.ppv, `${T.tp} of ${T.tp + T.fp} alerts were lows`]];
-      $('val').innerHTML = bars.map(([k, v, c]) => `<div class="hb"><span>${k}</span><span class="track"><i class="${c}" style="width:${100 * v / mx}%"></i></span><b>${f1(v)}</b></div>`).join('')
-        + `<p class="small mute">mg/dL error at ${model.horizon} min. "No change" assumes glucose stays where it is.</p>`
+      $('val').innerHTML = bars.map(([k, v, c]) => `<div class="hb"><span>${k}</span><span class="track"><i class="${c}" style="width:${100 * v / mx}%"></i></span><b>${gd(v)}</b></div>`).join('')
+        + `<p class="small mute">${un()} error at ${model.horizon} min. "No change" assumes glucose stays where it is.</p>`
         + rates.filter(r => isFinite(r[1])).map(([k, v, n]) => `<div class="hb"><span>${k}</span><span class="track"><i class="pos" style="width:${100 * v}%"></i></span><b>${f0(100 * v)}%</b></div><p class="small mute" style="margin:-4px 0 6px">${n}</p>`).join('')
         + `<p class="small mute">${T.fewEvents ? `Only ${T.tp + T.fn} test windows ended low: these rates are unstable.` : 'Lows are rare, so these rates rest on few events.'} A wider interval catches more lows and raises more false alerts.${T.leakageFlag ? ' <b class="fail">Near-perfect discrimination: check the data for leakage before trusting it.</b>' : ''}</p>`
         + `<p class="small"><b>Alarm burden</b>: ${f1(T.alertsPerDay)} alerts per 24 h of readings.</p>`
         + (T.tp + T.fn === 0 ? '' : `<p class="small"><b>Decision curve</b>, net benefit per 1,000 windows: ${T.decisionCurve.filter(d => [0.05, 0.1, 0.2].includes(d.pt)).map(d => `accepting ${f0(1 / d.pt - 1)} false alerts per caught low: risk rule <b class="${d.risk > Math.max(0, d.all, d.interval) ? 'pass' : d.risk > 0 ? '' : 'fail'}">${f1(1000 * d.risk)}</b>, interval ${f1(1000 * d.interval)}, alert everyone ${f1(1000 * d.all)}`).join(' · ')}. Risk of a low: ${f1(100 * T.riskCalibration.predicted)}% predicted vs ${f1(100 * T.riskCalibration.observed)}% observed${isFinite(T.riskCalibration.auroc) ? `, AUROC ${T.riskCalibration.auroc.toFixed(2)}` : ''}.</p>`)
-        + `<p class="small"><b>Coverage by subgroup</b> (target ${100 - model.alpha * 100}%): ${[...T.byBand.map(b => [b.label + ' mg/dL', b]), ['night 00–06', T.night], ['day', T.day]].map(([k, b]) => b.n ? `${k} <b class="${b.coverage < 1 - model.alpha - 0.05 ? 'fail' : ''}">${f0(100 * b.coverage)}%</b>` : `${k} –`).join(' · ')}</p>`
+        + `<p class="small"><b>Coverage by subgroup</b> (target ${100 - model.alpha * 100}%): ${[...T.byBand.map(b => [`${b.label.replace(/\d+/g, gs)} ${un()}`, b]), ['night 00–06', T.night], ['day', T.day]].map(([k, b]) => b.n ? `${k} <b class="${b.coverage < 1 - model.alpha - 0.05 ? 'fail' : ''}">${f0(100 * b.coverage)}%</b>` : `${k} –`).join(' · ')}</p>`
         + `<p class="small"><b>Adaptive interval</b> ${f0(100 * T.coverageAdaptive)}% coverage (self-corrects as errors arrive). ${T.clamped ? `${T.clamped} forecasts capped at a physiological rate limit.` : ''}</p>`
         + `<p class="small ${T.drift ? 'fail' : 'mute'}">${T.drift ? `Drift warning: rolling 24-h coverage fell to ${f0(100 * T.lowestRolling)}%. The model may need retraining.` : `Rolling 24-h coverage stayed at or above ${f0(100 * T.lowestRolling)}%.`}</p>`;
       drawMon();
-    } else { $('split').textContent = err; $('val').innerHTML = ''; $('mon').innerHTML = ''; }
+    } else { $('split').textContent = busy ? 'Training…' : err; $('val').innerHTML = ''; $('mon').innerHTML = ''; }
     if (fc) {
       const mx = Math.max(...fc.contrib.map(c => Math.abs(c.v)), 1);
-      $('contrib').innerHTML = fc.contrib.map(c => `<div class="hb"><span>${c.f}</span><span class="track"><i class="${c.v < 0 ? 'neg' : 'pos'}" style="width:${50 * Math.abs(c.v) / mx}%;margin-left:${c.v < 0 ? 50 - 50 * Math.abs(c.v) / mx : 50}%"></i></span><b>${c.v > 0 ? '+' : ''}${f1(c.v)}</b></div>`).join('')
+      $('contrib').innerHTML = fc.contrib.map(c => `<div class="hb"><span>${c.f}</span><span class="track"><i class="${c.v < 0 ? 'neg' : 'pos'}" style="width:${50 * Math.abs(c.v) / mx}%;margin-left:${c.v < 0 ? 50 - 50 * Math.abs(c.v) / mx : 50}%"></i></span><b>${c.v > 0 ? '+' : ''}${gd(c.v)}</b></div>`).join('')
         + `<p class="small mute">Red pulls the forecast down, green pushes it up.${fc.clamped ? ' This forecast was capped at the physiological rate limit.' : ''}</p>`;
     } else $('contrib').innerHTML = '';
 
-    const evs = [...M.l1.map(e => ({ ...e, lv: e.nadir < 54 ? 'Level 2 (<54)' : 'Level 1 (<70)' }))].reverse().slice(0, 12);
-    $('ev').innerHTML = evs.length ? evs.map(e => `<tr><td>${esc(fmtT(e.start))}</td><td>${f0((e.end - e.start) / MIN + GS.inferStep(rs))} min</td><td style="color:${col(e.nadir)};font-weight:700">${f0(e.nadir)}</td><td>${e.lv}</td></tr>`).join('') : '<tr><td colspan="4">No events</td></tr>';
+    const evs = [...M.l1.map(e => ({ ...e, lv: e.nadir < 54 ? `Level 2 (<${gs(54)})` : `Level 1 (<${gs(70)})` }))].reverse().slice(0, 12); $('evmore').textContent = M.l1.length > 12 ? `The latest 12 of ${M.l1.length} events.` : '';
+    $('ev').innerHTML = evs.length ? evs.map(e => `<tr><td>${esc(fmtT(e.start))}</td><td>${f0((e.end - e.start) / MIN + M.step)} min</td><td style="color:${col(e.nadir)};font-weight:700">${gs(e.nadir)}</td><td>${e.lv}</td></tr>`).join('') : '<tr><td colspan="4">No events</td></tr>';
   }
 
-  function axes(svg, W, H, pad, y, ticks) {
-    return ticks.map(v => `<line x1="${pad.l}" x2="${W - pad.r}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${pad.l - 6}" y="${y(v) + 4}" text-anchor="end">${v}</text>`).join('');
+  function axes(svg, W, H, pad, y, ticks, fmt = gs) {
+    return ticks.map(v => `<line x1="${pad.l}" x2="${W - pad.r}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${pad.l - 6}" y="${y(v) + 4}" text-anchor="end">${fmt(v)}</text>`).join('');
   }
 
   function drawChart() {
@@ -1538,7 +1578,7 @@ intervention on the outcome. Prefer results or conclusions over background. If t
     let s = `<rect x="${pad.l}" width="${W - pad.l - pad.r}" y="${y(180)}" height="${y(70) - y(180)}" fill="var(--ok)" opacity=".08"/>`;
     s += axes(svg, W, H, pad, y, [54, 70, 180, 250].filter(v => v < gmax));
     s += `<line x1="${pad.l}" x2="${W - pad.r}" y1="${y(70)}" y2="${y(70)}" stroke="var(--low)" stroke-dasharray="4 3"/>`;
-    for (let k = 0; k <= 6; k += 2) { const t = end - k * 60 * MIN; s += `<text x="${x(t)}" y="${H - 6}" text-anchor="middle">${k ? `−${k} h` : 'now'}</text>`; }
+    for (let k = 0; k <= 6; k += 2) { const t = end - k * 60 * MIN; s += `<text x="${x(t)}" y="${H - 6}" text-anchor="middle">${k ? `−${k} h` : 'last'}</text>`; }
     s += pts.map(r => `<circle cx="${x(r.t)}" cy="${y(r.g)}" r="2.4" fill="${col(r.g)}"/>`).join('');
     if (fc) {
       const nx = x(end), ny = y(fc.now), fx = x(fc.t);
@@ -1555,14 +1595,14 @@ intervention on the outcome. Prefer results or conclusions over background. If t
     const t0 = P[0].t, t1 = P[P.length - 1].t, x = t => pad.l + (W - pad.l - pad.r) * (t - t0) / (t1 - t0 || 1), lo = Math.floor(10 * Math.min(0.7, model.test.lowestRolling - 0.05)) / 10, y = c => pad.t + (H - pad.t - pad.b) * (1 - (c - lo) / (1 - lo));
     const tg = 1 - model.alpha;
     svg.innerHTML = `<rect x="${pad.l}" width="${W - pad.l - pad.r}" y="${y(Math.min(1, tg + 0.05))}" height="${y(tg - 0.1) - y(Math.min(1, tg + 0.05))}" fill="var(--ok)" opacity=".1"/>`
-      + axes(svg, W, H, pad, y, [lo, tg]).replace(/>(0\.\d+|1)</g, (m, v) => `>${f0(100 * v)}%<`)
+      + axes(svg, W, H, pad, y, [lo, tg], v => `${f0(100 * v)}%`)
       + `<path d="M${P.map(p => `${x(p.t)},${y(Math.max(lo, p.c))}`).join('L')}" fill="none" stroke="var(--ink)" stroke-width="2"/><text x="${W - pad.r}" y="${H - 3}" text-anchor="end">rolling 24-h coverage across the test period</text>`;
   }
 
   function drawAgp() {
     const svg = $('agp'), W = svg.clientWidth, H = svg.clientHeight, pad = { l: 40, r: 14, t: 10, b: 26 };
     if (!rs || !W) { svg.innerHTML = ''; return; }
-    const P = GS.agp(rs), gmax = Math.max(300, ...P.map(p => p[4] || 0)), gmin = 40;
+    const P = GS.agp(V), gmax = Math.max(300, ...P.map(p => p[4] || 0)), gmin = 40;
     const x = i => pad.l + (W - pad.l - pad.r) * i / 47, y = g => pad.t + (H - pad.t - pad.b) * (1 - (g - gmin) / (gmax - gmin));
     const ok = P.map((p, i) => [i, p]).filter(([, p]) => isFinite(p[2]));
     const band = (a, b) => 'M' + ok.map(([i, p]) => `${x(i)},${y(p[a])}`).join('L') + 'L' + [...ok].reverse().map(([i, p]) => `${x(i)},${y(p[b])}`).join('L') + 'Z';
@@ -1582,7 +1622,7 @@ intervention on the outcome. Prefer results or conclusions over background. If t
     for (const o of $('prov').options) if (p[o.value]) o.textContent += p[o.value].ready ? ` · ${p[o.value].model}` : ' · key not set';
     $('llmst').textContent = 'Local server connected.';
   }).then(() => drawEv()).catch(() => { for (const o of $('prov').options) if (o.value !== 'rules') o.disabled = true; $('llmst').textContent = 'Language models need the local server (node scripts/server.js, keys in environment variables). Built-in rules work offline.'; });
-  const summary = () => GS.llmSummary(M, rs, model);
+  const summary = () => GS.llmSummary(M, V, model, strict);
   function card(r) {
     if (r.error) return `<div class="card"><b>${esc(r.provider)}</b><p class="fail">${esc(r.error)}</p></div>`;
     const g = GS.checkGrounding(r.text, summary()), flags = GS.safetyFlags(r.text);
@@ -1595,13 +1635,13 @@ intervention on the outcome. Prefer results or conclusions over background. If t
   }
   $('narr').addEventListener('click', async () => {
     if (!M) return;
-    if ($('prov').value === 'rules') { const t0 = performance.now(); $('llmout').innerHTML = card({ provider: 'Built-in rules', model: 'no LLM', ms: performance.now() - t0, text: GS.narrative(summary()) }); $('llmst').textContent = 'Generated in this browser from the computed metrics.'; return; }
+    if ($('prov').value === 'rules') { const t0 = performance.now(); $('llmout').innerHTML = card({ provider: 'Built-in rules', model: 'no LLM', ms: performance.now() - t0, text: GS.narrative(summary()) }); $('llmst').textContent = `Generated in this browser from the computed metrics.${mmol ? ' Written in mg/dL.' : ''}`; return; }
     const list = $('prov').value === 'all' ? ['claude', 'openai', 'gemini'].filter(k => prov?.[k]?.ready) : [$('prov').value];
-    $('narr').disabled = true; $('llmst').textContent = `Asking ${list.join(', ')}…`; $('llmout').innerHTML = '';
+    const m0 = M; $('narr').disabled = true; $('llmst').textContent = `Asking ${list.join(', ')}…`; $('llmout').innerHTML = '';
     const res = await Promise.all(list.map(provider => fetch('api/narrate', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ provider, summary: summary() }) })
       .then(r => r.json()).then(d => ({ provider, ...d })).catch(e => ({ provider, error: e.message }))));
-    $('llmout').innerHTML = res.map(card).join('');
-    $('narr').disabled = false; $('llmst').textContent = 'Strict check: a rounded or estimated number is highlighted too.';
+    $('narr').disabled = false; if (M !== m0) { $('llmst').textContent = 'The record or its settings changed while the model was writing. Ask again.'; return; }
+    $('llmout').innerHTML = res.map(card).join(''); $('llmst').textContent = 'Strict check: a rounded or estimated number is highlighted too.';
   });
 
   // ---- Clinic brief ----
@@ -1615,12 +1655,12 @@ intervention on the outcome. Prefer results or conclusions over background. If t
   }
   const seg = (id, val, list) => `<span class="seg" role="group" aria-label="Your decision">${list.map(([v, l]) => `<button type="button" data-id="${esc(id)}" data-v="${v}" aria-pressed="${val === v}">${l}</button>`).join('')}</span>`;
   function drawBrief() {
-    B = GS.brief(rs, M);
+    B = GS.brief(V, M, strict);
     const shown = B.patterns.filter(p => p.tier !== 'NotSeen'), conf = shown.filter(p => p.tier === 'Confirmed'), none = B.patterns.filter(p => p.tier === 'NotSeen');
     const name = p => `${p.kind === 'low' ? 'Lows' : 'Highs'} in the ${p.part} (${p.hours.replace('–', '\u2060–\u2060')})`;
     $('brieftitle').textContent = conf.length ? `Clinic brief: ${conf.length} confirmed pattern${conf.length > 1 ? 's' : ''}` : 'Clinic brief: no confirmed pattern';
-    $('briefdata').textContent = `${$('src').textContent}. ${fmtT(rs[0].t)} – ${fmtT(rs[rs.length - 1].t)}. ` + (B.enough ? `${f1(B.days)} days, ${f0(B.wear)}% wear: enough data to interpret.` : `${f1(B.days)} days, ${f0(B.wear)}% wear: below the 14-day, 70% standard, so nothing is marked Confirmed.`);
-    $('briefflags').innerHTML = B.safety.map(f => `<p class="fail">${esc(f)}</p>`).join('');
+    $('briefdata').textContent = `${$('src').textContent}. ${fmtT(V[0].t)} – ${fmtT(V[V.length - 1].t)}. ` + (B.enough ? `${f1(B.days)} days, ${f0(B.wear)}% wear: enough data to interpret.` : `${f1(B.days)} days, ${f0(B.wear)}% wear: below the 14-day, 70% standard, so nothing is marked Confirmed.`) + ` Glucose in ${un()}.`;
+    $('briefflags').innerHTML = B.safety.map(f => `<p class="fail">${esc(tx(f))}</p>`).join('');
     $('briefrows').innerHTML = shown.map(p => { const id = p.kind + p.part; return `<tr><td><b>${name(p)}</b></td><td class="nw">${p.hits} of ${p.days} days</td><td class="st ${p.tier === 'Confirmed' ? 'fail' : 'mute'}">${p.tier}</td><td>${p.tier === 'Insufficient' ? 'Cannot be judged: too few days with readings at this time.' : esc(p.question)}</td><td class="np"><button type="button" data-ev="${p.kind}">Evidence</button></td><td>${seg(id, dec[id], [['agree', 'Agree'], ['disagree', 'Disagree']])}</td></tr>`; }).join('') || '<tr><td colspan="6">No repeated pattern found.</td></tr>';
     $('briefnone').textContent = none.length ? `Not seen, with enough data to look: ${none.map(p => name(p).toLowerCase()).join('; ')}.` : '';
   }
@@ -1636,7 +1676,7 @@ intervention on the outcome. Prefer results or conclusions over background. If t
     b.addEventListener('click', () => { if (!window.claude?.use) return window.print(); const el = { brief: $('brief'), clinic: $('v-clinic').firstElementChild, card: $('card') }[b.dataset.print].cloneNode(true); el.querySelectorAll('.np,button').forEach(x => x.remove());
       save(`glucosentinel-${b.dataset.print}.html`, 'text/html', `<!DOCTYPE html><html lang="en"><meta charset="utf-8"><title>GlucoSentinel</title><style>${document.querySelector('style').textContent}:root{color-scheme:light}</style><body class="wrap">${el.outerHTML}<p class="small">Research prototype, not a medical device.</p></body></html>`); });
   }
-  $('briefjson').addEventListener('click', () => B && save('clinic-brief.json', 'application/json', JSON.stringify({ exported: new Date().toISOString(), note: 'Research prototype, not a medical device', days: B.days, wear: B.wear, safety: B.safety, patterns: B.patterns.map(({ dates, raw, ...p }) => ({ ...p, clinician: dec[p.kind + p.part] || 'not reviewed' })) }, null, 1)));
+  $('briefjson').addEventListener('click', () => B && save('clinic-brief.json', 'application/json', JSON.stringify({ exported: new Date().toISOString(), note: 'Research prototype, not a medical device', days: B.days, wear: B.wear, safety: B.safety.map(f => GS.say(f)), patterns: B.patterns.map(({ dates, raw, ...p }) => ({ ...p, clinician: dec[p.kind + p.part] || 'not reviewed' })) }, null, 1)));
 
   // ---- Evidence curator ----
   let E = null, tab = 'ExplicitOnly';
@@ -1749,73 +1789,89 @@ intervention on the outcome. Prefer results or conclusions over background. If t
   $('mxjson').addEventListener('click', () => save('mined-effects.json', 'application/json', JSON.stringify({ exported: new Date().toISOString(), note: 'Research prototype. Abstract-level extraction; confirm against the full paper.', ...X, confirmed: MX.pool(X.rows, { confirmed: true }).map(({ rows, ...p }) => ({ ...p, pmids: rows.map(r => r.pmid) })) }, null, 1)));
   setQ(['cgm', 'hypo', 't1d']);
 
-  function demo() { rs = GS.simulate(14, 7); dec = {}; $('back').hidden = true; $('src').textContent = 'Synthetic demo data, 14 days'; run(); }
+  function demo() { rs = GS.simulate(28, 7); dec = {}; $('back').hidden = true; $('src').textContent = 'Synthetic demo data, 28 days'; run(); }
+  // ---------- did anything change since the two weeks before? ----------
+  function drawChange() {
+    const c = GS.change(rs), line = (x, what, good) => { const n = Math.abs(x.diff), w = (x.hi - x.lo) / 2, p = v => `${f1(v)} point${f1(v) === '1.0' ? '' : 's'}`; return x.clear ? `<p><b class="${x.diff > 0 === good ? 'pass' : 'fail'}">${what} ${x.diff > 0 ? 'rose' : 'fell'} by ${p(n)}</b> since the two weeks before, more than day-to-day swings explain.</p>` : `<p>${what} ${n < 0.05 ? 'did not move' : `${x.diff > 0 ? 'rose' : 'fell'} by ${p(n)}`} since the two weeks before. ${w ? `For this person anything under about ${p(w)} can be chance.` : ''}</p>`; };
+    $('change').innerHTML = !c ? '<p class="small mute">No comparison with the two weeks before: that needs 10 well-covered days in each.</p>' : line(c.tir, 'Time in range', true) + line(c.tbr, `Time below ${gs(70)}`, false)
+      + '<details class="np"><summary>Why small changes are not called</summary><p class="small">We dealt the weeks of 1,025 people with type 1 diabetes into two halves of the same month, so nothing had changed between them. Time in range still differed by 5 points or more in 53% of people, and by 10 or more in 20%. This check called a change in 2.8% of them for time in range and 0.8% for lows. It compares the last 14 days with the 14 before, whichever period is shown, and it does not say why something changed.</p></details>';
+  }
   // ---------- low in the next 30 min: two numbers, two alarms, clinic check ----------
   function drawWarn() {
-    const w = WN.now(rs), s = WN.scan(rs);
-    $('warntitle').textContent = !w ? 'Is a low coming in the next 30 minutes?' : w.low ? 'Glucose is already below 70' : `Risk of a low in the next 30 minutes: ${w.risk < 0.01 ? 'under 1' : f0(100 * w.risk)}%`;
-    $('warnline').textContent = !w ? 'Not available: the last two 15-minute readings are needed, with no gap.' : w.low ? `Latest reading ${f0(w.now)} mg/dL. Check with a fingerstick or your CGM.`
-      : `Now ${f0(w.now)} mg/dL, ${w.change < 0 ? `down ${f0(-w.change)}` : w.change > 0 ? `up ${f0(w.change)}` : 'unchanged'} in 15 minutes. If that repeats, the next value is ${f0(w.next)}. ${w.alert ? 'That is below 70: check with a fingerstick or your CGM.' : 'That stays at or above 70.'} For type 1 diabetes only. This figure uses two readings and what happened to 1,702 other people; the forecast at the top learns from this record, so the two can differ.`;
+    const w = WN.now(rs), s = WN.scan(V);
+    $('warntitle').textContent = !w ? 'Is a low coming in the next 30 minutes?' : w.low ? `Glucose is already below ${gs(70)}` : `Risk of a low in the next 30 minutes: ${w.risk < 0.01 ? 'under 1' : f0(100 * w.risk)}%`;
+    $('warnline').textContent = !w ? 'Not available: a reading from 15 minutes before the last one is needed.' : w.low ? `Latest reading ${gs(w.now)} ${un()}. Check with a fingerstick or your CGM.`
+      : `At the last reading: ${gs(w.now)} ${un()}, ${w.change < 0 ? `down ${gs(-w.change)}` : w.change > 0 ? `up ${gs(w.change)}` : 'unchanged'} in 15 minutes. If that repeats, the next value is ${w.next < 39 ? `below ${gs(40)}` : gs(w.next)}. ${w.alert ? `That is below ${gs(70)}: check with a fingerstick or your CGM.` : `That stays at or above ${gs(70)}.`} For type 1 diabetes only. This figure uses two readings and what happened to 1,702 other people; the forecast at the top learns from this record, so the two can differ.`;
     setQuick(w);
     const row = (n, r) => `<tr><td>${n}</td><td>${s.events ? `${r.caught} of ${s.events}` : 'no lows to judge'}</td><td>${s.days >= 1 ? (r.false / s.days).toFixed(2) : '–'}</td></tr>`;
-    $('warnrows').innerHTML = row('Glucose below 80 now', s.at80) + row('Below 70 if the last 15-min fall repeats', s.fall);
+    $('warnrows').innerHTML = row(`Glucose below ${gs(80)} now`, s.at80) + row(`Below ${gs(70)} if the last 15-min fall repeats`, s.fall);
   }
   // ---------- quick check: two typed readings ----------
-  const mm = () => $('qunit').value === 'mmol', show = g => (mm() ? f1(g / GS.MMOL) : f0(g)), unit = () => (mm() ? 'mmol/L' : 'mg/dL'), typed = id => { const v = parseFloat($(id).value.replace(',', '.')); return mm() ? v * GS.MMOL : v; };
-  function setQuick(w) { if (!w) return; $('qprev').value = show(w.prev); $('qnow').value = show(w.now); $('qsrc').textContent = `Filled with the latest two readings of: ${$('src').textContent}. Type your own to replace them.`; quick(); }
+  const mm = () => mmol, show = gs, unit = un, typed = id => { const v = parseFloat($(id).value.replace(',', '.')); return mm() ? v * GS.MMOL : v; };
+  function setQuick(w) { if (!w) return; $('qprev').value = isFinite(w.prev) ? show(w.prev) : ''; $('qnow').value = show(w.now); $('qsrc').textContent = `Filled with the latest two readings of: ${$('src').textContent}. Type your own to replace them.`; quick(); }
   function quick() {
-    const n = typed('qnow'), p = typed('qprev'), ok = [n, p].every(v => v >= 39 && v <= 401), low = ok && n < 69.95, r = ok && !low ? WN.risk(n, p) : NaN, nx = WN.next(n, p), alert = ok && !low && (nx < 69.95 || r >= 0.1), G = WN.GRID, cell = ok && !low ? WN.cell(n, p) : null, d = n - p, el = $('qout');
+    const clip = v => (v >= 20 && v <= 600 ? Math.min(401, Math.max(39, v)) : NaN), n0 = typed('qnow'), n = clip(n0), p = clip(typed('qprev')); // a value under the sensor's range is a low, never an input error
+    const low = n < 69.95, ok = low || (isFinite(n) && isFinite(p)), swap = !isFinite(n) && (mm() ? n0 > 36 * GS.MMOL : n0 >= 1.5 && n0 < 20), r = ok && !low ? WN.risk(n, p) : NaN, p0 = typed('qprev'), nx = WN.next(n0, p0), alert = ok && !low && (nx < 69.95 || r >= 0.1), G = WN.GRID, cell = ok && !low ? WN.cell(n, p) : null, d = n0 - p0, el = $('qout');
     const p1 = x => x >= 0.0995 ? `${f0(100 * x)}%` : x < 0.001 ? '<0.1%' : `${f1(100 * x)}%`;
     el.classList.toggle('on', low || alert); el.style.borderColor = ok ? '' : 'var(--line)';
     $('qlab').textContent = ok && !low ? 'Risk of a low within 30 minutes' : ''; $('qbig').textContent = !ok ? '–' : low ? 'Low now' : r < 0.01 ? 'Under 1%' : `${f0(100 * r)}%`;
-    $('qsay').textContent = !ok ? `Enter two readings between ${show(39)} and ${show(401)} ${unit()}.` : low ? `Already below ${show(70)} ${unit()}. Check with a fingerstick or your CGM.` : alert ? 'Check with a fingerstick or your CGM.' : 'No warning from these two readings.';
+    $('qsay').textContent = !ok ? (swap ? `Is that ${mm() ? 'mg/dL' : 'mmol/L'}? Change the unit.` : `Enter two readings in ${unit()}.`) : low ? `Already below ${show(70)} ${unit()}. Check with a fingerstick or your CGM.` : alert ? 'Check with a fingerstick or your CGM.' : 'No warning from these two readings.';
     $('qwhy').textContent = ok && !low ? `${Math.abs(d) < 0.05 ? 'No change' : `${d < 0 ? 'Down' : 'Up'} ${show(Math.abs(d))}`} in 15 minutes. If that repeats, the next value is ${nx < 39 ? `below ${show(40)}` : show(nx)} ${unit()}. A low can still come without warning, for example after insulin or exercise.` : '';
     $('warngrid').innerHTML = `<thead><tr><th>Glucose now</th>${G.change.map(c => `<th>${(mm() ? c.replace(/\d+/g, x => f1(x / GS.MMOL)) : c).replace(/^\w/, x => x.toUpperCase()).replace('-', '–')}</th>`).join('')}</tr></thead><tbody>${G.glucose.map((g, i) => `<tr><td class="nw">${i === G.glucose.length - 1 ? `${show(g)}+` : `${show(g)}–${show(G.glucose[i + 1] - 1)}`}</td>${G.risk[i].map((v, j) => `<td${cell && cell[0] === i && cell[1] === j ? ' class="here"' : ''} style="background:color-mix(in srgb,var(--low) ${f0(Math.min(70, 110 * v))}%,transparent)">${p1(v)}</td>`).join('')}</tr>`).join('')}</tbody>`;
-    for (const x of document.querySelectorAll('.u70')) x.textContent = `${show(70)} ${unit()}`;
     $('qeg').innerHTML = `Example: ${show(110)} fifteen minutes ago, ${show(88)} now. It fell ${mm() ? f1(6.1 - 4.9) : 22}.<br><b>${show(88)} − ${mm() ? '1.2' : 22} = ${mm() ? '3.7' : 66}</b>, below ${show(70)}: check.`;
   }
   $('qf').addEventListener('submit', e => e.preventDefault());
   for (const id of ['qnow', 'qprev']) $(id).addEventListener('input', () => { $('qsrc').textContent = ''; quick(); });
-  let was = 'mg'; $('qunit').addEventListener('change', () => { const k = $('qunit').value; if (k !== was) for (const id of ['qnow', 'qprev']) { const v = parseFloat($(id).value.replace(',', '.')); if (isFinite(v)) $(id).value = k === 'mmol' ? f1(v / GS.MMOL) : f0(v * GS.MMOL); } was = k; quick(); });
+  function setUnit(u) {
+    if ((u === 'mmol') !== mmol) { const keep = ['qnow', 'qprev'].map(id => [id, typed(id)]); mmol = !mmol; for (const [id, v] of keep) if (isFinite(v)) $(id).value = gs(v); }
+    $('unit').value = $('qunit').value = u; for (const x of document.querySelectorAll('[data-g]')) x.textContent = gs(+x.dataset.g); for (const x of document.querySelectorAll('.un')) x.textContent = un();
+    if (M) render(); if (P.length) drawList(); quick();
+  }
+  for (const id of ['unit', 'qunit']) $(id).addEventListener('change', e => setUnit(e.target.value));
+  function setStrict(v) { strict = v; $('ptfor').value = $('listfor').value = +v; if (M) render(); if (P.length) drawList(); }
+  for (const id of ['ptfor', 'listfor']) $(id).addEventListener('change', e => setStrict(e.target.value === '1'));
+  $('period').addEventListener('change', run);
 
   // ---------- clinic: who to look at first, and do the risk figures hold ----------
   let P = [];
   const TRI = [['Lows first (this list)', '43% (41–46)', '18% (17–20)'], ['Highs first (this list)', '17% (15–20)', '36% (34–37)'], ['Highest average glucose', '14% (12–16)', '35% (34–37)'], ['Lowest time in range', '17% (15–19)', '35% (33–37)'], ['Highest GRI', '26% (23–29)', '34% (33–36)']];
   $('triagerows').innerHTML = TRI.map(r => `<tr>${r.map(c => `<td>${c}</td>`).join('')}</tr>`).join('');
-  const add = (name, d) => { const m = d.length > 1 ? GS.metrics(d) : null; if (!m) return false; P.push({ name, rs: d, m, s: WN.scan(d) }); return true; };
+  const add = (name, d) => { const m = d.length > 1 ? GS.metrics(GS.recent(d, 14)) : null; if (!m) return false; P.push({ name, rs: d, m, s: WN.scan(d), ch: GS.change(d), end: d[d.length - 1].t }); return true; }; // the list was tested on 14-day records
   function why(p) {
-    const m = p.m, t = p.t, out = [], strict = $('listfor').value === '1';
-    if (m.vlow >= 1) out.push(`${f1(m.vlow)}% below 54 (target under 1%)`); if (t.long) out.push(`${t.long} event${t.long > 1 ? 's' : ''} below 54 lasting 2 h or more`);
-    if (t.hit.low) out.push(`${f1(t.tbr)}% below 70 (target under ${strict ? 1 : 4}%)`); if (t.hit.high) out.push(`${f1(m.vhigh)}% above 250 (target under ${strict ? 10 : 5}%)`);
+    const m = p.m, t = p.t, out = [], old = Math.round((Math.max(...P.map(x => x.end)) - p.end) / 864e5);
+    if (m.vlow >= 1) out.push(`${f1(m.vlow)}% below ${gs(54)} (target under 1%)`); if (t.long) out.push(`${t.long} event${t.long > 1 ? 's' : ''} below ${gs(54)} lasting 2 h or more`);
+    if (t.hit.low) out.push(`${f1(t.tbr)}% below ${gs(70)} (target under ${strict ? 1 : 4}%)`); if (t.hit.high) out.push(`${f1(m.vhigh)}% above ${gs(250)} (target under ${strict ? 10 : 5}%)`);
     if (t.hit.tir && out.length < 2) out.push(`${f0(m.tir)}% in range (target over ${strict ? 50 : 70}%)`); if (t.short) out.push(`${f1(m.days)} days, ${f0(m.wear)}% wear: too little to judge fully`);
+    if (p.ch?.tbr.clear && p.ch.tbr.diff > 0) out.push(`Lows rose by ${f1(p.ch.tbr.diff)} points on the two weeks before`); if (p.ch?.tir.clear && p.ch.tir.diff < 0) out.push(`Time in range fell by ${f0(-p.ch.tir.diff)} points on the two weeks before`);
+    if (old > 14) out.push(`Last reading is ${old} days older than the newest file here`);
     return out.join('. ') || 'Low, high and in-range targets met';
   }
   function drawList() {
-    const by = $('listby').value, highs = by === 'high'; P.forEach(p => { p.t = GS.triage(p.m, $('listfor').value === '1'); }); const L = GS.rankList(P.map(p => ({ ...p.t, p })), by).map(x => x.p), n = k => L.filter(p => p.t.group === k).length, lows = n('serious') + n('low'), hi = L.filter(p => p.t.hit.high).length;
-    $('listtitle').textContent = !L.length ? 'Who to look at first' : highs ? `${hi} of ${L.length} patients spend too long above 250` : lows ? `${lows} of ${L.length} patients need a look for lows` : `No patient of ${L.length} is flagged for lows`;
-    $('list').innerHTML = L.map(p => `<li><span><b>${esc(p.name)}</b><br><span class="small ${['serious', 'low'].includes(p.t.group) ? 'fail' : 'mute'}">${GS.GROUPS[p.t.group]}</span></span><span class="why small">${why(p)}</span><span class="mini" role="img" aria-label="${f0(p.m.tir)}% in range, ${f1(p.t.tbr)}% below 70, ${f0(p.m.high + p.m.vhigh)}% above 180">${['vlow', 'low', 'tir', 'high', 'vhigh'].map(k => `<i style="width:${p.m[k]}%;background:var(--${k === 'tir' ? 'ok' : k})"></i>`).join('')}</span><button type="button" data-p="${P.indexOf(p)}" aria-label="Open ${esc(p.name)}">Open</button></li>`).join('');
-    $('listkey').textContent = L.length ? 'Bars run from below 54 (dark red) and 54–69 (red) through 70–180 (green) to 181–250 and above 250 (orange).' : ''; $('listcsv').disabled = !L.length;
+    const by = $('listby').value, highs = by === 'high'; P.forEach(p => { p.t = GS.triage(p.m, strict); }); const L = GS.rankList(P.map(p => ({ ...p.t, p })), by).map(x => x.p), n = k => L.filter(p => p.t.group === k).length, lows = n('serious') + n('low'), hi = L.filter(p => p.t.hit.high).length;
+    $('listtitle').textContent = !L.length ? 'Who to look at first' : highs ? `${hi} of ${L.length} patients spend too long above ${gs(250)}` : lows ? `${lows} of ${L.length} patients need a look for lows` : `No patient of ${L.length} is flagged for lows`;
+    $('list').innerHTML = L.map(p => `<li><span><b>${esc(p.name)}</b><br><span class="small ${['serious', 'low'].includes(p.t.group) ? 'fail' : 'mute'}">${tx(GS.GROUPS[p.t.group])}</span><br><span class="small mute">to ${esc(new Date(p.end).toLocaleDateString([], { month: 'short', day: 'numeric', year: 'numeric' }))}</span></span><span class="why small">${why(p)}</span><span class="mini" role="img" aria-label="${f0(p.m.tir)}% in range, ${f1(p.t.tbr)}% below ${gs(70)}, ${f0(p.m.high + p.m.vhigh)}% above ${gs(180)}">${['vlow', 'low', 'tir', 'high', 'vhigh'].map(k => `<i style="width:${p.m[k]}%;background:var(--${k === 'tir' ? 'ok' : k})"></i>`).join('')}</span><button type="button" data-p="${P.indexOf(p)}" aria-label="Open ${esc(p.name)}">Open</button></li>`).join('');
+    $('listkey').textContent = L.length ? `Last 14 days of each file, glucose in ${un()}. Bars run from below ${gs(54)} (dark red) and up to ${gs(70)} (red) through ${gs(70)}–${gs(180)} (green) to ${gs(250)} and above (orange).` : ''; $('listcsv').disabled = !L.length;
     drawClinic(P.map(p => p.s).filter(s => s.points)); return L;
   }
   function drawClinic(S) {
     if (!S.length) { $('clinicout').innerHTML = '<p>Choose patient files above.</p>'; return; }
     const c = WN.clinic(S), two = x => x.toFixed(2), V = { TooFew: ['Too few patients to judge', `${c.long} of ${c.patients} records have about 14 days. At least 20 are needed.`], Holds: ['The risk figures hold here', 'Repeat this check after any change of treatment or sensor.'], Wrong: ['Do not use the risk figures here', `Lows happened ${two(c.oe)} times as often as expected.`], Unclear: ['Not clear yet', 'The range still crosses the limits of 0.80 to 1.25. Add patients or days.'] }[c.verdict];
-    $('clinicout').innerHTML = `<h3 class="vd">${V[0]}</h3><p>${V[1]}</p>${c.verdict === 'TooFew' ? '' : `<p class="small">Observed lows divided by expected: <b>${two(c.oe)}</b> (95% interval ${two(c.ci[0])}–${two(c.ci[1])}) · ${c.patients} patients · ${f0(c.days)} days · ${c.events} lows</p>`}${c.events ? `<div class="scroll"><table><thead><tr><th>Alarm</th><th>Lows caught</th><th>False alerts per 24 h</th></tr></thead><tbody><tr><td>Glucose below 80 now</td><td>${f0(100 * c.at80.caught)}%</td><td>${two(c.at80.false24)}</td></tr><tr><td>Below 70 if the last 15-min fall repeats</td><td>${f0(100 * c.fall.caught)}%</td><td>${two(c.fall.false24)}</td></tr></tbody></table></div>` : ''}`;
+    $('clinicout').innerHTML = `<h3 class="vd">${V[0]}</h3><p>${V[1]}</p>${c.verdict === 'TooFew' ? '' : `<p class="small">Observed lows divided by expected: <b>${two(c.oe)}</b> (95% interval ${two(c.ci[0])}–${two(c.ci[1])}) · ${c.patients} patients · ${f0(c.days)} days · ${c.events} lows</p>`}${c.events ? `<div class="scroll"><table><thead><tr><th>Alarm</th><th>Lows caught</th><th>False alerts per 24 h</th></tr></thead><tbody><tr><td>Glucose below ${gs(80)} now</td><td>${f0(100 * c.at80.caught)}%</td><td>${two(c.at80.false24)}</td></tr><tr><td>Below ${gs(70)} if the last 15-min fall repeats</td><td>${f0(100 * c.fall.caught)}%</td><td>${two(c.fall.false24)}</td></tr></tbody></table></div>` : ''}`;
   }
   const read = async f => { const x = await f.text(); return x.trimStart().startsWith('<') ? GS.parseOhioXML(x) : GS.parseCSV(x); };
   $('clinicfiles').addEventListener('change', async e => {
     const F = [...e.target.files]; e.target.value = ''; if (!F.length) return; P = []; const bad = [];
     for (const [i, f] of F.entries()) { $('clinicst').textContent = `Reading ${i + 1} of ${F.length}…`; await new Promise(r => setTimeout(r)); try { if (!add(f.name.replace(/\.[^.]+$/, ''), await read(f))) bad.push(f.name); } catch { bad.push(f.name); } }
-    $('clinicst').textContent = bad.length ? `Not read, so not on the list: ${bad.join(', ')}` : ''; $('listline').textContent = `${P.length} file${P.length === 1 ? '' : 's'}, one patient each. Open a patient to see the full brief.`; drawList();
+    $('clinicst').textContent = bad.length ? `Not read, so not on the list: ${bad.join(', ')}` : ''; $('listline').textContent = `${P.length} file${P.length === 1 ? '' : 's'}, one patient each. Open a patient to see the full brief.`; if (P.length) setUnit(P.filter(p => p.rs.unit === 'mmol/L').length * 2 > P.length ? 'mmol' : 'mg'); drawList();
   });
   function demoClinic() { // synthetic people: [scale around the mean, shift, days]
-    P = []; [[1, 0, 14], [1.25, 10, 14], [0.7, 0, 14], [1.1, -22, 14], [1.3, 75, 14], [0.75, -8, 14], [1.2, 45, 14], [1.35, -8, 14], [0.9, 25, 14], [1.05, 5, 6], [0.8, 12, 14], [1.45, 95, 14]].forEach(([k, d, n], i) => add(`Demo ${String(i + 1).padStart(2, '0')}`, GS.simulate(n, 20 + i).map(r => ({ t: r.t, g: Math.round(Math.max(40, Math.min(400, 150 + (r.g - 150) * k + d))) }))));
-    $('clinicst').textContent = ''; $('listline').textContent = 'Synthetic demo clinic, 12 invented records. Choose your own files to replace it.'; drawList();
+    P = []; [[1, 0, 14], [1.25, 10, 14], [0.7, 0, 14], [1.1, -22, 14], [1.3, 75, 14], [0.75, -8, 14], [1.2, 45, 14], [1.35, -8, 14], [0.9, 25, 14], [1.05, 5, 6], [0.8, 12, 14], [1.45, 95, 14], [0.8, 45, 28]].forEach(([k, d, n], i) => add(`Demo ${String(i + 1).padStart(2, '0')}`, GS.simulate(n, 20 + i).map((r, j, a) => ({ t: r.t + (28 - n) * 864e5, g: Math.round(Math.max(40, Math.min(400, 150 + (r.g - 150) * k + (n > 14 && r.t - a[0].t < 14 * 864e5 ? 0 : d)))) }))));
+    $('clinicst').textContent = ''; $('listline').textContent = 'Synthetic demo clinic, 13 invented records. Choose your own files to replace it.'; drawList();
   }
   $('democlinic').addEventListener('click', demoClinic);
-  for (const id of ['listby', 'listfor']) $(id).addEventListener('change', drawList);
+  $('listby').addEventListener('change', drawList);
   $('list').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const p = P[+b.dataset.p]; rs = p.rs; dec = {}; $('src').textContent = p.name; $('back').hidden = false; location.hash = 'patient'; run(); });
-  $('listcsv').addEventListener('click', () => { const q = v => `"${String(v).replace(/^([=+\-@])/, "'$1").replace(/"/g, '""')}"`; save('clinic-list.csv', 'text/csv', ['order,patient,group,reason,days,wear_pct,below54_pct,below70_pct,in_range_pct,above250_pct,events_below54', ...drawList().map((p, i) => [i + 1, q(p.name), q(GS.GROUPS[p.t.group]), q(why(p)), f1(p.m.days), f0(p.m.wear), f1(p.m.vlow), f1(p.t.tbr), f1(p.m.tir), f1(p.m.vhigh), p.m.l2.length].join(','))].join('\n')); });
+  $('listcsv').addEventListener('click', () => { const q = v => `"${String(v).replace(/^([=+\-@])/, "'$1").replace(/"/g, '""')}"`; save('clinic-list.csv', 'text/csv', ['order,patient,last_reading,group,reason,days,wear_pct,below54_pct,below70_pct,in_range_pct,above250_pct,events_below54', ...drawList().map((p, i) => [i + 1, q(p.name), new Date(p.end - new Date(p.end).getTimezoneOffset() * MIN).toISOString().slice(0, 10), q(tx(GS.GROUPS[p.t.group])), q(why(p)), f1(p.m.days), f0(p.m.wear), f1(p.m.vlow), f1(p.t.tbr), f1(p.m.tir), f1(p.m.vhigh), p.m.l2.length].join(','))].join('\n')); });
 
   // ---------- views ----------
   const VIEWS = ['patient', 'clinic', 'check', 'research'];
@@ -1829,7 +1885,7 @@ intervention on the outcome. Prefer results or conclusions over background. If t
   $('stab').addEventListener('click', () => {
     if (!rs || !model) return; $('cmpst').textContent = 'Retraining 10 times on resampled data…'; $('stab').disabled = true;
     setTimeout(() => {
-      try { const S = GS.stability(rs, opts(), 10); $('stabout').innerHTML = `<b>Stability</b>: retrained 10 times on resampled training data, individual forecasts moved by ${f1(S.mape)} mg/dL on average and ${f1(100 * S.cii)}% of alert decisions flipped. Stable metrics do not guarantee stable individual predictions (GUSTO-1 stability study, arXiv:2609.19019).`; $('cmpst').textContent = ''; }
+      try { const S = GS.stability(GS.recent(rs, 90), opts(), 10); $('stabout').innerHTML = `<b>Stability</b>: retrained 10 times on resampled training data, individual forecasts moved by ${gd(S.mape)} ${un()} on average and ${f1(100 * S.cii)}% of alert decisions flipped. Stable metrics do not guarantee stable individual predictions (GUSTO-1 stability study, arXiv:2609.19019).`; $('cmpst').textContent = ''; }
       catch (e) { $('cmpst').textContent = e.message; }
       $('stab').disabled = false;
     }, 20);
@@ -1838,8 +1894,8 @@ intervention on the outcome. Prefer results or conclusions over background. If t
     if (!rs) return; $('cmpst').textContent = 'Training five models…'; $('cmp').disabled = true;
     setTimeout(() => {
       try {
-        const R = GS.compare(rs, opts()), best = Math.min(...R.map(r => r.rmse));
-        $('cmpout').innerHTML = `<table><thead><tr><th>Model</th><th>Interval</th><th>MAE</th><th>RMSE</th><th>Coverage</th><th>Adaptive</th><th>Sens.</th><th>ms</th></tr></thead><tbody>${R.map(r => `<tr><td>${{ ridge: 'Ridge', mlp: 'Neural net', ensemble: 'Ensemble' }[r.model]}</td><td>${r.mondrian ? 'per band' : 'standard'}</td><td>${f1(r.mae)}</td><td${r.rmse === best ? ' class="pass"' : ''}>${f1(r.rmse)}</td><td>${f0(100 * r.coverage)}%</td><td>${f0(100 * r.coverageAdaptive)}%</td><td>${f0(100 * r.sens)}%</td><td>${r.ms}</td></tr>`).join('')}</tbody></table><p class="small mute">Same chronological split for every model. No-change MAE ${f1(R[0].persistenceMae)}.</p>`;
+        const R = GS.compare(GS.recent(rs, 90), opts()), best = Math.min(...R.map(r => r.rmse));
+        $('cmpout').innerHTML = `<table><thead><tr><th>Model</th><th>Interval</th><th>MAE</th><th>RMSE</th><th>Coverage</th><th>Adaptive</th><th>Sens.</th><th>ms</th></tr></thead><tbody>${R.map(r => `<tr><td>${{ ridge: 'Ridge', mlp: 'Neural net', ensemble: 'Ensemble' }[r.model]}</td><td>${r.mondrian ? 'per band' : 'standard'}</td><td>${gd(r.mae)}</td><td${r.rmse === best ? ' class="pass"' : ''}>${gd(r.rmse)}</td><td>${f0(100 * r.coverage)}%</td><td>${f0(100 * r.coverageAdaptive)}%</td><td>${f0(100 * r.sens)}%</td><td>${r.ms}</td></tr>`).join('')}</tbody></table><p class="small mute">Same chronological split for every model. No-change MAE ${gd(R[0].persistenceMae)} ${un()}.</p>`;
         $('cmpst').textContent = '';
       } catch (e) { $('cmpst').textContent = e.message; }
       $('cmp').disabled = false;
@@ -1849,7 +1905,7 @@ intervention on the outcome. Prefer results or conclusions over background. If t
     const f = e.target.files[0]; if (!f) return;
     const d = await read(f); e.target.value = '';
     if (d.length < 2) { $('src').textContent = `${f.name} could not be read: no time and glucose columns found. Still showing the previous record.`; return; }
-    rs = d; dec = {}; $('back').hidden = true; $('src').textContent = `${f.name} · ${d.unit}`; run();
+    rs = d; dec = {}; $('back').hidden = true; $('src').textContent = `${f.name} · ${d.unit}`; M = null; setUnit(d.unit === 'mmol/L' ? 'mmol' : 'mg'); run();
   });
   const ro = new ResizeObserver(() => { drawChart(); drawAgp(); drawMon(); });
   ro.observe($('chart')); ro.observe($('agp'));

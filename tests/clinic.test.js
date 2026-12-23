@@ -31,3 +31,31 @@ test('the accuracy table in the app is the stored result, and the single file is
   for (const [k, l] of [['list', 'Lows first (this list)'], ['highsFirst', 'Highs first (this list)'], ['mean', 'Highest average glucose'], ['tir', 'Lowest time in range'], ['gri', 'Highest GRI']]) assert.ok(html.includes(`['${l}', ${f(T.lows[k])}, ${f(T.highs[k])}]`), `${l} ${f(T.lows[k])} ${f(T.highs[k])}`);
   const one = fs.readFileSync(path.join(R, 'GlucoSentinel.html'), 'utf8'); assert.equal(one, require('../scripts/bundle.js')()); assert.ok(!/<script src=/.test(one));
 });
+const iso = t => new Date(t - new Date(t).getTimezoneOffset() * 6e4).toISOString().slice(0, 19), csv = (g, step = 5) => 'time,glucose\n' + g.map((v, i) => `${iso(L(2026, 11, 2, 0, 0) + i * step * 6e4)},${v}`).join('\n');
+test('mmol/L edges: 3.9 and 10.0 are in range, 13.9 is not above 250; "<40" and ">400" are kept', () => {
+  const m = GS.metrics(GS.parseCSV(csv([3.9, 10.0, 13.9, 3.8, 14.0].flatMap(v => Array(20).fill(v.toFixed(1)))))); assert.deepEqual([m.tir, m.high, m.low, m.vhigh].map(Math.round), [40, 20, 20, 20]);
+  assert.deepEqual(GS.parseCSV(csv([90, '<40', '>400', 'LOW'])).map(r => r.g), [90, 39, 401, 39]);
+});
+test('readings sent twice or every minute do not inflate wear', () => {
+  const s = GS.simulate(14, 7).filter((_, i) => i % 10 < 4), two = GS.parseCSV('time,glucose\n' + s.flatMap(r => [`${iso(r.t)},${r.g}`, `${iso(r.t + 20000)},${r.g}`]).join('\n'));
+  assert.ok(Math.abs(GS.metrics(two).wear - 40) < 2); const day = Array.from({ length: 3 * 1440 }, (_, i) => i).filter(i => i % 1440 < 432), one = GS.parseCSV('time,glucose\n' + day.map(i => `${iso(L(2026, 11, 2, 0, 0) + i * 6e4)},120`).join('\n'));
+  assert.equal(GS.inferStep(one), 5); assert.ok(GS.metrics(one).wear < 40);
+});
+test('only the recent weeks count, and a low lasting exactly 2 h is prolonged', () => {
+  const old = GS.simulate(90, 5).map(r => ({ t: r.t, g: Math.max(80, r.g) })), e = old[old.length - 1].t, bad = old.map((r, i) => (r.t > e - 14 * 864e5 && i % 288 < 14 ? { t: r.t, g: 50 } : r));
+  assert.equal(GS.triage(GS.metrics(bad)).group, 'ok'); assert.equal(GS.triage(GS.metrics(GS.recent(bad, 14))).group, 'serious'); // the whole file hid it
+  assert.equal(GS.triage(GS.metrics(GS.parseCSV(csv([...Array(20).fill(100), ...Array(24).fill(50), ...Array(20).fill(100)])))).long, 1);
+});
+test('older or high-risk targets reach the report, the brief and the summary', () => {
+  const rs = GS.simulate(14, 7), M = { ...GS.metrics(rs), vlow: 0.2, low: 1.5, tir: 60 }, ok = s => Object.fromEntries(GS.targets(s).map(t => [t.k, t.ok(M)]));
+  assert.equal(ok(false).tbr, true); assert.equal(ok(true).tbr, false); assert.equal(ok(false).tir, false); assert.equal(ok(true).tir, true); assert.ok(!('tar' in ok(true)));
+  assert.equal(GS.brief(rs, M).safety.length, 0); assert.match(GS.say(GS.brief(rs, M, true).safety[0]), /below 70 is 1.7% \(target <1%\)/); const s = GS.llmSummary(M, rs, null, true), t = GS.narrative(s);
+  assert.match(t, /target <1%, not met/); assert.deepEqual(GS.checkGrounding(t, s).unsupported, []); assert.equal(GS.say('below {70}', true), 'below 3.9');
+});
+test('change since the two weeks before: silent on noise, calls a real shift, refuses short records', () => {
+  const rs = GS.simulate(28, 7), mid = rs[rs.length - 1].t - 14 * 864e5, up = rs.map(r => (r.t > mid ? { t: r.t, g: r.g + 60 } : r)); assert.equal(GS.change(rs).tir.clear, false);
+  const c = GS.change(up); assert.ok(c.tir.clear && c.tir.diff < 0 && c.tir.hi < 0); assert.equal(GS.change(GS.simulate(20, 7)), null);
+  const fs = require('fs'), path = require('path'), R = path.join(__dirname, '..'), w = JSON.parse(fs.readFileSync(path.join(R, 'results/change.json'))).weeks, html = fs.readFileSync(path.join(R, 'app/index.html'), 'utf8');
+  for (const x of [`${w.people.toLocaleString('en')} people`, `more in ${Math.round(w.tirMoved5)}% of people`, `10 or more in ${Math.round(w.tirMoved10)}%`, `change in ${w.tirCalled}% of them`, `${w.tbrCalled}% for lows`]) assert.ok(html.includes(x), x);
+  const T = JSON.parse(fs.readFileSync(path.join(R, 'results/triage.json'))).groups.serious; assert.ok(html.includes(`Of ${T.n} people`) && html.includes(`flag, ${Math.round(100 * T.seriousNext[0])}%`));
+});

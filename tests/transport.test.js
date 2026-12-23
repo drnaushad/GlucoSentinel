@@ -8,7 +8,7 @@ test('transport results hold aggregates only, no patient identifiers', () => {
   const s = JSON.stringify(J); assert.ok(!/\d+(\.0)?_(CITY|RBG|WISDM|SENCE|PEDAP|DLCP3|SHD|RT-CGM)/.test(s)); assert.ok(s.length < 400000);
 });
 test('robustness results: all planned checks reported, app text matches', () => {
-  const R = JSON.parse(fs.readFileSync(path.join(root, 'results/robustness.json'))), html = fs.readFileSync(path.join(root, 'app/index.html'), 'utf8');
+  const R = JSON.parse(fs.readFileSync(path.join(root, 'results/robustness.json'))), html = fs.readFileSync(path.join(root, 'app/index.html'), 'utf8').replace(/\{(\d+)\}/g, '$1');
   for (const k of ['alarm75', 'alarm80', 'alarm85', 'alarm90', 'alarm100', 'line15', 'line30']) assert.ok(R.comparator[k].two.ci.length === 2);
   for (const k of ['blinded', 'larger', 'noSharedPeople', 'abroad']) assert.ok(R[k]);
   const p = k => Math.round(100 * R.comparator[k].two.est);

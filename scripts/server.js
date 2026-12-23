@@ -8,7 +8,12 @@ const ROOT = path.resolve(__dirname, '../app'), PORT = +process.env.PORT || 8000
 const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json' };
 const send = (res, code, body, type = 'application/json') => { res.writeHead(code, { 'content-type': type }); res.end(typeof body === 'string' || Buffer.isBuffer(body) ? body : JSON.stringify(body)); };
 
-http.createServer(async (req, res) => {
+// Any website open in the same browser can send requests to 127.0.0.1. Only this app's own pages may spend the API keys.
+const LOCAL = h => /^(127\.0\.0\.1|localhost)(:\d+)?$/.test(h || '');
+const own = q => { const o = q.headers.origin; return LOCAL(q.headers.host) && (!q.url.startsWith('/api/') || ((!o || LOCAL(o.replace(/^http:\/\//, ''))) && !/^(cross|same)-site$/.test(q.headers['sec-fetch-site'] || ''))); };
+const server = http.createServer((req, res) => handle(req, res).catch(() => { if (!res.headersSent) send(res, 400, 'Bad request', 'text/plain'); }));
+async function handle(req, res) {
+  if (!own(req)) return send(res, 403, { error: 'Requests from other sites are refused' });
   const url = new URL(req.url, 'http://x');
   if (url.pathname === '/api/providers') return send(res, 200, available());
   if (url.pathname === '/api/narrate' && req.method === 'POST') {
@@ -31,7 +36,8 @@ http.createServer(async (req, res) => {
   const file = path.resolve(ROOT, '.' + (url.pathname === '/' ? '/index.html' : decodeURIComponent(url.pathname)));
   if (!file.startsWith(ROOT + path.sep)) return send(res, 403, 'Forbidden', 'text/plain');
   fs.readFile(file, (err, buf) => err ? send(res, 404, 'Not found', 'text/plain') : send(res, 200, buf, TYPES[path.extname(file)] || 'application/octet-stream'));
-}).listen(PORT, '127.0.0.1', () => {
+}
+server.listen(PORT, '127.0.0.1', () => {
   const a = available();
   console.log(`GlucoSentinel on http://127.0.0.1:${PORT}`);
   for (const [k, v] of Object.entries(a)) console.log(`  ${k.padEnd(7)} ${v.ready ? 'ready' : 'off  '}  ${v.model}  (${v.env})`);

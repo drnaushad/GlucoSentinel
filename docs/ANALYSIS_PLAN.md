@@ -90,3 +90,8 @@ Added after the larger network was seen to beat the two-number model (+3.1 point
 - **Is it the network or the finer readings?** The two-number logistic model plus the changes over the last 5 and 10 minutes (four readings, 5 min
   apart; a missing one is carried forward), same training sample as the two-number model. Compared with the two-number model and the larger network.
 - The larger network was then trained on all 13 type 1 cohorts with the same recipe and frozen for Stage 2 (results/frozen-larger-gru.npz).
+
+Added on 24 December 2026, after all results above were seen:
+- **Out-of-range readings.** The plan drops readings outside 39–401 mg/dL, which removes the deepest lows of sensors that report below 39. Only RT-CGM
+  has a meaningful number (1.9% of its readings below 70). It was scored again with those readings set to 39 or 401 (`scripts/clip.py`, file results/clip.json).
+  The planned results stand as they are.

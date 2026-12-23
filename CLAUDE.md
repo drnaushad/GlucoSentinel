@@ -28,6 +28,7 @@ calibrated uncertainty and personalization is under-served relative to retinal i
 - Shanghai external validation (open, CC BY 4.0): `python3 -P scripts/shanghai-to-csv.py <figshare dir> data/shanghai` then
   `node scripts/shanghai.js data/shanghai --stability 10 --out results/shanghai.json` (~1 min; `data/` is gitignored)
 
+- Change check: `node scripts/change.js data/diadata/work/csv28 --out results/change.json`
 - Clinic list test: `node scripts/triage.js data/diadata/work/csv28 --out results/triage.json`
 - Clinic-brief pattern recurrence: `node scripts/patterns.js data/shanghai --out results/patterns.json`
 - Transport study (main paper, DiaData): `python3 -P scripts/transport.py selftest|fit|score|explore|freeze`; `prep` reads downloads, so run it with `-I`. Steps in README
@@ -56,7 +57,10 @@ calibrated uncertainty and personalization is under-served relative to retinal i
 - Mined effects: never pool a row a person has not confirmed; printed numbers that contradict each other, or have no clear direction, are held. A failed source is shown as failed, never as "none found".
   The extraction section of `mining.js` is hash-locked by a test, same rule as `evidence.js` (hold-only changes: re-score all sets with `--bench` and note it in the benchmark).
 - Clinic list (`triage`, `rankList` in core.js): limits are consensus targets, the order is a design choice fixed before its test. Change either → re-run `scripts/triage.js`; the table in the app is tied to `results/triage.json` by a test. A short record is never "on target"; an unread file is named, never dropped silently.
-- Files: "Low"/"High" readings are kept as 39/401. Dropping them hides the deepest lows.
+- Files: "Low"/"High", "<40"/">400" are kept as 39/401. Dropping them hides the deepest lows. Never round readings at import (it costs forecast accuracy); round only when sorting into ranges.
+- The latest reading always decides: below 70 is shown as low now, whatever a forecast says, even if the reading before it is missing. Clear the previous patient's results before any slow work.
+- "Since the two weeks before" is called only by `GS.change`; never show a bare difference as improvement or worsening. Changing its rule → re-run `scripts/change.js`; the app text is tied to `results/change.json`.
+- Glucose values in text go through `gs()` or `{70}`/`{u}` tokens so both units work. A local copy makes no network request on its own.
 - Clinic brief: missing data is "Insufficient", never "not seen". Questions only, no treatment suggestions.
 - The rule-based narrative (no LLM) stays available and is the default; LLMs are optional.
 - Main study: the plan above "Deviations" in `docs/ANALYSIS_PLAN.md` is hash-locked by a test. **Never open AZT1D, T1D-UOM, BrisT1D or the Meal Time Observational Study** before `docs/CONFIRMATION_PLAN.md` is publicly registered. `results/frozen-models.json` and `results/frozen-larger-gru.npz` are not refitted. Say "to be confirmed" for the two-number model and the one-line rule until then.

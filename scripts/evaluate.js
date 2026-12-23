@@ -12,7 +12,7 @@ const out = {
   source: file || 'synthetic (seed 11, 28 days)', unit: rs.unit,
   metrics: round(Object.fromEntries(Object.entries(m).filter(([k]) => !['l1', 'l2'].includes(k)))),
   events: { below70: m.l1.length, below54: m.l2.length },
-  targets: Object.fromEntries(GS.TARGETS.map(t => [t.label, t.ok(m) ? 'met' : 'not met']))
+  targets: Object.fromEntries(GS.TARGETS.map(t => [GS.say(t.label), t.ok(m) ? 'met' : 'not met']))
 };
 try {
   if (a.includes('--compare')) out.comparison = GS.compare(rs, opts).map(round);

@@ -1,0 +1,29 @@
+{
+ "oddEven": {
+  "people": 1149,
+  "tirCalled": 0.3,
+  "tbrCalled": 0.1,
+  "tirHalfWidth": 19.9,
+  "tbrHalfWidth": 4.5,
+  "tirMoved5": 38.5,
+  "tirMoved10": 9.6
+ },
+ "weeks": {
+  "people": 1025,
+  "tirCalled": 2.8,
+  "tbrCalled": 0.8,
+  "tirHalfWidth": 19.5,
+  "tbrHalfWidth": 4.5,
+  "tirMoved5": 52.5,
+  "tirMoved10": 19.6
+ },
+ "real": {
+  "people": 1025,
+  "tirCalled": 6.9,
+  "tbrCalled": 2.7,
+  "tirHalfWidth": 19.3,
+  "tbrHalfWidth": 4.5,
+  "tirMoved5": 58.8,
+  "tirMoved10": 29.9
+ }
+}

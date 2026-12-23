@@ -10,9 +10,11 @@
   const cell = (now, prev) => { const d = prev - now; let i = GRID.glucose.length - 1; while (i > 0 && now < GRID.glucose[i]) i--; return [i, d >= 45 ? 0 : d >= 30 ? 1 : d >= 15 ? 2 : d > -15 ? 3 : 4]; };
 
   // Readings -> 15-min slots: centre 5-min bin, else the earlier neighbour, else the later. Gaps stay empty.
+  // Values outside the sensor's range count as the limit, never as missing: a reading of 35 is a low, not a gap. (The study plan dropped them; see README.)
+  const clip = g => Math.min(401, Math.max(39, g));
   function slots(rs) {
     const m = new Map();
-    for (const r of rs) { if (!(r.g >= 39 && r.g <= 401)) continue; const t = Math.round(r.t / 300000), s = Math.floor((t + 1) / 3), p = [1, 0, 2][(((t + 1) % 3) + 3) % 3], o = m.get(s); if (!o || p < o.p) m.set(s, { p, g: r.g }); }
+    for (const r of rs) { if (!(r.g > 0)) continue; const t = Math.round(r.t / 300000), s = Math.floor((t + 1) / 3), p = [1, 0, 2][(((t + 1) % 3) + 3) % 3], o = m.get(s); if (!o || p < o.p) m.set(s, { p, g: clip(r.g) }); }
     const k = [...m.keys()].sort((a, b) => a - b), a = Array(k.length ? k[k.length - 1] - k[0] + 1 : 0).fill(NaN); k.forEach(s => (a[s - k[0]] = m.get(s).g)); return { a, first: k[0] };
   }
   // One record: how often lows followed, how often they were expected, and what two alarms would have done.
@@ -28,8 +30,10 @@
     return { points, days: points / DAY, lows, expected, events: ev.length, at80: judge(g => g < 80), fall: judge((g, p) => next(g, p) < LOW) };
   }
   function now(rs) {
-    const { a } = slots(rs), g = a[a.length - 1], p = a[a.length - 2]; if (!(g >= 39) || !(p >= 39)) return null;
-    return { now: g, prev: p, change: g - p, next: next(g, p), risk: risk(g, p), low: g < LOW, alert: g >= LOW && next(g, p) < LOW, cell: cell(g, p) };
+    // Always the latest reading itself and the one nearest to 15 min before it, not the slot centres: those can be 5 min old.
+    const L = rs[rs.length - 1]; if (!L || !(L.g > 0)) return null; const want = L.t - 900000, q = rs.slice(-30).filter(r => r.g > 0 && r.t < L.t && Math.abs(r.t - want) <= 330000).sort((x, y) => Math.abs(x.t - want) - Math.abs(y.t - want))[0];
+    if (L.g < LOW) return { t: L.t, now: L.g, prev: q ? q.g : NaN, low: true, alert: true }; if (!q) return null; const g = clip(L.g), p = clip(q.g);
+    return { t: L.t, now: L.g, prev: q.g, change: g - p, next: next(g, p), risk: risk(g, p), low: false, alert: next(g, p) < LOW, cell: cell(g, p) };
   }
   // A clinic's own records: are the risks right here? Range 0.80-1.25 and 20 patients x 14 days come from the analysis plan and its result.
   function clinic(S, B = 1000) {

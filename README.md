@@ -27,6 +27,8 @@ Chance is 20%. No single order finds both. More than half of serious events stil
 Same data as the main study, so this is a check of the app, not a new validation cohort. Reproduce: `node scripts/triage.js data/diadata/work/csv28 --out results/triage.json`
 
 ## What it does
+- **Did anything change?** The last 14 days against the 14 before, called only when it exceeds this person's own day-to-day swings. With nothing changed, time in range still moved 5 points or more in 53% of 1,025 people; this check called 2.8%. Reproduce: `node scripts/change.js data/diadata/work/csv28 --out results/change.json`
+- **mg/dL or mmol/L everywhere**, set from the file; report period 14 (default), 30 or 90 days; targets for most adults or for older/high-risk adults in both views.
 - **Consensus CGM report** — TIR/TBR/TAR, CV, GMI, GRI, level 1/2 hypoglycaemia events, AGP (ATTD 2019).
 - **Three forecasters, one honest comparison** — ridge (linear), a neural network (1 hidden layer, 16 tanh units,
   Adam, early stopping, seeded so results reproduce) and their ensemble; inputs are level, 5–30 min trends and time of
@@ -62,6 +64,20 @@ node scripts/llm-bench.js --n 10                                # multi-LLM grou
 python3 -P scripts/shanghai-to-csv.py <figshare unzip dir> data/shanghai   # needs pandas, openpyxl, xlrd
 node scripts/shanghai.js data/shanghai --stability 10 --out results/shanghai.json   # external validation (~1 min)
 ```
+
+## Audit, 24 December 2026
+Every item was reproduced before it was fixed and now has a test.
+- A latest reading under 39 mg/dL was treated as missing; the quick check refused it as an input error; the two-reading panel could use a value 5 minutes old. The latest reading now always decides.
+- The forecast panel could say "No low predicted" while glucose was already low.
+- After a new file was opened, the previous patient's results (and any AI text) stayed on screen under the new name until training finished.
+- 10.0 mmol/L counted as high and 13.9 as very high. Ranges now use whole mg/dL; readings keep full precision for the forecaster.
+- `<40` and `>400` were dropped. Readings sent twice inflated sensor wear, up to double.
+- The clinic list used the whole file, so a long quiet record hid a bad last fortnight. It now uses the last 14 days, as in its test.
+- A low of exactly 2 hours was not counted as prolonged. Corrected results: 526 people flagged for serious lows (was 522); the shares in the table are unchanged.
+- The local server crashed on a malformed address and accepted requests from other websites, which could have spent the API keys.
+- A local copy asked Google for a font. It now contacts nobody unless you search or ask a language model.
+
+The app sets out-of-range readings to 39 or 401; the study plan drops them. In RT-CGM, the only cohort where it matters, the gain is 12.4 points instead of 12.2 (`scripts/clip.py`).
 
 ## Main study: do low-glucose warnings hold up in a new clinic? (open data only)
 No hospital data needed. **1,702 people with type 1 diabetes, 11 cohorts, 47,658 patient-days, 34,401 lows** (DiaData, CC BY-NC 4.0), plus 97
@@ -221,7 +237,7 @@ https://claude.ai/artifact/C5kyMjDBAbNEc2inqmgy5r
 
 ## Claude Code setup
 - `CLAUDE.md` — project rules and clinical guardrails.
-- `.mcp.json` — BioMCP, PubMed, NotebookLM (notebook alias `diabetes-ai`).
+- `.mcp.json` (not in the repository: it holds paths of one computer; copy `.mcp.example.json`) — BioMCP, PubMed, NotebookLM (notebook alias `diabetes-ai`).
 - `.claude/skills/` — `cgm-metrics`, `evidence-scan`, `clinical-safety-review`.
 - `plugins/glucosentinel/` — shareable plugin: the three skills, agent `clinical-evidence-reviewer`,
   commands `/validate-model`, `/evidence`. Install: `/plugin marketplace add ./` then `/plugin install glucosentinel@limho`.
@@ -260,3 +276,10 @@ Gaps from `artificial-intelligence-in-diabetes_f8662e.pdf` and 2025–26 literat
 | 4 | Federated per-clinic training | Equity: reach under-served sites without moving data | research |
 | 5 | LLM narrative of the AGP, grounded in computed metrics only | Clinician time; metrics stay deterministic | built; rating study planned |
 | 6 | Retina + CGM multimodal complication risk | Retina is a systemic biomarker (CKD, CVD) | idea |
+
+## Data and licences
+- No patient data is in this repository. Raw recordings stay in `data/`, which git ignores. `results/` holds aggregate results, per-record scores for the public Shanghai dataset, and trained models.
+- DiaData version 3, CC BY-NC 4.0, doi:10.5281/zenodo.17285631. The frozen models were trained on it, so treat them as non-commercial too.
+- ShanghaiT1DM/T2DM, CC BY 4.0, doi:10.6084/m9.figshare.20444397.
+- OhioT1DM needs a data use agreement and is never committed.
+- No licence has been chosen for the code yet. Until then all rights are reserved.

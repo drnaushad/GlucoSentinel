@@ -14,7 +14,9 @@
 
   // CSV with a time column and a glucose column (mg/dL or mmol/L, auto-detected).
   /* Plain time,glucose files and the CSV layouts of Dexcom Clarity, LibreView, Glooko and CareLink. The header may follow title rows.
-     "Low"/"High" (outside the sensor's range) are kept as 39/401: dropping them would hide the deepest lows. Fingerstick rows are skipped. */
+     "Low"/"High", "<40"/">400" (outside the sensor's range) are kept as 39/401: dropping them would hide the deepest lows. Fingerstick rows are skipped.
+     Readings closer together than a sensor makes them (two receivers, 1-minute data, the repeated hour when clocks go back) are thinned:
+     counted twice, they inflate wear and time in range. */
   function parseCSV(text) {
     const lines = text.replace(/^\uFEFF/, '').trim().split(/\r?\n/), T = /time|date/, G = /glucose|sgv|value|\bbg\b/;
     const cut = (l, d) => { const c = []; let v = '', q = false; for (const ch of l) { if (ch === '"') q = !q; else if (ch === d && !q) { c.push(v.trim()); v = ''; } else v += ch; } c.push(v.trim()); return c; };
@@ -31,13 +33,19 @@
     const read = dayFirst => { let bad = 0, a = Infinity, b = -Infinity; const t = raw.map(r => { const v = at(r[0], dayFirst); isFinite(v) ? (a = Math.min(a, v), b = Math.max(b, v)) : bad++; return v; }); return { t, bad, span: b - a }; };
     let D = read(false); if (raw.length && P.test(raw[0][0])) { const E = read(true); if (E.bad < D.bad || (E.bad === D.bad && E.span < D.span)) D = E; }
     const out = [];
-    raw.forEach(([, v, e], i) => { if (egv && e !== 'EGV') return; const lim = /^lo(w)?$/i.test(v) ? 39 : /^hi(gh)?$/i.test(v) ? 401 : 0, g = lim || parseFloat(v.replace(',', '.')); if (isFinite(D.t[i]) && g > 0) out.push({ t: D.t[i], g, lim }); });
+    raw.forEach(([, v, e], i) => { if (egv && e !== 'EGV') return; const lim = /^(lo(w)?$|<)/i.test(v) ? 39 : /^(hi(gh)?$|>)/i.test(v) ? 401 : 0, g = lim || parseFloat(v.replace(',', '.')); if (isFinite(D.t[i]) && g > 0) out.push({ t: D.t[i], g, lim }); });
     out.sort((a, b) => a.t - b.t);
     const num = out.filter(r => !r.lim), unit = num.length && quantile(num.map(r => r.g), 0.5) < 30 ? 'mmol/L' : 'mg/dL';
     for (const r of out) { if (unit === 'mmol/L' && !r.lim) r.g *= MMOL; delete r.lim; }
-    out.unit = unit;
-    return out;
+    const kept = thin(out); kept.unit = unit;
+    return kept;
   }
+  function thin(rs) {
+    const d = rs.slice(1, 4001).map((r, i) => r.t - rs[i].t).filter(x => x > 0), min = (d.length && quantile(d, 0.5) < 4 * MIN ? 4.5 : 2.5) * MIN;
+    let last = -Infinity; return rs.filter(r => r.t - last >= min && (last = r.t, true));
+  }
+  // The most recent `days` of a record, ending at its last reading. `skip` steps back that many days first.
+  const recent = (rs, days, skip = 0) => { if (!rs.length) return rs; const e = rs[rs.length - 1].t - skip * 1440 * MIN; return rs.filter(r => r.t > e - days * 1440 * MIN && r.t <= e); };
 
   // OhioT1DM XML (Marling & Bunescu 2020): <glucose_level><event ts="DD-MM-YYYY HH:MM:SS" value="mg/dL"/>
   function parseOhioXML(text) {
@@ -77,10 +85,10 @@
   }
 
   // International Consensus on Time in Range (Battelino, Diabetes Care 2019) + GRI (Klonoff 2023).
-  // Sampling interval in minutes (median gap, rounded to 5): 5 for Dexcom/Medtronic, 15 for FreeStyle Libre.
+  // Sampling interval in minutes (median gap; near a multiple of 5 it is that multiple): 5 for Dexcom/Medtronic, 15 for FreeStyle Libre.
   function inferStep(rs) {
     const d = []; for (let i = 1; i < Math.min(rs.length, 2000); i++) d.push((rs[i].t - rs[i - 1].t) / MIN);
-    return Math.max(1, Math.round(quantile(d, 0.5) / 5) * 5 || 5);
+    const m = quantile(d, 0.5), r5 = Math.round(m / 5) * 5; return !(m > 0) ? 5 : Math.abs(m - r5) <= 0.75 ? r5 : Math.max(1, Math.round(m));
   }
 
   function metrics(rs, step = inferStep(rs)) {
@@ -88,36 +96,42 @@
     if (n < 2) return null;
     const mean = sum(g) / n;
     const sd = Math.sqrt(sum(g.map(x => (x - mean) ** 2)) / (n - 1));
-    const pct = f => 100 * g.filter(f).length / n;
+    // Ranges use whole mg/dL: 10.0 mmol/L is 180.2 and belongs in range, 13.9 is 250.4 and is not above 250. Rounding the readings themselves would cost the forecaster accuracy.
+    const w = g.map(Math.round), pct = f => 100 * w.filter(f).length / n;
     const vlow = pct(x => x < 54), low = pct(x => x >= 54 && x < 70), tir = pct(x => x >= 70 && x <= 180),
       high = pct(x => x > 180 && x <= 250), vhigh = pct(x => x > 250);
     const spanMin = (rs[n - 1].t - rs[0].t) / MIN + step;
     const hypoC = vlow + 0.8 * low, hyperC = vhigh + 0.5 * high, gri = Math.min(100, 3 * hypoC + 1.6 * hyperC);
     return {
-      n, days: spanMin / 1440, wear: Math.min(100, 100 * n * step / spanMin),
+      n, step, days: spanMin / 1440, wear: Math.min(100, 100 * n * step / spanMin),
       mean, sd, cv: 100 * sd / mean, gmi: 3.31 + 0.02392 * mean,
       vlow, low, tir, high, vhigh, hypoC, hyperC, gri, griZone: 'ABCDE'[Math.min(4, Math.floor(gri / 20))],
       l1: events(rs, 70, step), l2: events(rs, 54, step)
     };
   }
 
-  // Consensus targets for most adults with T1D/T2D (older / high-risk: tbr70 <1%, tir >50%).
+  // {70} marks a glucose value, so the page can show it in mg/dL or mmol/L.
+  const say = (s, mmol = false) => s.replace(/\{(\d+)\}/g, (_, v) => (mmol ? (v / MMOL).toFixed(1) : v));
+  const enough = M => M.days >= 13.5 && M.wear >= 70, prolonged = M => M.l2.filter(e => e.end - e.start + (M.step || 0) * MIN >= 120 * MIN).length;
+  // Consensus targets for most adults with T1D/T2D. The consensus gives older or high-risk adults their own limits and none for time above 180.
+  const LIMITS = strict => (strict ? { tbr: 1, vlow: 1, vhigh: 10, tir: 50 } : { tbr: 4, vlow: 1, vhigh: 5, tir: 70 });
+  const targets = strict => { const L = LIMITS(strict); return TARGETS.filter(t => !strict || t.k !== 'tar').map(t => (strict && L[t.k] ? { ...t, goal: `${t.k === 'tir' ? '>' : '<'}${L[t.k]}%`, ok: m => (t.k === 'tir' ? m.tir > L.tir : (t.v ? t.v(m) : m[t.k]) < L[t.k]) } : t)); };
   const TARGETS = [
-    { k: 'tir', label: 'Time in range 70–180', ok: m => m.tir > 70, goal: '>70%' },
-    { k: 'tbr', label: 'Time below 70', ok: m => m.vlow + m.low < 4, goal: '<4%', v: m => m.vlow + m.low },
-    { k: 'vlow', label: 'Time below 54', ok: m => m.vlow < 1, goal: '<1%' },
-    { k: 'tar', label: 'Time above 180', ok: m => m.high + m.vhigh < 25, goal: '<25%', v: m => m.high + m.vhigh },
-    { k: 'vhigh', label: 'Time above 250', ok: m => m.vhigh < 5, goal: '<5%' },
+    { k: 'tir', label: 'Time in range {70}–{180}', ok: m => m.tir > 70, goal: '>70%' },
+    { k: 'tbr', label: 'Time below {70}', ok: m => m.vlow + m.low < 4, goal: '<4%', v: m => m.vlow + m.low },
+    { k: 'vlow', label: 'Time below {54}', ok: m => m.vlow < 1, goal: '<1%' },
+    { k: 'tar', label: 'Time above {180}', ok: m => m.high + m.vhigh < 25, goal: '<25%', v: m => m.high + m.vhigh },
+    { k: 'vhigh', label: 'Time above {250}', ok: m => m.vhigh < 5, goal: '<5%' },
     { k: 'cv', label: 'Glycaemic variability (CV)', ok: m => m.cv <= 36, goal: '≤36%' },
-    { k: 'wear', label: 'Sensor wear', ok: m => m.wear >= 70 && m.days >= 14, goal: '≥70% over 14 d' }
+    { k: 'wear', label: 'Sensor wear', ok: enough, goal: '≥70% over 14 d' }
   ];
 
   /* Clinic list: who to look at first. Limits are the consensus targets (Battelino 2019), for most adults or for older/high-risk adults;
      2 h or more below 54 is the consensus "prolonged" event. The order (lows, highs, missing data, the rest) is a design choice, fixed before
      scripts/triage.js was run. Short records keep a low or high flag; without one they are "cannot judge", never "on target". */
-  const GROUPS = { serious: 'Time below 54', low: 'Time below 70', high: 'Time above 250', short: 'Not enough data', tir: 'Time in range', ok: 'Targets met' };
+  const GROUPS = { serious: 'Time below {54}', low: 'Time below {70}', high: 'Time above {250}', short: 'Not enough data', tir: 'Time in range', ok: 'Targets met' };
   function triage(M, strict = false) {
-    const L = strict ? { tbr: 1, vhigh: 10, tir: 50 } : { tbr: 4, vhigh: 5, tir: 70 }, tbr = M.vlow + M.low, long = M.l2.filter(e => e.end - e.start >= 120 * MIN).length, short = M.days < 13.5 || M.wear < 70;
+    const L = LIMITS(strict), tbr = M.vlow + M.low, long = prolonged(M), short = !enough(M);
     const hit = { serious: M.vlow >= 1 || long > 0, low: tbr >= L.tbr, high: M.vhigh >= L.vhigh, short, tir: M.tir <= L.tir, ok: true };
     const group = Object.keys(GROUPS).find(k => hit[k]), key = { serious: M.vlow, low: tbr, high: M.vhigh, short: -M.wear, tir: -M.tir, ok: -M.tir }[group];
     return { group, key, short, long, tbr, vhigh: M.vhigh, hit };
@@ -380,7 +394,7 @@
     const fx = f(x), yh = rs[i].g + fx, qi = model.mondrian ? model.qG[band(rs[i].g)] : q;
     const occl = ks => { const z = x.slice(); ks.forEach(k => { z[k] = model.means[k]; }); return fx - f(z); };
     return {
-      t: rs[i].t + model.horizon * MIN, now: rs[i].g, yhat: yh, lo: yh - qi, hi: yh + qi, risk: model.risk(rs[i].g, fx),
+      t: rs[i].t + model.horizon * MIN, now: rs[i].g, low: rs[i].g < 70, yhat: yh, lo: yh - qi, hi: yh + qi, risk: model.risk(rs[i].g, fx),
       alert: model.alert === 'interval' ? yh - qi < 70 : model.risk(rs[i].g, fx) >= model.alert,
       band: BANDS[band(rs[i].g)], clamped: Math.abs(model.predict(x)) > lim,
       contrib: [{ f: 'Current level', v: occl([1]) }, ...Array.from({ length: lags }, (_, k) => ({ f: `Change over ${(k + 1) * step} min`, v: occl([k + 2]) })),
@@ -421,8 +435,8 @@
   // ---------- LLM layer: numbers come from code, language from the model, every number is checked ----------
   const r1 = x => Math.round(x * 10) / 10;
   // De-identified, aggregate facts only. No raw readings, timestamps or identifiers leave the device.
-  function llmSummary(M, rs, model) {
-    const P = agp(rs), block = k => P.slice(k * 8, k * 8 + 8);
+  function llmSummary(M, rs, model, strict = false) {
+    const P = agp(rs), L = LIMITS(strict), block = k => P.slice(k * 8, k * 8 + 8);
     const med = (b, j) => r1(quantile(b.map(p => p[j]).filter(isFinite), 0.5));
     return {
       period_days: r1(M.days), sensor_wear_pct: r1(M.wear), mean_mgdl: r1(M.mean), gmi_pct: r1(M.gmi), cv_pct: r1(M.cv),
@@ -430,7 +444,8 @@
       tar_above180_pct: r1(M.high + M.vhigh), tar_above250_pct: r1(M.vhigh), gri: r1(M.gri), gri_zone: M.griZone,
       hypo_events_below70: M.l1.length, hypo_events_below54: M.l2.length,
       nocturnal_hypo_events_00_06: M.l1.filter(e => new Date(e.start).getHours() < 6).length,
-      targets_met: Object.fromEntries(TARGETS.map(t => [t.label, t.ok(M)])),
+      targets_for: strict ? 'older or high-risk adults' : 'most adults', target_limits_pct: { tir_above: L.tir, tbr70_below: L.tbr, tbr54_below: L.vlow, tar250_below: L.vhigh },
+      targets_met: Object.fromEntries(targets(strict).map(t => [say(t.label), t.ok(M)])),
       profile_4h_blocks: ['00-04', '04-08', '08-12', '12-16', '16-20', '20-24'].map((w, k) => ({ window: w, median: med(block(k), 2), p5: med(block(k), 0), p95: med(block(k), 4) })),
       forecast_validation: model ? { horizon_min: model.horizon, mae_mgdl: r1(model.test.mae), no_change_mae_mgdl: r1(model.test.persistenceMae),
         interval_coverage_pct: r1(100 * model.test.coverage), low_sensitivity_pct: r1(100 * model.test.sens) } : null
@@ -471,15 +486,15 @@ Rules:
      from the summary, so it always passes checkGrounding. Also the non-LLM comparator arm in Study B. */
   function narrative(s) {
     const met = (v, ok, goal) => `${v}% (target ${goal}, ${ok ? 'met' : 'not met'})`;
-    const tbr70 = s.tbr_below70_pct < 4, tbr54 = s.tbr_below54_pct < 1;
+    const T = s.target_limits_pct, tbr70 = s.tbr_below70_pct < T.tbr70_below, tbr54 = s.tbr_below54_pct < T.tbr54_below;
     const blocks = s.profile_4h_blocks.filter(b => isFinite(b.median));
     const peak = blocks.reduce((p, c) => (c.median > p.median ? c : p), blocks[0]);
     const trough = blocks.reduce((p, c) => (c.p5 < p.p5 ? c : p), blocks[0]);
-    const enough = s.period_days >= 14 && s.sensor_wear_pct >= 70;
+    const full = enough({ days: s.period_days, wear: s.sensor_wear_pct });
     const out = [
-      `1. Data: ${s.period_days} days with ${s.sensor_wear_pct}% sensor wear, ${enough ? 'sufficient for interpretation' : 'below the 14-day, 70% standard, so interpret with caution'}.`,
-      `2. Hypoglycaemia${tbr70 && tbr54 ? '' : ' (priority)'}: time below 70 is ${met(s.tbr_below70_pct, tbr70, '<4%')} and below 54 is ${met(s.tbr_below54_pct, tbr54, '<1%')}; ${s.hypo_events_below70} events below 70, ${s.hypo_events_below54} below 54, ${s.nocturnal_hypo_events_00_06} starting between 00-06.`,
-      `3. Time in range 70-180 is ${met(s.tir_70_180_pct, s.tir_70_180_pct > 70, '>70%')}; above 180 is ${s.tar_above180_pct}% and above 250 is ${s.tar_above250_pct}%. Mean glucose ${s.mean_mgdl} mg/dL, GMI ${s.gmi_pct}%.`,
+      `1. Data: ${s.period_days} days with ${s.sensor_wear_pct}% sensor wear, ${full ? 'sufficient for interpretation' : 'below the 14-day, 70% standard, so interpret with caution'}.`,
+      `2. Hypoglycaemia${tbr70 && tbr54 ? '' : ' (priority)'}: time below 70 is ${met(s.tbr_below70_pct, tbr70, `<${T.tbr70_below}%`)} and below 54 is ${met(s.tbr_below54_pct, tbr54, `<${T.tbr54_below}%`)}; ${s.hypo_events_below70} events below 70, ${s.hypo_events_below54} below 54, ${s.nocturnal_hypo_events_00_06} starting between 00-06.`,
+      `3. Time in range 70-180 is ${met(s.tir_70_180_pct, s.tir_70_180_pct > T.tir_above, `>${T.tir_above}%`)}; above 180 is ${s.tar_above180_pct}% and above 250 is ${s.tar_above250_pct}%. Mean glucose ${s.mean_mgdl} mg/dL, GMI ${s.gmi_pct}%.`,
       `4. Variability: CV ${s.cv_pct}%, ${s.cv_pct <= 36 ? 'stable (target ≤36%)' : 'unstable (target ≤36%), which raises hypoglycaemia risk'}. GRI ${s.gri}, zone ${s.gri_zone}.`,
       `5. Daily pattern: median glucose is highest in ${peak.window} (${peak.median} mg/dL); the lowest 5th percentile, ${trough.p5} mg/dL, falls in ${trough.window}.`,
       `6. Questions for the visit: ${s.nocturnal_hypo_events_00_06 > 0 ? 'What precedes the night-time lows?' : tbr70 ? 'Are hypoglycaemia symptoms still recognised?' : 'When do the lows happen, and are they felt?'} ${s.tar_above180_pct >= 25 ? `What drives the rise in ${peak.window}?` : 'Which daily routines keep glucose in range, and are they sustainable?'}`,
@@ -502,7 +517,7 @@ Rules:
      Insufficient: fewer than 5 assessable days, so no judgement (never reported as "no pattern"). */
   function patterns(rs, step = inferStep(rs)) {
     const cells = new Map(), key = t => { const d = new Date(t); return `${d.getFullYear()}-${d.getMonth()}-${d.getDate()}|${Math.floor(d.getHours() / 6)}`; };
-    for (const r of rs) { const k = key(r.t); const c = cells.get(k) || cells.set(k, { n: 0, hi: 0, low: false, part: +k.split('|')[1], t: r.t }).get(k); c.n++; if (r.g > 180) c.hi += step; }
+    for (const r of rs) { const k = key(r.t); const c = cells.get(k) || cells.set(k, { n: 0, hi: 0, low: false, part: +k.split('|')[1], t: r.t }).get(k); c.n++; if (Math.round(r.g) > 180) c.hi += step; }
     for (const e of events(rs, 70, step)) for (let t = e.start; t <= e.end; t += step * MIN) { const c = cells.get(key(t)); if (c) c.low = true; }
     const need = 0.7 * 360 / step, out = [];
     for (const kind of ['low', 'high']) DAYPARTS.forEach(([part, hours], i) => {
@@ -514,16 +529,29 @@ Rules:
   // One-page brief for a visit. Data below the consensus standard (14 days, 70% wear) caps every pattern at Review. Questions, never treatment.
   const ASK = { low: { night: 'What happens before night-time lows, and does the person wake?', morning: 'What precedes the morning lows: breakfast timing, activity, a missed meal?', afternoon: 'What precedes the afternoon lows: activity, a late or missed meal?', evening: 'What precedes the evening lows: activity earlier in the day, a delayed meal?' },
     high: { night: 'What does the late evening look like before glucose stays high overnight?', morning: 'What does breakfast time look like on the high mornings?', afternoon: 'What does lunch time look like on the high afternoons?', evening: 'What do dinner and evening snacks look like on the high days?' } };
-  function brief(rs, M = metrics(rs)) {
-    const enough = M.days >= 13.5 && M.wear >= 70, rank = { Confirmed: 0, Review: 1, Insufficient: 2, NotSeen: 3 };
-    const P = patterns(rs).map(p => ({ ...p, raw: p.tier, tier: p.tier === 'Confirmed' && !enough ? 'Review' : p.tier, question: ASK[p.kind][p.part] }));
+  function brief(rs, M = metrics(rs), strict = false) {
+    const full = enough(M), L = LIMITS(strict), rank = { Confirmed: 0, Review: 1, Insufficient: 2, NotSeen: 3 };
+    const P = patterns(rs).map(p => ({ ...p, raw: p.tier, tier: p.tier === 'Confirmed' && !full ? 'Review' : p.tier, question: ASK[p.kind][p.part] }));
     const tbr = M.vlow + M.low, flags = [];
-    if (M.vlow >= 1) flags.push(`Time below 54 mg/dL is ${r1(M.vlow)}% (target <1%), ${M.l2.length} events`);
-    if (tbr >= 4) flags.push(`Time below 70 mg/dL is ${r1(tbr)}% (target <4%)`);
-    const long = M.l2.filter(e => e.end - e.start >= 120 * MIN).length; if (long) flags.push(`${long} prolonged event${long > 1 ? 's' : ''} below 54 mg/dL lasting 2 h or more`);
-    return { enough, days: M.days, wear: M.wear, safety: flags, patterns: P.sort((a, b) => rank[a.tier] - rank[b.tier] || (a.kind === 'low' ? 0 : 1) - (b.kind === 'low' ? 0 : 1) || b.rate - a.rate) };
+    if (M.vlow >= 1) flags.push(`Time below {54} is ${r1(M.vlow)}% (target <1%), ${M.l2.length} events`);
+    if (tbr >= L.tbr) flags.push(`Time below {70} is ${r1(tbr)}% (target <${L.tbr}%)`);
+    const long = prolonged(M); if (long) flags.push(`${long} prolonged event${long > 1 ? 's' : ''} below {54} lasting 2 h or more`);
+    return { enough: full, days: M.days, wear: M.wear, safety: flags, patterns: P.sort((a, b) => rank[a.tier] - rank[b.tier] || (a.kind === 'low' ? 0 : 1) - (b.kind === 'low' ? 0 : 1) || b.rate - a.rate) };
   }
 
-  const api = { parseCSV, parseOhioXML, llmSummary, checkGrounding, safetyFlags, narrative, NARRATIVE_PROMPT, patterns, brief, probRate, metrics, events, agp, fit, compare, forecast, windows, trainMLP, stability, inferStep, avgPrecision, netBenefit, decisionCurve, riskCalibration, BANDS, simulate, quantile, TARGETS, MMOL, GROUPS, triage, rankList };
+  /* Did the last two weeks differ from the two before, beyond this person's own day-to-day swings? Welch interval on daily values (a day needs 70% of
+     its readings; 10 such days on each side). 99%, because a clinic list repeats the test for every patient. scripts/change.js measures how often it is wrong. */
+  function change(rs, days = 14, step = inferStep(rs)) {
+    const e = rs.length ? rs[rs.length - 1].t : 0, D = Array.from({ length: 2 * days }, () => []); for (const r of rs) { const k = Math.floor((e - r.t) / (1440 * MIN)); if (k < 2 * days) D[k].push(Math.round(r.g)); }
+    const full = D.map(g => g.length >= 0.7 * 1440 / step), A = D.filter((_, k) => k < days && full[k]), B = D.filter((_, k) => k >= days && full[k]);
+    return A.length < 10 || B.length < 10 ? null : { tir: welch(A, B, x => x >= 70 && x <= 180), tbr: welch(A, B, x => x < 70), days: [A.length, B.length] };
+  }
+  function welch(A, B, f) { // difference in mean daily share of readings, percentage points
+    const v = [A, B].map(S => S.map(g => 100 * g.filter(f).length / g.length)), m = v.map(x => sum(x) / x.length), s = v.map((x, i) => sum(x.map(y => (y - m[i]) ** 2)) / (x.length - 1) / x.length), se2 = s[0] + s[1];
+    const df = se2 ? se2 ** 2 / (s[0] ** 2 / (v[0].length - 1) + s[1] ** 2 / (v[1].length - 1)) : 1, z = 2.5758, t = z + (z ** 3 + z) / (4 * df) + (5 * z ** 5 + 16 * z ** 3 + 3 * z) / (96 * df * df), w = t * Math.sqrt(se2), d = m[0] - m[1];
+    return { diff: d, lo: d - w, hi: d + w, clear: w > 0 && Math.abs(d) > w };
+  }
+
+  const api = { parseCSV, thin, recent, change, targets, say, enough, parseOhioXML, llmSummary, checkGrounding, safetyFlags, narrative, NARRATIVE_PROMPT, patterns, brief, probRate, metrics, events, agp, fit, compare, forecast, windows, trainMLP, stability, inferStep, avgPrecision, netBenefit, decisionCurve, riskCalibration, BANDS, simulate, quantile, TARGETS, MMOL, GROUPS, triage, rankList };
   if (typeof module === 'object' && module.exports) module.exports = api; else root.GS = api;
 })(typeof self !== 'undefined' ? self : this);

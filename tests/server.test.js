@@ -9,5 +9,9 @@ test('local server serves the app, blocks path traversal, refuses a proposal wit
     for (const f of ['core.js', 'evidence.js', 'evidence-library.js']) assert.ok((await (await fetch(`${u}/${f}`)).text()).startsWith('/*'), f);
     assert.notEqual((await fetch(u + '/..%2fpackage.json')).status, 200);
     assert.equal((await fetch(u + '/api/propose', { method: 'POST', body: JSON.stringify({ provider: 'claude' }) })).status, 502);
+    // Another website in the same browser must not be able to spend the keys, and a malformed address must not stop the server.
+    const raw = (path, headers, method = 'GET') => new Promise((ok, no) => require('http').request({ host: '127.0.0.1', port: 8137, path, method, headers }, r => { r.resume(); ok(r.statusCode); }).on('error', no).end(method === 'POST' ? '{"provider":"claude"}' : undefined));
+    assert.equal(await raw('/api/narrate', { origin: 'https://evil.example' }, 'POST'), 403); assert.equal(await raw('/api/providers', { host: 'evil.example' }), 403); assert.equal(await raw('/api/narrate', { origin: 'http://127.0.0.1:8137' }, 'POST'), 502);
+    assert.equal(await raw('/%', {}), 400); assert.equal(await raw('//', {}), 400); assert.equal(await raw('/', {}), 200);
   } finally { p.kill(); }
 });

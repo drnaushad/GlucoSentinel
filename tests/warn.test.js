@@ -20,3 +20,10 @@ test('clinic check refuses fewer than 20 long records and flags risks that are w
   assert.equal(W.clinic(L(12, () => 20)).verdict, 'TooFew'); assert.equal(W.clinic(L(40, i => 18 + i % 5)).verdict, 'Holds'); assert.equal(W.clinic(L(40, i => 50 + i % 5)).verdict, 'Wrong'); assert.equal(W.clinic(L(24, i => (i % 6 ? 5 : 100))).verdict, 'Unclear');
 });
 test('demo data runs through the scan', () => { const s = W.scan(GS.simulate(14, 7)); assert.ok(s.points > 1000 && s.expected > 0); });
+test('the latest reading always decides: under-range values, a missing previous reading and slot timing cannot hide a low', () => {
+  const at = (g, step, k = 0) => g.map((v, i) => ({ t: (i * step + k) * 60000, g: v }));
+  for (const k of [0, 5, 10]) assert.equal(W.now(at([110, 110, 110, 110, 75, 75, 66], 5, k)).low, true, `offset ${k}`); // used to read 75 at one offset
+  assert.equal(W.now(at([100, 60, 35], 15)).now, 35); assert.equal(W.now(at([55], 5)).low, true); assert.equal(W.now([]), null);
+  const n = W.now(at([120, 118, 112, 104, 95], 5)); assert.equal(n.now, 95); assert.equal(n.prev, 118);
+  const g = Array(40).fill(120); g.splice(20, 4, 100, 84, 38, 37); assert.equal(W.scan(at(g, 15)).events, 1); // 38 and 37 used to be a gap
+});

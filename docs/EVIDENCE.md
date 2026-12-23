@@ -78,6 +78,7 @@ PubMed records retrieved 2026-12-23 via the PubMed MCP.
 ## Clinic list (PubMed, 23 December 2026)
 - Limits: Battelino 2019 (doi:10.2337/dci19-0028). Older/high-risk adults: <1% below 70, >50% in range, <10% above 250. Prolonged event: 2 h or more below 54.
 - Prior art: Stanford's list cut review time from 3.2 to 1.3 min per patient per week (Ferstad 2021, doi:10.1111/pedi.13256); in 2021 it changed to put readings below 54 first, with no significant change in time in range (doi:10.1016/j.ijmedinf.2025.106050). The idea is not new; the open, in-browser version and the multi-cohort test are ours.
+- Change since the two weeks before: 14 days estimate 3-month time in range with R² 0.84–0.86 (Riddlesworth 2018, doi:10.1089/dia.2017.0455), so two reports from one person differ by chance. Our test (`scripts/change.js`, `results/change.json`, 1,025 people, alternating weeks of one month): time in range differs by ≥5 points in 53% and ≥10 in 20% with nothing changed; the app's 99% interval on daily values calls 2.8% (time in range) and 0.8% (below 70). Its 14-day window, 10-day minimum and 99% level are design choices.
 - Our test: `results/triage.json`. Lows-first order fixed beforehand; highs-first added after the first result. Patients within a cohort only; closed-loop and blinded-sensor periods are mixed in; not a new validation cohort.
 
 ## Closest published work, 2023 onwards (PubMed, 23 December 2026)
