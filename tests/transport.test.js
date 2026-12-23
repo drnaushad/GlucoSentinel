@@ -19,3 +19,7 @@ test('larger network is the one named in the confirmation plan', () => {
   const h = crypto.createHash('sha256').update(fs.readFileSync(path.join(root, 'results/frozen-larger-gru.npz'))).digest('hex');
   assert.ok(fs.readFileSync(path.join(root, 'docs/CONFIRMATION_PLAN.md'), 'utf8').includes(h));
 });
+test('no result file holds personal details or readings of a participant', () => {
+  const bad = []; (function walk(o, p) { if (o && typeof o === 'object') for (const [k, v] of Object.entries(o)) { if (/^(age|sex|race|ethnicity|hba1c|glucose|dob|name)$/i.test(k) && p.includes('rows')) bad.push(p + k); walk(v, `${p}${k}.`); } })(Object.fromEntries(fs.readdirSync(path.join(root, 'results')).filter(f => f.endsWith('.json') && !/benchmark/.test(f)).map(f => [f, JSON.parse(fs.readFileSync(path.join(root, 'results', f)))])), '');
+  assert.deepEqual(bad.slice(0, 3), []);
+});

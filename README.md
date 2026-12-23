@@ -278,7 +278,7 @@ Gaps from `artificial-intelligence-in-diabetes_f8662e.pdf` and 2025–26 literat
 | 6 | Retina + CGM multimodal complication risk | Retina is a systemic biomarker (CKD, CVD) | idea |
 
 ## Data and licences
-- No patient data is in this repository. Raw recordings stay in `data/`, which git ignores. `results/` holds aggregate results, per-record scores for the public Shanghai dataset, and trained models.
+- No patient data is in this repository. Raw recordings stay in `data/`, which git ignores. `results/` holds aggregate results, model scores per record of the public Shanghai dataset (its public record number, no personal details), and trained models.
 - DiaData version 3, CC BY-NC 4.0, doi:10.5281/zenodo.17285631. The frozen models were trained on it, so treat them as non-commercial too.
 - ShanghaiT1DM/T2DM, CC BY 4.0, doi:10.6084/m9.figshare.20444397.
 - OhioT1DM needs a data use agreement and is never committed.

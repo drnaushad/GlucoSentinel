@@ -154,6 +154,6 @@ if (B) {
 const leaks = rows.filter(r => r.leak).length;
 console.log(`\nLeakage tripwire (AP or sens&spec > 0.99 with ≥20 lows): ${leaks} of ${rows.length} fits flagged.`);
 out.leakageFlags = leaks;
-out.rows = rows.map(r => ({ ...r, scored: undefined }));
+out.rows = rows.map(({ scored, sex, age, hba1c, ...r }) => r); // model scores only, no personal details
 const file = opt('--out');
 if (file) { fs.mkdirSync(path.dirname(file), { recursive: true }); fs.writeFileSync(file, JSON.stringify(out, null, 1)); console.log(`Saved ${file}`); }
