@@ -1,0 +1,15 @@
+{
+  "mcpServers": {
+    "biomcp": {
+      "command": "biomcp",
+      "args": ["serve"]
+    },
+    "pubmed": {
+      "type": "http",
+      "url": "https://pubmed.mcp.claude.com/mcp"
+    },
+    "notebooklm-mcp": {
+      "command": "notebooklm-mcp"
+    }
+  }
+}

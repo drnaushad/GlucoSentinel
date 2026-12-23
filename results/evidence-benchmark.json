@@ -1,0 +1,1602 @@
+{
+ "labeller": "single AI reader (Claude), blind to predictions; NOT independent clinician labels",
+ "rounds": [
+  {
+   "set": 1,
+   "rules": "3901931c79f7",
+   "n": 52,
+   "accepted": 14,
+   "correct": 8,
+   "note": "random abstracts, 6 questions"
+  },
+  {
+   "set": 2,
+   "rules": "18b10939efb0",
+   "n": 60,
+   "accepted": 20,
+   "correct": 13,
+   "note": "random abstracts, 6 new questions"
+  },
+  {
+   "set": 3,
+   "rules": "dddadbde0e88",
+   "n": 45,
+   "accepted": 45,
+   "correct": 37,
+   "oppositeDirection": 1,
+   "note": "random sample of accepted rows (121 of 432 screened), 10 new questions; direction judged without seeing the prediction"
+  }
+ ],
+ "items": [
+  {
+   "set": 1,
+   "pmid": "34647140",
+   "q": {
+    "intervention": "plgs",
+    "outcome": "hypo",
+    "population": "t1d"
+   },
+   "label": "favours"
+  },
+  {
+   "set": 1,
+   "pmid": "33579715",
+   "q": {
+    "intervention": "plgs",
+    "outcome": "hypo",
+    "population": "t1d"
+   },
+   "label": "none-answer"
+  },
+  {
+   "set": 1,
+   "pmid": "33813244",
+   "q": {
+    "intervention": "plgs",
+    "outcome": "hypo",
+    "population": "t1d"
+   },
+   "label": "none-answer"
+  },
+  {
+   "set": 1,
+   "pmid": "29191844",
+   "q": {
+    "intervention": "plgs",
+    "outcome": "hypo",
+    "population": "t1d"
+   },
+   "label": "favours"
+  },
+  {
+   "set": 1,
+   "pmid": "31335193",
+   "q": {
+    "intervention": "plgs",
+    "outcome": "hypo",
+    "population": "t1d"
+   },
+   "label": "favours"
+  },
+  {
+   "set": 1,
+   "pmid": "23883408",
+   "q": {
+    "intervention": "plgs",
+    "outcome": "hypo",
+    "population": "t1d"
+   },
+   "label": "favours"
+  },
+  {
+   "set": 1,
+   "pmid": "27835037",
+   "q": {
+    "intervention": "plgs",
+    "outcome": "hypo",
+    "population": "t1d"
+   },
+   "label": "none-answer"
+  },
+  {
+   "set": 1,
+   "pmid": "30585769",
+   "q": {
+    "intervention": "plgs",
+    "outcome": "hypo",
+    "population": "t1d"
+   },
+   "label": "none-answer"
+  },
+  {
+   "set": 1,
+   "pmid": "32738022",
+   "q": {
+    "intervention": "plgs",
+    "outcome": "hypo",
+    "population": "t1d"
+   },
+   "label": "favours"
+  },
+  {
+   "set": 1,
+   "pmid": "32907828",
+   "q": {
+    "intervention": "plgs",
+    "outcome": "hypo",
+    "population": "t1d"
+   },
+   "label": "none-answer"
+  },
+  {
+   "set": 1,
+   "pmid": "43016670",
+   "q": {
+    "intervention": "cgm",
+    "outcome": "hba1c",
+    "population": "t2d"
+   },
+   "label": "none-answer"
+  },
+  {
+   "set": 1,
+   "pmid": "38090767",
+   "q": {
+    "intervention": "cgm",
+    "outcome": "hba1c",
+    "population": "t2d"
+   },
+   "label": "favours"
+  },
+  {
+   "set": 1,
+   "pmid": "42901039",
+   "q": {
+    "intervention": "cgm",
+    "outcome": "hba1c",
+    "population": "t2d"
+   },
+   "label": "none-answer"
+  },
+  {
+   "set": 1,
+   "pmid": "42798338",
+   "q": {
+    "intervention": "cgm",
+    "outcome": "hba1c",
+    "population": "t2d"
+   },
+   "label": "none-answer"
+  },
+  {
+   "set": 1,
+   "pmid": "41038677",
+   "q": {
+    "intervention": "cgm",
+    "outcome": "hba1c",
+    "population": "t2d"
+   },
+   "label": "none-answer"
+  },
+  {
+   "set": 1,
+   "pmid": "41591479",
+   "q": {
+    "intervention": "cgm",
+    "outcome": "hba1c",
+    "population": "t2d"
+   },
+   "label": "none-answer"
+  },
+  {
+   "set": 1,
+   "pmid": "42047631",
+   "q": {
+    "intervention": "cgm",
+    "outcome": "hba1c",
+    "population": "t2d"
+   },
+   "label": "favours"
+  },
+  {
+   "set": 1,
+   "pmid": "40023292",
+   "q": {
+    "intervention": "cgm",
+    "outcome": "hba1c",
+    "population": "t2d"
+   },
+   "label": "none-answer"
+  },
+  {
+   "set": 1,
+   "pmid": "41109846",
+   "q": {
+    "intervention": "cgm",
+    "outcome": "hba1c",
+    "population": "t2d"
+   },
+   "label": "favours"
+  },
+  {
+   "set": 1,
+   "pmid": "42687658",
+   "q": {
+    "intervention": "cgm",
+    "outcome": "hba1c",
+    "population": "t2d"
+   },
+   "label": "favours"
+  },
+  {
+   "set": 1,
+   "pmid": "42533279",
+   "q": {
+    "intervention": "aid",
+    "outcome": "hypo",
+    "population": "t1d"
+   },
+   "label": "none-answer"
+  },
+  {
+   "set": 1,
+   "pmid": "37574494",
+   "q": {
+    "intervention": "aid",
+    "outcome": "hypo",
+    "population": "t1d"
+   },
+   "label": "no difference"
+  },
+  {
+   "set": 1,
+   "pmid": "37729080",
+   "q": {
+    "intervention": "aid",
+    "outcome": "hypo",
+    "population": "t1d"
+   },
+   "label": "favours"
+  },
+  {
+   "set": 1,
+   "pmid": "38011519",
+   "q": {
+    "intervention": "aid",
+    "outcome": "hypo",
+    "population": "t1d"
+   },
+   "label": "favours"
+  },
+  {
+   "set": 1,
+   "pmid": "38372246",
+   "q": {
+    "intervention": "aid",
+    "outcome": "hypo",
+    "population": "t1d"
+   },
+   "label": "none-answer"
+  },
+  {
+   "set": 1,
+   "pmid": "42257315",
+   "q": {
+    "intervention": "aid",
+    "outcome": "hypo",
+    "population": "t1d"
+   },
+   "label": "none-answer"
+  },
+  {
+   "set": 1,
+   "pmid": "39284173",
+   "q": {
+    "intervention": "aid",
+    "outcome": "hypo",
+    "population": "t1d"
+   },
+   "label": "none-answer"
+  },
+  {
+   "set": 1,
+   "pmid": "39797667",
+   "q": {
+    "intervention": "aid",
+    "outcome": "hypo",
+    "population": "t1d"
+   },
+   "label": "none-answer"
+  },
+  {
+   "set": 1,
+   "pmid": "38700489",
+   "q": {
+    "intervention": "aid",
+    "outcome": "hypo",
+    "population": "t1d"
+   },
+   "label": "no difference"
+  },
+  {
+   "set": 1,
+   "pmid": "41216773",
+   "q": {
+    "intervention": "aid",
+    "outcome": "hypo",
+    "population": "t1d"
+   },
+   "label": "none-answer"
+  },
+  {
+   "set": 1,
+   "pmid": "20541825",
+   "q": {
+    "intervention": "intensive",
+    "outcome": "severe",
+    "population": "t2d"
+   },
+   "label": "against"
+  },
+  {
+   "set": 1,
+   "pmid": "19819121",
+   "q": {
+    "intervention": "intensive",
+    "outcome": "severe",
+    "population": "t2d"
+   },
+   "label": "mixed"
+  },
+  {
+   "set": 1,
+   "pmid": "41817689",
+   "q": {
+    "intervention": "SGLT2 inhibitor, SGLT2 inhibitors, empagliflozin, dapagliflozin, canagliflozin",
+    "outcome": "mortality",
+    "population": "t2d"
+   },
+   "label": "no difference"
+  },
+  {
+   "set": 1,
+   "pmid": "40324721",
+   "q": {
+    "intervention": "SGLT2 inhibitor, SGLT2 inhibitors, empagliflozin, dapagliflozin, canagliflozin",
+    "outcome": "mortality",
+    "population": "t2d"
+   },
+   "label": "favours"
+  },
+  {
+   "set": 1,
+   "pmid": "41140367",
+   "q": {
+    "intervention": "SGLT2 inhibitor, SGLT2 inhibitors, empagliflozin, dapagliflozin, canagliflozin",
+    "outcome": "mortality",
+    "population": "t2d"
+   },
+   "label": "none-answer"
+  },
+  {
+   "set": 1,
+   "pmid": "39014523",
+   "q": {
+    "intervention": "SGLT2 inhibitor, SGLT2 inhibitors, empagliflozin, dapagliflozin, canagliflozin",
+    "outcome": "mortality",
+    "population": "t2d"
+   },
+   "label": "none-answer"
+  },
+  {
+   "set": 1,
+   "pmid": "36443792",
+   "q": {
+    "intervention": "SGLT2 inhibitor, SGLT2 inhibitors, empagliflozin, dapagliflozin, canagliflozin",
+    "outcome": "mortality",
+    "population": "t2d"
+   },
+   "label": "none-answer"
+  },
+  {
+   "set": 1,
+   "pmid": "42249978",
+   "q": {
+    "intervention": "SGLT2 inhibitor, SGLT2 inhibitors, empagliflozin, dapagliflozin, canagliflozin",
+    "outcome": "mortality",
+    "population": "t2d"
+   },
+   "label": "favours"
+  },
+  {
+   "set": 1,
+   "pmid": "38914124",
+   "q": {
+    "intervention": "SGLT2 inhibitor, SGLT2 inhibitors, empagliflozin, dapagliflozin, canagliflozin",
+    "outcome": "mortality",
+    "population": "t2d"
+   },
+   "label": "none-answer"
+  },
+  {
+   "set": 1,
+   "pmid": "43173364",
+   "q": {
+    "intervention": "SGLT2 inhibitor, SGLT2 inhibitors, empagliflozin, dapagliflozin, canagliflozin",
+    "outcome": "mortality",
+    "population": "t2d"
+   },
+   "label": "none-answer"
+  },
+  {
+   "set": 1,
+   "pmid": "40887630",
+   "q": {
+    "intervention": "SGLT2 inhibitor, SGLT2 inhibitors, empagliflozin, dapagliflozin, canagliflozin",
+    "outcome": "mortality",
+    "population": "t2d"
+   },
+   "label": "none-answer"
+  },
+  {
+   "set": 1,
+   "pmid": "40689549",
+   "q": {
+    "intervention": "SGLT2 inhibitor, SGLT2 inhibitors, empagliflozin, dapagliflozin, canagliflozin",
+    "outcome": "mortality",
+    "population": "t2d"
+   },
+   "label": "none-answer"
+  },
+  {
+   "set": 1,
+   "pmid": "42264961",
+   "q": {
+    "intervention": "exercise, physical activity, resistance training",
+    "outcome": "hypo",
+    "population": "t1d"
+   },
+   "label": "none-answer"
+  },
+  {
+   "set": 1,
+   "pmid": "39905638",
+   "q": {
+    "intervention": "exercise, physical activity, resistance training",
+    "outcome": "hypo",
+    "population": "t1d"
+   },
+   "label": "none-answer"
+  },
+  {
+   "set": 1,
+   "pmid": "23134339",
+   "q": {
+    "intervention": "exercise, physical activity, resistance training",
+    "outcome": "hypo",
+    "population": "t1d"
+   },
+   "label": "none-answer"
+  },
+  {
+   "set": 1,
+   "pmid": "37053529",
+   "q": {
+    "intervention": "exercise, physical activity, resistance training",
+    "outcome": "hypo",
+    "population": "t1d"
+   },
+   "label": "none-answer"
+  },
+  {
+   "set": 1,
+   "pmid": "36981876",
+   "q": {
+    "intervention": "exercise, physical activity, resistance training",
+    "outcome": "hypo",
+    "population": "t1d"
+   },
+   "label": "none-answer"
+  },
+  {
+   "set": 1,
+   "pmid": "40288154",
+   "q": {
+    "intervention": "exercise, physical activity, resistance training",
+    "outcome": "hypo",
+    "population": "t1d"
+   },
+   "label": "none-answer"
+  },
+  {
+   "set": 1,
+   "pmid": "34867812",
+   "q": {
+    "intervention": "exercise, physical activity, resistance training",
+    "outcome": "hypo",
+    "population": "t1d"
+   },
+   "label": "no difference"
+  },
+  {
+   "set": 1,
+   "pmid": "42262529",
+   "q": {
+    "intervention": "exercise, physical activity, resistance training",
+    "outcome": "hypo",
+    "population": "t1d"
+   },
+   "label": "none-answer"
+  },
+  {
+   "set": 1,
+   "pmid": "41966452",
+   "q": {
+    "intervention": "exercise, physical activity, resistance training",
+    "outcome": "hypo",
+    "population": "t1d"
+   },
+   "label": "none-answer"
+  },
+  {
+   "set": 1,
+   "pmid": "30895735",
+   "q": {
+    "intervention": "exercise, physical activity, resistance training",
+    "outcome": "hypo",
+    "population": "t1d"
+   },
+   "label": "none-answer"
+  },
+  {
+   "set": 2,
+   "pmid": "32312858",
+   "q": {
+    "intervention": "cgm",
+    "outcome": "tir",
+    "population": "t2d"
+   },
+   "label": "favours"
+  },
+  {
+   "set": 2,
+   "pmid": "39527030",
+   "q": {
+    "intervention": "cgm",
+    "outcome": "tir",
+    "population": "t2d"
+   },
+   "label": "no difference"
+  },
+  {
+   "set": 2,
+   "pmid": "39716288",
+   "q": {
+    "intervention": "cgm",
+    "outcome": "tir",
+    "population": "t2d"
+   },
+   "label": "none-answer"
+  },
+  {
+   "set": 2,
+   "pmid": "39694328",
+   "q": {
+    "intervention": "cgm",
+    "outcome": "tir",
+    "population": "t2d"
+   },
+   "label": "none-answer"
+  },
+  {
+   "set": 2,
+   "pmid": "41651803",
+   "q": {
+    "intervention": "cgm",
+    "outcome": "tir",
+    "population": "t2d"
+   },
+   "label": "none-answer"
+  },
+  {
+   "set": 2,
+   "pmid": "42002475",
+   "q": {
+    "intervention": "cgm",
+    "outcome": "tir",
+    "population": "t2d"
+   },
+   "label": "none-answer"
+  },
+  {
+   "set": 2,
+   "pmid": "42474912",
+   "q": {
+    "intervention": "cgm",
+    "outcome": "tir",
+    "population": "t2d"
+   },
+   "label": "none-answer"
+  },
+  {
+   "set": 2,
+   "pmid": "42133904",
+   "q": {
+    "intervention": "cgm",
+    "outcome": "tir",
+    "population": "t2d"
+   },
+   "label": "favours"
+  },
+  {
+   "set": 2,
+   "pmid": "40467033",
+   "q": {
+    "intervention": "cgm",
+    "outcome": "tir",
+    "population": "t2d"
+   },
+   "label": "no difference"
+  },
+  {
+   "set": 2,
+   "pmid": "36992733",
+   "q": {
+    "intervention": "cgm",
+    "outcome": "tir",
+    "population": "t2d"
+   },
+   "label": "favours"
+  },
+  {
+   "set": 2,
+   "pmid": "42420766",
+   "q": {
+    "intervention": "aid",
+    "outcome": "hba1c",
+    "population": "t1d"
+   },
+   "label": "none-answer"
+  },
+  {
+   "set": 2,
+   "pmid": "37551542",
+   "q": {
+    "intervention": "aid",
+    "outcome": "hba1c",
+    "population": "t1d"
+   },
+   "label": "favours"
+  },
+  {
+   "set": 2,
+   "pmid": "37171467",
+   "q": {
+    "intervention": "aid",
+    "outcome": "hba1c",
+    "population": "t1d"
+   },
+   "label": "none-answer"
+  },
+  {
+   "set": 2,
+   "pmid": "37094750",
+   "q": {
+    "intervention": "aid",
+    "outcome": "hba1c",
+    "population": "t1d"
+   },
+   "label": "favours"
+  },
+  {
+   "set": 2,
+   "pmid": "40105270",
+   "q": {
+    "intervention": "aid",
+    "outcome": "hba1c",
+    "population": "t1d"
+   },
+   "label": "none-answer"
+  },
+  {
+   "set": 2,
+   "pmid": "38377327",
+   "q": {
+    "intervention": "aid",
+    "outcome": "hba1c",
+    "population": "t1d"
+   },
+   "label": "none-answer"
+  },
+  {
+   "set": 2,
+   "pmid": "38377315",
+   "q": {
+    "intervention": "aid",
+    "outcome": "hba1c",
+    "population": "t1d"
+   },
+   "label": "favours"
+  },
+  {
+   "set": 2,
+   "pmid": "39819904",
+   "q": {
+    "intervention": "aid",
+    "outcome": "hba1c",
+    "population": "t1d"
+   },
+   "label": "none-answer"
+  },
+  {
+   "set": 2,
+   "pmid": "41134589",
+   "q": {
+    "intervention": "aid",
+    "outcome": "hba1c",
+    "population": "t1d"
+   },
+   "label": "none-answer"
+  },
+  {
+   "set": 2,
+   "pmid": "35450868",
+   "q": {
+    "intervention": "aid",
+    "outcome": "hba1c",
+    "population": "t1d"
+   },
+   "label": "favours"
+  },
+  {
+   "set": 2,
+   "pmid": "23928867",
+   "q": {
+    "intervention": "metformin",
+    "outcome": "hba1c",
+    "population": "t1d"
+   },
+   "label": "favours"
+  },
+  {
+   "set": 2,
+   "pmid": "31468649",
+   "q": {
+    "intervention": "metformin",
+    "outcome": "hba1c",
+    "population": "t1d"
+   },
+   "label": "none-answer"
+  },
+  {
+   "set": 2,
+   "pmid": "25369141",
+   "q": {
+    "intervention": "metformin",
+    "outcome": "hba1c",
+    "population": "t1d"
+   },
+   "label": "no difference"
+  },
+  {
+   "set": 2,
+   "pmid": "34277985",
+   "q": {
+    "intervention": "metformin",
+    "outcome": "hba1c",
+    "population": "t1d"
+   },
+   "label": "none-answer"
+  },
+  {
+   "set": 2,
+   "pmid": "10230643",
+   "q": {
+    "intervention": "metformin",
+    "outcome": "hba1c",
+    "population": "t1d"
+   },
+   "label": "none-answer"
+  },
+  {
+   "set": 2,
+   "pmid": "29870029",
+   "q": {
+    "intervention": "metformin",
+    "outcome": "hba1c",
+    "population": "t1d"
+   },
+   "label": "favours"
+  },
+  {
+   "set": 2,
+   "pmid": "19496776",
+   "q": {
+    "intervention": "metformin",
+    "outcome": "hba1c",
+    "population": "t1d"
+   },
+   "label": "no difference"
+  },
+  {
+   "set": 2,
+   "pmid": "35707462",
+   "q": {
+    "intervention": "metformin",
+    "outcome": "hba1c",
+    "population": "t1d"
+   },
+   "label": "favours"
+  },
+  {
+   "set": 2,
+   "pmid": "27935183",
+   "q": {
+    "intervention": "metformin",
+    "outcome": "hba1c",
+    "population": "t1d"
+   },
+   "label": "none-answer"
+  },
+  {
+   "set": 2,
+   "pmid": "35351535",
+   "q": {
+    "intervention": "metformin",
+    "outcome": "hba1c",
+    "population": "t1d"
+   },
+   "label": "favours"
+  },
+  {
+   "set": 2,
+   "pmid": "41472878",
+   "q": {
+    "intervention": "semaglutide, liraglutide, dulaglutide, tirzepatide",
+    "outcome": "mortality",
+    "population": "t2d"
+   },
+   "label": "no difference"
+  },
+  {
+   "set": 2,
+   "pmid": "41940793",
+   "q": {
+    "intervention": "semaglutide, liraglutide, dulaglutide, tirzepatide",
+    "outcome": "mortality",
+    "population": "t2d"
+   },
+   "label": "favours"
+  },
+  {
+   "set": 2,
+   "pmid": "33197271",
+   "q": {
+    "intervention": "semaglutide, liraglutide, dulaglutide, tirzepatide",
+    "outcome": "mortality",
+    "population": "t2d"
+   },
+   "label": "none-answer"
+  },
+  {
+   "set": 2,
+   "pmid": "35579691",
+   "q": {
+    "intervention": "semaglutide, liraglutide, dulaglutide, tirzepatide",
+    "outcome": "mortality",
+    "population": "t2d"
+   },
+   "label": "no difference"
+  },
+  {
+   "set": 2,
+   "pmid": "33419635",
+   "q": {
+    "intervention": "semaglutide, liraglutide, dulaglutide, tirzepatide",
+    "outcome": "mortality",
+    "population": "t2d"
+   },
+   "label": "none-answer"
+  },
+  {
+   "set": 2,
+   "pmid": "42410309",
+   "q": {
+    "intervention": "semaglutide, liraglutide, dulaglutide, tirzepatide",
+    "outcome": "mortality",
+    "population": "t2d"
+   },
+   "label": "none-answer"
+  },
+  {
+   "set": 2,
+   "pmid": "26912057",
+   "q": {
+    "intervention": "semaglutide, liraglutide, dulaglutide, tirzepatide",
+    "outcome": "mortality",
+    "population": "t2d"
+   },
+   "label": "no difference"
+  },
+  {
+   "set": 2,
+   "pmid": "30793465",
+   "q": {
+    "intervention": "semaglutide, liraglutide, dulaglutide, tirzepatide",
+    "outcome": "mortality",
+    "population": "t2d"
+   },
+   "label": "favours"
+  },
+  {
+   "set": 2,
+   "pmid": "30566006",
+   "q": {
+    "intervention": "semaglutide, liraglutide, dulaglutide, tirzepatide",
+    "outcome": "mortality",
+    "population": "t2d"
+   },
+   "label": "favours"
+  },
+  {
+   "set": 2,
+   "pmid": "36934740",
+   "q": {
+    "intervention": "semaglutide, liraglutide, dulaglutide, tirzepatide",
+    "outcome": "mortality",
+    "population": "t2d"
+   },
+   "label": "none-answer"
+  },
+  {
+   "set": 2,
+   "pmid": "42466888",
+   "q": {
+    "intervention": "telemedicine, telehealth, mobile app, smartphone, digital health",
+    "outcome": "hba1c",
+    "population": "t2d"
+   },
+   "label": "favours"
+  },
+  {
+   "set": 2,
+   "pmid": "37219578",
+   "q": {
+    "intervention": "telemedicine, telehealth, mobile app, smartphone, digital health",
+    "outcome": "hba1c",
+    "population": "t2d"
+   },
+   "label": "none-answer"
+  },
+  {
+   "set": 2,
+   "pmid": "36821833",
+   "q": {
+    "intervention": "telemedicine, telehealth, mobile app, smartphone, digital health",
+    "outcome": "hba1c",
+    "population": "t2d"
+   },
+   "label": "favours"
+  },
+  {
+   "set": 2,
+   "pmid": "42354303",
+   "q": {
+    "intervention": "telemedicine, telehealth, mobile app, smartphone, digital health",
+    "outcome": "hba1c",
+    "population": "t2d"
+   },
+   "label": "no difference"
+  },
+  {
+   "set": 2,
+   "pmid": "35409853",
+   "q": {
+    "intervention": "telemedicine, telehealth, mobile app, smartphone, digital health",
+    "outcome": "hba1c",
+    "population": "t2d"
+   },
+   "label": "favours"
+  },
+  {
+   "set": 2,
+   "pmid": "38780107",
+   "q": {
+    "intervention": "telemedicine, telehealth, mobile app, smartphone, digital health",
+    "outcome": "hba1c",
+    "population": "t2d"
+   },
+   "label": "no difference"
+  },
+  {
+   "set": 2,
+   "pmid": "41429275",
+   "q": {
+    "intervention": "telemedicine, telehealth, mobile app, smartphone, digital health",
+    "outcome": "hba1c",
+    "population": "t2d"
+   },
+   "label": "none-answer"
+  },
+  {
+   "set": 2,
+   "pmid": "37710226",
+   "q": {
+    "intervention": "telemedicine, telehealth, mobile app, smartphone, digital health",
+    "outcome": "hba1c",
+    "population": "t2d"
+   },
+   "label": "favours"
+  },
+  {
+   "set": 2,
+   "pmid": "39578910",
+   "q": {
+    "intervention": "telemedicine, telehealth, mobile app, smartphone, digital health",
+    "outcome": "hba1c",
+    "population": "t2d"
+   },
+   "label": "favours"
+  },
+  {
+   "set": 2,
+   "pmid": "36346936",
+   "q": {
+    "intervention": "telemedicine, telehealth, mobile app, smartphone, digital health",
+    "outcome": "hba1c",
+    "population": "t2d"
+   },
+   "label": "no difference"
+  },
+  {
+   "set": 2,
+   "pmid": "39235266",
+   "q": {
+    "intervention": "insulin degludec, degludec, insulin icodec, icodec",
+    "outcome": "hypo",
+    "population": "t2d"
+   },
+   "label": "none-answer"
+  },
+  {
+   "set": 2,
+   "pmid": "37249450",
+   "q": {
+    "intervention": "insulin degludec, degludec, insulin icodec, icodec",
+    "outcome": "hypo",
+    "population": "t2d"
+   },
+   "label": "no difference"
+  },
+  {
+   "set": 2,
+   "pmid": "24246344",
+   "q": {
+    "intervention": "insulin degludec, degludec, insulin icodec, icodec",
+    "outcome": "hypo",
+    "population": "t2d"
+   },
+   "label": "favours"
+  },
+  {
+   "set": 2,
+   "pmid": "40808225",
+   "q": {
+    "intervention": "insulin degludec, degludec, insulin icodec, icodec",
+    "outcome": "hypo",
+    "population": "t2d"
+   },
+   "label": "no difference"
+  },
+  {
+   "set": 2,
+   "pmid": "37148899",
+   "q": {
+    "intervention": "insulin degludec, degludec, insulin icodec, icodec",
+    "outcome": "hypo",
+    "population": "t2d"
+   },
+   "label": "none-answer"
+  },
+  {
+   "set": 2,
+   "pmid": "36963632",
+   "q": {
+    "intervention": "insulin degludec, degludec, insulin icodec, icodec",
+    "outcome": "hypo",
+    "population": "t2d"
+   },
+   "label": "none-answer"
+  },
+  {
+   "set": 2,
+   "pmid": "29423761",
+   "q": {
+    "intervention": "insulin degludec, degludec, insulin icodec, icodec",
+    "outcome": "hypo",
+    "population": "t2d"
+   },
+   "label": "favours"
+  },
+  {
+   "set": 2,
+   "pmid": "38258482",
+   "q": {
+    "intervention": "insulin degludec, degludec, insulin icodec, icodec",
+    "outcome": "hypo",
+    "population": "t2d"
+   },
+   "label": "no difference"
+  },
+  {
+   "set": 2,
+   "pmid": "37354562",
+   "q": {
+    "intervention": "insulin degludec, degludec, insulin icodec, icodec",
+    "outcome": "hypo",
+    "population": "t2d"
+   },
+   "label": "none-answer"
+  },
+  {
+   "set": 2,
+   "pmid": "42168822",
+   "q": {
+    "intervention": "insulin degludec, degludec, insulin icodec, icodec",
+    "outcome": "hypo",
+    "population": "t2d"
+   },
+   "label": "no difference"
+  },
+  {
+   "set": 3,
+   "pmid": "30101378",
+   "q": {
+    "intervention": "dulaglutide, liraglutide, exenatide, semaglutide",
+    "outcome": "hypo",
+    "population": "t2d"
+   },
+   "label": "no difference"
+  },
+  {
+   "set": 3,
+   "pmid": "32311204",
+   "q": {
+    "intervention": "SGLT2 inhibitors, SGLT2 inhibitor, dapagliflozin, empagliflozin, sotagliflozin",
+    "outcome": "hba1c",
+    "population": "t1d"
+   },
+   "label": "favours"
+  },
+  {
+   "set": 3,
+   "pmid": "33074590",
+   "q": {
+    "intervention": "DPP-4 inhibitors, DPP-4 inhibitor, sitagliptin, linagliptin, vildagliptin",
+    "outcome": "hypo",
+    "population": "t2d"
+   },
+   "label": "no difference"
+  },
+  {
+   "set": 3,
+   "pmid": "35378386",
+   "q": {
+    "intervention": "dulaglutide, liraglutide, exenatide, semaglutide",
+    "outcome": "hypo",
+    "population": "t2d"
+   },
+   "label": "no difference"
+  },
+  {
+   "set": 3,
+   "pmid": "23672222",
+   "q": {
+    "intervention": "DPP-4 inhibitors, DPP-4 inhibitor, sitagliptin, linagliptin, vildagliptin",
+    "outcome": "hypo",
+    "population": "t2d"
+   },
+   "label": "no difference"
+  },
+  {
+   "set": 3,
+   "pmid": "41106502",
+   "q": {
+    "intervention": "resistance training, aerobic training, exercise training",
+    "outcome": "hba1c",
+    "population": "t2d"
+   },
+   "label": "favours"
+  },
+  {
+   "set": 3,
+   "pmid": "35273011",
+   "q": {
+    "intervention": "resistance training, aerobic training, exercise training",
+    "outcome": "hba1c",
+    "population": "t2d"
+   },
+   "label": "favours"
+  },
+  {
+   "set": 3,
+   "pmid": "26823727",
+   "q": {
+    "intervention": "DPP-4 inhibitors, DPP-4 inhibitor, sitagliptin, linagliptin, vildagliptin",
+    "outcome": "hypo",
+    "population": "t2d"
+   },
+   "label": "no difference"
+  },
+  {
+   "set": 3,
+   "pmid": "33434602",
+   "q": {
+    "intervention": "dulaglutide, liraglutide, exenatide, semaglutide",
+    "outcome": "hypo",
+    "population": "t2d"
+   },
+   "label": "no difference"
+  },
+  {
+   "set": 3,
+   "pmid": "30945047",
+   "q": {
+    "intervention": "insulin pump therapy, continuous subcutaneous insulin infusion, CSII",
+    "outcome": "hba1c",
+    "population": "t1d"
+   },
+   "label": "favours"
+  },
+  {
+   "set": 3,
+   "pmid": "37845131",
+   "q": {
+    "intervention": "bariatric surgery, metabolic surgery, gastric bypass",
+    "outcome": "mortality",
+    "population": "t2d"
+   },
+   "label": "favours"
+  },
+  {
+   "set": 3,
+   "pmid": "34970224",
+   "q": {
+    "intervention": "low-carbohydrate diet, low carbohydrate diet, ketogenic diet",
+    "outcome": "hba1c",
+    "population": "t2d"
+   },
+   "label": "favours"
+  },
+  {
+   "set": 3,
+   "pmid": "41950771",
+   "q": {
+    "intervention": "resistance training, aerobic training, exercise training",
+    "outcome": "hba1c",
+    "population": "t2d"
+   },
+   "label": "favours"
+  },
+  {
+   "set": 3,
+   "pmid": "37960315",
+   "q": {
+    "intervention": "probiotics, probiotic, synbiotic",
+    "outcome": "hba1c",
+    "population": "t2d"
+   },
+   "label": "favours"
+  },
+  {
+   "set": 3,
+   "pmid": "22098472",
+   "q": {
+    "intervention": "DPP-4 inhibitors, DPP-4 inhibitor, sitagliptin, linagliptin, vildagliptin",
+    "outcome": "hypo",
+    "population": "t2d"
+   },
+   "label": "no difference"
+  },
+  {
+   "set": 3,
+   "pmid": "26003888",
+   "q": {
+    "intervention": "DPP-4 inhibitors, DPP-4 inhibitor, sitagliptin, linagliptin, vildagliptin",
+    "outcome": "hypo",
+    "population": "t2d"
+   },
+   "label": "no difference"
+  },
+  {
+   "set": 3,
+   "pmid": "31405646",
+   "q": {
+    "intervention": "vitamin D, vitamin D3, cholecalciferol",
+    "outcome": "hba1c",
+    "population": "t2d"
+   },
+   "label": "favours"
+  },
+  {
+   "set": 3,
+   "pmid": "24390522",
+   "q": {
+    "intervention": "low-carbohydrate diet, low carbohydrate diet, ketogenic diet",
+    "outcome": "hba1c",
+    "population": "t2d"
+   },
+   "label": "favours"
+  },
+  {
+   "set": 3,
+   "pmid": "37818093",
+   "q": {
+    "intervention": "resistance training, aerobic training, exercise training",
+    "outcome": "hba1c",
+    "population": "t2d"
+   },
+   "label": "favours"
+  },
+  {
+   "set": 3,
+   "pmid": "27472929",
+   "q": {
+    "intervention": "low-carbohydrate diet, low carbohydrate diet, ketogenic diet",
+    "outcome": "hba1c",
+    "population": "t2d"
+   },
+   "label": "favours"
+  },
+  {
+   "set": 3,
+   "pmid": "40409234",
+   "q": {
+    "intervention": "probiotics, probiotic, synbiotic",
+    "outcome": "hba1c",
+    "population": "t2d"
+   },
+   "label": "not answerable"
+  },
+  {
+   "set": 3,
+   "pmid": "42698552",
+   "q": {
+    "intervention": "resistance training, aerobic training, exercise training",
+    "outcome": "hba1c",
+    "population": "t2d"
+   },
+   "label": "favours"
+  },
+  {
+   "set": 3,
+   "pmid": "29661605",
+   "q": {
+    "intervention": "probiotics, probiotic, synbiotic",
+    "outcome": "hba1c",
+    "population": "t2d"
+   },
+   "label": "no difference"
+  },
+  {
+   "set": 3,
+   "pmid": "30967375",
+   "q": {
+    "intervention": "SGLT2 inhibitors, SGLT2 inhibitor, dapagliflozin, empagliflozin, sotagliflozin",
+    "outcome": "hba1c",
+    "population": "t1d"
+   },
+   "label": "favours"
+  },
+  {
+   "set": 3,
+   "pmid": "36012064",
+   "q": {
+    "intervention": "low-carbohydrate diet, low carbohydrate diet, ketogenic diet",
+    "outcome": "hba1c",
+    "population": "t2d"
+   },
+   "label": "favours"
+  },
+  {
+   "set": 3,
+   "pmid": "34473618",
+   "q": {
+    "intervention": "vitamin D, vitamin D3, cholecalciferol",
+    "outcome": "hba1c",
+    "population": "t2d"
+   },
+   "label": "not answerable"
+  },
+  {
+   "set": 3,
+   "pmid": "38306363",
+   "q": {
+    "intervention": "education",
+    "outcome": "hba1c",
+    "population": "t2d"
+   },
+   "label": "favours"
+  },
+  {
+   "set": 3,
+   "pmid": "29756388",
+   "q": {
+    "intervention": "dulaglutide, liraglutide, exenatide, semaglutide",
+    "outcome": "hypo",
+    "population": "t2d"
+   },
+   "label": "no difference"
+  },
+  {
+   "set": 3,
+   "pmid": "39290798",
+   "q": {
+    "intervention": "vitamin D, vitamin D3, cholecalciferol",
+    "outcome": "hba1c",
+    "population": "t2d"
+   },
+   "label": "favours"
+  },
+  {
+   "set": 3,
+   "pmid": "33620762",
+   "q": {
+    "intervention": "SGLT2 inhibitors, SGLT2 inhibitor, dapagliflozin, empagliflozin, sotagliflozin",
+    "outcome": "hba1c",
+    "population": "t1d"
+   },
+   "label": "favours"
+  },
+  {
+   "set": 3,
+   "pmid": "26656958",
+   "q": {
+    "intervention": "insulin pump therapy, continuous subcutaneous insulin infusion, CSII",
+    "outcome": "hba1c",
+    "population": "t1d"
+   },
+   "label": "favours"
+  },
+  {
+   "set": 3,
+   "pmid": "29885163",
+   "q": {
+    "intervention": "vitamin D, vitamin D3, cholecalciferol",
+    "outcome": "hba1c",
+    "population": "t2d"
+   },
+   "label": "favours"
+  },
+  {
+   "set": 3,
+   "pmid": "32350957",
+   "q": {
+    "intervention": "vitamin D, vitamin D3, cholecalciferol",
+    "outcome": "hba1c",
+    "population": "t2d"
+   },
+   "label": "no difference"
+  },
+  {
+   "set": 3,
+   "pmid": "31927749",
+   "q": {
+    "intervention": "dulaglutide, liraglutide, exenatide, semaglutide",
+    "outcome": "hypo",
+    "population": "t2d"
+   },
+   "label": "favours"
+  },
+  {
+   "set": 3,
+   "pmid": "35118826",
+   "q": {
+    "intervention": "insulin pump therapy, continuous subcutaneous insulin infusion, CSII",
+    "outcome": "hba1c",
+    "population": "t1d"
+   },
+   "label": "no difference"
+  },
+  {
+   "set": 3,
+   "pmid": "41805244",
+   "q": {
+    "intervention": "vitamin D, vitamin D3, cholecalciferol",
+    "outcome": "hba1c",
+    "population": "t2d"
+   },
+   "label": "not answerable"
+  },
+  {
+   "set": 3,
+   "pmid": "39892787",
+   "q": {
+    "intervention": "dulaglutide, liraglutide, exenatide, semaglutide",
+    "outcome": "hypo",
+    "population": "t2d"
+   },
+   "label": "no difference"
+  },
+  {
+   "set": 3,
+   "pmid": "38970270",
+   "q": {
+    "intervention": "probiotics, probiotic, synbiotic",
+    "outcome": "hba1c",
+    "population": "t2d"
+   },
+   "label": "not answerable"
+  },
+  {
+   "set": 3,
+   "pmid": "31201113",
+   "q": {
+    "intervention": "bariatric surgery, metabolic surgery, gastric bypass",
+    "outcome": "mortality",
+    "population": "t2d"
+   },
+   "label": "favours"
+  },
+  {
+   "set": 3,
+   "pmid": "26049551",
+   "q": {
+    "intervention": "SGLT2 inhibitors, SGLT2 inhibitor, dapagliflozin, empagliflozin, sotagliflozin",
+    "outcome": "hba1c",
+    "population": "t1d"
+   },
+   "label": "favours"
+  },
+  {
+   "set": 3,
+   "pmid": "42289188",
+   "q": {
+    "intervention": "education",
+    "outcome": "hba1c",
+    "population": "t2d"
+   },
+   "label": "favours"
+  },
+  {
+   "set": 3,
+   "pmid": "31637820",
+   "q": {
+    "intervention": "dulaglutide, liraglutide, exenatide, semaglutide",
+    "outcome": "hypo",
+    "population": "t2d"
+   },
+   "label": "no difference"
+  },
+  {
+   "set": 3,
+   "pmid": "40860544",
+   "q": {
+    "intervention": "education",
+    "outcome": "hba1c",
+    "population": "t2d"
+   },
+   "label": "favours"
+  },
+  {
+   "set": 3,
+   "pmid": "34252552",
+   "q": {
+    "intervention": "dulaglutide, liraglutide, exenatide, semaglutide",
+    "outcome": "hypo",
+    "population": "t2d"
+   },
+   "label": "no difference"
+  },
+  {
+   "set": 3,
+   "pmid": "36351545",
+   "q": {
+    "intervention": "resistance training, aerobic training, exercise training",
+    "outcome": "hba1c",
+    "population": "t2d"
+   },
+   "label": "favours"
+  }
+ ]
+}

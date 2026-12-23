@@ -1,0 +1,14 @@
+{
+  "name": "limho",
+  "description": "Local marketplace for LimHo clinical-AI plugins.",
+  "owner": {
+    "name": "MD Naushad Alam"
+  },
+  "plugins": [
+    {
+      "name": "glucosentinel",
+      "source": "./plugins/glucosentinel",
+      "description": "Diabetes-AI research toolkit: CGM metrics, forecast validation, evidence scan, safety review."
+    }
+  ]
+}

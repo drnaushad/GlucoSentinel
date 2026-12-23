@@ -1,0 +1,2493 @@
+{
+ "labeller": "one AI reader (Claude), from the abstract alone, before scoring; not independent clinicians",
+ "definition": "whole-trial between-group effect of the question's intervention against placebo, usual care or a standard comparator, with 95% CI, in poolable units; null = none in the abstract",
+ "extractionRules": "31da41207628",
+ "rounds": [
+  {
+   "set": 1,
+   "rules": "15820e3426ff",
+   "n": 88,
+   "accepted": 33,
+   "correct": 21,
+   "answerable": 31,
+   "note": "sealed half of all 694 trials for the built-in questions; then used for development"
+  },
+  {
+   "set": 2,
+   "rules": "941d589ab9a0",
+   "n": 59,
+   "accepted": 6,
+   "correct": 3,
+   "answerable": 14,
+   "note": "17 new questions; then used for development"
+  },
+  {
+   "set": 3,
+   "rules": "b4dd395bd8c9",
+   "n": 24,
+   "accepted": 24,
+   "correct": 13,
+   "numbersCopiedCorrectly": 24,
+   "note": "accepted rows from 36 new interventions; then used for development"
+  },
+  {
+   "set": 4,
+   "rules": "947c5ef81272",
+   "n": 20,
+   "accepted": 20,
+   "correct": 14,
+   "numbersCopiedCorrectly": 20,
+   "note": "accepted rows from 50 new interventions (1408 abstracts screened, 22 accepted); a reversed sign then found by audit in PMID 36198143 led to new direction rules"
+  },
+  {
+   "set": 5,
+   "rules": "43cb176f9ee3",
+   "n": 12,
+   "accepted": 12,
+   "correct": 7,
+   "numbersCopiedCorrectly": 12,
+   "note": "FINAL. accepted rows, new question pairs (5520 abstracts screened, 17 accepted, 14 sampled). Afterwards one change that can only hold rows back (unit taken from the % in \"95%\"); all five sets re-scored"
+  }
+ ],
+ "items": [
+  {
+   "set": 1,
+   "pmid": "31724878",
+   "q": {
+    "intervention": "cgm",
+    "outcome": "severe",
+    "population": "t2d"
+   },
+   "effect": null
+  },
+  {
+   "set": 1,
+   "pmid": "40348338",
+   "q": {
+    "intervention": "cgm",
+    "outcome": "hypo",
+    "population": "t1d"
+   },
+   "effect": null
+  },
+  {
+   "set": 1,
+   "pmid": "37083018",
+   "q": {
+    "intervention": "cgm",
+    "outcome": "hypo",
+    "population": "t1d"
+   },
+   "effect": null
+  },
+  {
+   "set": 1,
+   "pmid": "37501366",
+   "q": {
+    "intervention": "cgm",
+    "outcome": "hypo",
+    "population": "t1d"
+   },
+   "effect": null
+  },
+  {
+   "set": 1,
+   "pmid": "27641781",
+   "q": {
+    "intervention": "cgm",
+    "outcome": "hypo",
+    "population": "t1d"
+   },
+   "effect": [
+    -4.7,
+    -5.9,
+    -3.4
+   ]
+  },
+  {
+   "set": 1,
+   "pmid": "28923465",
+   "q": {
+    "intervention": "cgm",
+    "outcome": "hypo",
+    "population": "t1d"
+   },
+   "effect": null
+  },
+  {
+   "set": 1,
+   "pmid": "21335621",
+   "q": {
+    "intervention": "cgm",
+    "outcome": "hypo",
+    "population": "t1d"
+   },
+   "effect": null
+  },
+  {
+   "set": 1,
+   "pmid": "39887698",
+   "q": {
+    "intervention": "cgm",
+    "outcome": "hypo",
+    "population": "t2d"
+   },
+   "effect": null
+  },
+  {
+   "set": 1,
+   "pmid": "35984478",
+   "q": {
+    "intervention": "cgm",
+    "outcome": "hypo",
+    "population": "t2d"
+   },
+   "effect": null
+  },
+  {
+   "set": 1,
+   "pmid": "31724878",
+   "q": {
+    "intervention": "cgm",
+    "outcome": "hypo",
+    "population": "t2d"
+   },
+   "effect": null
+  },
+  {
+   "set": 1,
+   "pmid": "39987959",
+   "q": {
+    "intervention": "cgm",
+    "outcome": "tir",
+    "population": "t1d"
+   },
+   "effect": [
+    3.3,
+    -8.8,
+    15.4
+   ]
+  },
+  {
+   "set": 1,
+   "pmid": "38600822",
+   "q": {
+    "intervention": "cgm",
+    "outcome": "tir",
+    "population": "t1d"
+   },
+   "effect": null
+  },
+  {
+   "set": 1,
+   "pmid": "36263928",
+   "q": {
+    "intervention": "cgm",
+    "outcome": "tir",
+    "population": "t1d"
+   },
+   "effect": null
+  },
+  {
+   "set": 1,
+   "pmid": "33334807",
+   "q": {
+    "intervention": "cgm",
+    "outcome": "tir",
+    "population": "t1d"
+   },
+   "effect": [
+    0.5,
+    -2.6,
+    3.6
+   ]
+  },
+  {
+   "set": 1,
+   "pmid": "42133904",
+   "q": {
+    "intervention": "cgm",
+    "outcome": "tir",
+    "population": "t2d"
+   },
+   "effect": null
+  },
+  {
+   "set": 1,
+   "pmid": "39776241",
+   "q": {
+    "intervention": "cgm",
+    "outcome": "tir",
+    "population": "t2d"
+   },
+   "effect": [
+    10,
+    2.1,
+    18
+   ]
+  },
+  {
+   "set": 1,
+   "pmid": "40239470",
+   "q": {
+    "intervention": "cgm",
+    "outcome": "tir",
+    "population": "t2d"
+   },
+   "effect": null
+  },
+  {
+   "set": 1,
+   "pmid": "39663609",
+   "q": {
+    "intervention": "cgm",
+    "outcome": "tir",
+    "population": "t2d"
+   },
+   "effect": [
+    18,
+    2,
+    35
+   ]
+  },
+  {
+   "set": 1,
+   "pmid": "31709738",
+   "q": {
+    "intervention": "cgm",
+    "outcome": "tir",
+    "population": "t2d"
+   },
+   "effect": null
+  },
+  {
+   "set": 1,
+   "pmid": "42878622",
+   "q": {
+    "intervention": "cgm",
+    "outcome": "hba1c",
+    "population": "t1d"
+   },
+   "effect": null
+  },
+  {
+   "set": 1,
+   "pmid": "38600822",
+   "q": {
+    "intervention": "cgm",
+    "outcome": "hba1c",
+    "population": "t1d"
+   },
+   "effect": null
+  },
+  {
+   "set": 1,
+   "pmid": "36198143",
+   "q": {
+    "intervention": "cgm",
+    "outcome": "hba1c",
+    "population": "t1d"
+   },
+   "effect": [
+    -0.5,
+    -0.7,
+    -0.3
+   ]
+  },
+  {
+   "set": 1,
+   "pmid": "36670050",
+   "q": {
+    "intervention": "cgm",
+    "outcome": "hba1c",
+    "population": "t1d"
+   },
+   "effect": null
+  },
+  {
+   "set": 1,
+   "pmid": "36949671",
+   "q": {
+    "intervention": "cgm",
+    "outcome": "hba1c",
+    "population": "t1d"
+   },
+   "effect": null
+  },
+  {
+   "set": 1,
+   "pmid": "28118454",
+   "q": {
+    "intervention": "cgm",
+    "outcome": "hba1c",
+    "population": "t1d"
+   },
+   "effect": [
+    -0.43,
+    -0.57,
+    -0.29
+   ]
+  },
+  {
+   "set": 1,
+   "pmid": "18779236",
+   "q": {
+    "intervention": "cgm",
+    "outcome": "hba1c",
+    "population": "t1d"
+   },
+   "effect": null
+  },
+  {
+   "set": 1,
+   "pmid": "16801571",
+   "q": {
+    "intervention": "cgm",
+    "outcome": "hba1c",
+    "population": "t1d"
+   },
+   "effect": null
+  },
+  {
+   "set": 1,
+   "pmid": "42878622",
+   "q": {
+    "intervention": "cgm",
+    "outcome": "hba1c",
+    "population": "t2d"
+   },
+   "effect": [
+    -0.9,
+    -1.1,
+    -0.6
+   ]
+  },
+  {
+   "set": 1,
+   "pmid": "42133904",
+   "q": {
+    "intervention": "cgm",
+    "outcome": "hba1c",
+    "population": "t2d"
+   },
+   "effect": null
+  },
+  {
+   "set": 1,
+   "pmid": "39776241",
+   "q": {
+    "intervention": "cgm",
+    "outcome": "hba1c",
+    "population": "t2d"
+   },
+   "effect": null
+  },
+  {
+   "set": 1,
+   "pmid": "40208229",
+   "q": {
+    "intervention": "cgm",
+    "outcome": "hba1c",
+    "population": "t2d"
+   },
+   "effect": null
+  },
+  {
+   "set": 1,
+   "pmid": "38412282",
+   "q": {
+    "intervention": "cgm",
+    "outcome": "hba1c",
+    "population": "t2d"
+   },
+   "effect": null
+  },
+  {
+   "set": 1,
+   "pmid": "39433218",
+   "q": {
+    "intervention": "cgm",
+    "outcome": "hba1c",
+    "population": "t2d"
+   },
+   "effect": null,
+   "skip": true
+  },
+  {
+   "set": 1,
+   "pmid": "34077499",
+   "q": {
+    "intervention": "cgm",
+    "outcome": "hba1c",
+    "population": "t2d"
+   },
+   "effect": [
+    -0.4,
+    -0.8,
+    -0.1
+   ]
+  },
+  {
+   "set": 1,
+   "pmid": "37729080",
+   "q": {
+    "intervention": "aid",
+    "outcome": "hypo",
+    "population": "t1d"
+   },
+   "effect": [
+    -3.7,
+    -4.8,
+    -2.6
+   ]
+  },
+  {
+   "set": 1,
+   "pmid": "38697182",
+   "q": {
+    "intervention": "aid",
+    "outcome": "hypo",
+    "population": "t1d"
+   },
+   "effect": null
+  },
+  {
+   "set": 1,
+   "pmid": "35216750",
+   "q": {
+    "intervention": "aid",
+    "outcome": "hypo",
+    "population": "t1d"
+   },
+   "effect": null
+  },
+  {
+   "set": 1,
+   "pmid": "34816597",
+   "q": {
+    "intervention": "aid",
+    "outcome": "hypo",
+    "population": "t1d"
+   },
+   "effect": null
+  },
+  {
+   "set": 1,
+   "pmid": "26432775",
+   "q": {
+    "intervention": "aid",
+    "outcome": "hypo",
+    "population": "t1d"
+   },
+   "effect": null
+  },
+  {
+   "set": 1,
+   "pmid": "37921083",
+   "q": {
+    "intervention": "aid",
+    "outcome": "hypo",
+    "population": "t2d"
+   },
+   "effect": null
+  },
+  {
+   "set": 1,
+   "pmid": "39269686",
+   "q": {
+    "intervention": "aid",
+    "outcome": "tir",
+    "population": "t1d"
+   },
+   "effect": [
+    19.1,
+    11.1,
+    27.1
+   ]
+  },
+  {
+   "set": 1,
+   "pmid": "36880866",
+   "q": {
+    "intervention": "aid",
+    "outcome": "tir",
+    "population": "t1d"
+   },
+   "effect": null
+  },
+  {
+   "set": 1,
+   "pmid": "37729080",
+   "q": {
+    "intervention": "aid",
+    "outcome": "tir",
+    "population": "t1d"
+   },
+   "effect": [
+    8.6,
+    5.2,
+    12.1
+   ]
+  },
+  {
+   "set": 1,
+   "pmid": "38634887",
+   "q": {
+    "intervention": "aid",
+    "outcome": "tir",
+    "population": "t1d"
+   },
+   "effect": [
+    6.5,
+    3.6,
+    9.4
+   ]
+  },
+  {
+   "set": 1,
+   "pmid": "38924772",
+   "q": {
+    "intervention": "aid",
+    "outcome": "tir",
+    "population": "t1d"
+   },
+   "effect": [
+    12,
+    3,
+    20
+   ]
+  },
+  {
+   "set": 1,
+   "pmid": "34633418",
+   "q": {
+    "intervention": "aid",
+    "outcome": "tir",
+    "population": "t1d"
+   },
+   "effect": [
+    6.7,
+    2.7,
+    10.8
+   ]
+  },
+  {
+   "set": 1,
+   "pmid": "34816597",
+   "q": {
+    "intervention": "aid",
+    "outcome": "tir",
+    "population": "t1d"
+   },
+   "effect": null
+  },
+  {
+   "set": 1,
+   "pmid": "38600822",
+   "q": {
+    "intervention": "aid",
+    "outcome": "tir",
+    "population": "t1d"
+   },
+   "effect": null
+  },
+  {
+   "set": 1,
+   "pmid": "33055139",
+   "q": {
+    "intervention": "aid",
+    "outcome": "tir",
+    "population": "t1d"
+   },
+   "effect": [
+    15,
+    11,
+    19
+   ]
+  },
+  {
+   "set": 1,
+   "pmid": "36763345",
+   "q": {
+    "intervention": "aid",
+    "outcome": "tir",
+    "population": "t1d"
+   },
+   "effect": null
+  },
+  {
+   "set": 1,
+   "pmid": "28855239",
+   "q": {
+    "intervention": "aid",
+    "outcome": "tir",
+    "population": "t1d"
+   },
+   "effect": [
+    6.6,
+    1,
+    12
+   ]
+  },
+  {
+   "set": 1,
+   "pmid": "37921083",
+   "q": {
+    "intervention": "aid",
+    "outcome": "tir",
+    "population": "t2d"
+   },
+   "effect": [
+    27.4,
+    15,
+    39.8
+   ]
+  },
+  {
+   "set": 1,
+   "pmid": "40985127",
+   "q": {
+    "intervention": "aid",
+    "outcome": "hba1c",
+    "population": "t1d"
+   },
+   "effect": null
+  },
+  {
+   "set": 1,
+   "pmid": "39269686",
+   "q": {
+    "intervention": "aid",
+    "outcome": "hba1c",
+    "population": "t1d"
+   },
+   "effect": [
+    -0.77,
+    -1.45,
+    -0.09
+   ]
+  },
+  {
+   "set": 1,
+   "pmid": "39315863",
+   "q": {
+    "intervention": "aid",
+    "outcome": "hba1c",
+    "population": "t1d"
+   },
+   "effect": [
+    -2.5,
+    -3.1,
+    -1.8
+   ]
+  },
+  {
+   "set": 1,
+   "pmid": "40105270",
+   "q": {
+    "intervention": "aid",
+    "outcome": "hba1c",
+    "population": "t1d"
+   },
+   "effect": null
+  },
+  {
+   "set": 1,
+   "pmid": "39714936",
+   "q": {
+    "intervention": "aid",
+    "outcome": "hba1c",
+    "population": "t1d"
+   },
+   "effect": [
+    -0.2,
+    -0.3,
+    -0.1
+   ]
+  },
+  {
+   "set": 1,
+   "pmid": "38600822",
+   "q": {
+    "intervention": "aid",
+    "outcome": "hba1c",
+    "population": "t1d"
+   },
+   "effect": null
+  },
+  {
+   "set": 1,
+   "pmid": "36949671",
+   "q": {
+    "intervention": "aid",
+    "outcome": "hba1c",
+    "population": "t1d"
+   },
+   "effect": [
+    -1.08,
+    -2.17,
+    0
+   ]
+  },
+  {
+   "set": 1,
+   "pmid": "38924772",
+   "q": {
+    "intervention": "aid",
+    "outcome": "hba1c",
+    "population": "t1d"
+   },
+   "effect": [
+    -0.9,
+    -1.5,
+    -0.2
+   ]
+  },
+  {
+   "set": 1,
+   "pmid": "31618560",
+   "q": {
+    "intervention": "aid",
+    "outcome": "hba1c",
+    "population": "t1d"
+   },
+   "effect": [
+    -0.33,
+    -0.53,
+    -0.13
+   ]
+  },
+  {
+   "set": 1,
+   "pmid": "36763345",
+   "q": {
+    "intervention": "aid",
+    "outcome": "hba1c",
+    "population": "t1d"
+   },
+   "effect": null
+  },
+  {
+   "set": 1,
+   "pmid": "26432775",
+   "q": {
+    "intervention": "aid",
+    "outcome": "hba1c",
+    "population": "t1d"
+   },
+   "effect": [
+    -0.2,
+    -0.4,
+    0
+   ]
+  },
+  {
+   "set": 1,
+   "pmid": "40105270",
+   "q": {
+    "intervention": "aid",
+    "outcome": "hba1c",
+    "population": "t2d"
+   },
+   "effect": [
+    -0.6,
+    -0.8,
+    -0.4
+   ]
+  },
+  {
+   "set": 1,
+   "pmid": "35484106",
+   "q": {
+    "intervention": "education",
+    "outcome": "severe",
+    "population": "t1d"
+   },
+   "effect": null
+  },
+  {
+   "set": 1,
+   "pmid": "25363466",
+   "q": {
+    "intervention": "education",
+    "outcome": "severe",
+    "population": "t1d"
+   },
+   "effect": null
+  },
+  {
+   "set": 1,
+   "pmid": "29150861",
+   "q": {
+    "intervention": "education",
+    "outcome": "severe",
+    "population": "t2d"
+   },
+   "effect": null
+  },
+  {
+   "set": 1,
+   "pmid": "35484106",
+   "q": {
+    "intervention": "education",
+    "outcome": "hypo",
+    "population": "t1d"
+   },
+   "effect": null
+  },
+  {
+   "set": 1,
+   "pmid": "26799064",
+   "q": {
+    "intervention": "education",
+    "outcome": "hypo",
+    "population": "t1d"
+   },
+   "effect": null
+  },
+  {
+   "set": 1,
+   "pmid": "25363466",
+   "q": {
+    "intervention": "education",
+    "outcome": "hypo",
+    "population": "t1d"
+   },
+   "effect": null
+  },
+  {
+   "set": 1,
+   "pmid": "29150861",
+   "q": {
+    "intervention": "education",
+    "outcome": "hypo",
+    "population": "t2d"
+   },
+   "effect": null
+  },
+  {
+   "set": 1,
+   "pmid": "42133904",
+   "q": {
+    "intervention": "education",
+    "outcome": "tir",
+    "population": "t2d"
+   },
+   "effect": null
+  },
+  {
+   "set": 1,
+   "pmid": "26799064",
+   "q": {
+    "intervention": "education",
+    "outcome": "hba1c",
+    "population": "t1d"
+   },
+   "effect": null
+  },
+  {
+   "set": 1,
+   "pmid": "25363466",
+   "q": {
+    "intervention": "education",
+    "outcome": "hba1c",
+    "population": "t1d"
+   },
+   "effect": null
+  },
+  {
+   "set": 1,
+   "pmid": "23398978",
+   "q": {
+    "intervention": "education",
+    "outcome": "hba1c",
+    "population": "t1d"
+   },
+   "effect": null
+  },
+  {
+   "set": 1,
+   "pmid": "42133904",
+   "q": {
+    "intervention": "education",
+    "outcome": "hba1c",
+    "population": "t2d"
+   },
+   "effect": null
+  },
+  {
+   "set": 1,
+   "pmid": "42520979",
+   "q": {
+    "intervention": "education",
+    "outcome": "hba1c",
+    "population": "t2d"
+   },
+   "effect": [
+    -0.7,
+    -1.31,
+    -0.09
+   ]
+  },
+  {
+   "set": 1,
+   "pmid": "38664727",
+   "q": {
+    "intervention": "education",
+    "outcome": "hba1c",
+    "population": "t2d"
+   },
+   "effect": null
+  },
+  {
+   "set": 1,
+   "pmid": "35459607",
+   "q": {
+    "intervention": "education",
+    "outcome": "hba1c",
+    "population": "t2d"
+   },
+   "effect": [
+    -0.1,
+    -0.37,
+    0.17
+   ]
+  },
+  {
+   "set": 1,
+   "pmid": "30456964",
+   "q": {
+    "intervention": "education",
+    "outcome": "hba1c",
+    "population": "t2d"
+   },
+   "effect": null,
+   "skip": true
+  },
+  {
+   "set": 1,
+   "pmid": "28921414",
+   "q": {
+    "intervention": "education",
+    "outcome": "hba1c",
+    "population": "t2d"
+   },
+   "effect": [
+    -0.76,
+    -1.33,
+    -0.19
+   ]
+  },
+  {
+   "set": 1,
+   "pmid": "18539916",
+   "q": {
+    "intervention": "intensive",
+    "outcome": "severe",
+    "population": "t2d"
+   },
+   "effect": [
+    1.86,
+    1.42,
+    2.4
+   ]
+  },
+  {
+   "set": 1,
+   "pmid": "18539916",
+   "q": {
+    "intervention": "intensive",
+    "outcome": "hypo",
+    "population": "t2d"
+   },
+   "effect": null
+  },
+  {
+   "set": 1,
+   "pmid": "18779236",
+   "q": {
+    "intervention": "intensive",
+    "outcome": "hba1c",
+    "population": "t1d"
+   },
+   "effect": null
+  },
+  {
+   "set": 1,
+   "pmid": "7580637",
+   "q": {
+    "intervention": "intensive",
+    "outcome": "hba1c",
+    "population": "t1d"
+   },
+   "effect": null
+  },
+  {
+   "set": 1,
+   "pmid": "38772405",
+   "q": {
+    "intervention": "intensive",
+    "outcome": "mortality",
+    "population": "t2d"
+   },
+   "effect": null
+  },
+  {
+   "set": 1,
+   "pmid": "26822326",
+   "q": {
+    "intervention": "intensive",
+    "outcome": "mortality",
+    "population": "t2d"
+   },
+   "effect": null
+  },
+  {
+   "set": 1,
+   "pmid": "18539916",
+   "q": {
+    "intervention": "intensive",
+    "outcome": "mortality",
+    "population": "t2d"
+   },
+   "effect": [
+    0.93,
+    0.83,
+    1.06
+   ]
+  },
+  {
+   "set": 1,
+   "pmid": "9742977",
+   "q": {
+    "intervention": "intensive",
+    "outcome": "mortality",
+    "population": "t2d"
+   },
+   "effect": null
+  },
+  {
+   "set": 1,
+   "pmid": "9742976",
+   "q": {
+    "intervention": "intensive",
+    "outcome": "mortality",
+    "population": "t2d"
+   },
+   "effect": null
+  },
+  {
+   "set": 2,
+   "pmid": "40321113",
+   "q": {
+    "intervention": "semaglutide",
+    "outcome": "hba1c",
+    "population": "t2d"
+   },
+   "effect": null
+  },
+  {
+   "set": 2,
+   "pmid": "30903796",
+   "q": {
+    "intervention": "semaglutide",
+    "outcome": "hba1c",
+    "population": "t2d"
+   },
+   "effect": null
+  },
+  {
+   "set": 2,
+   "pmid": "41335431",
+   "q": {
+    "intervention": "semaglutide",
+    "outcome": "hba1c",
+    "population": "t2d"
+   },
+   "effect": null
+  },
+  {
+   "set": 2,
+   "pmid": "34170647",
+   "q": {
+    "intervention": "semaglutide",
+    "outcome": "hba1c",
+    "population": "t2d"
+   },
+   "effect": null
+  },
+  {
+   "set": 2,
+   "pmid": "38177805",
+   "q": {
+    "intervention": "semaglutide",
+    "outcome": "hba1c",
+    "population": "t2d"
+   },
+   "effect": null
+  },
+  {
+   "set": 2,
+   "pmid": "40550013",
+   "q": {
+    "intervention": "semaglutide",
+    "outcome": "hba1c",
+    "population": "t2d"
+   },
+   "effect": null
+  },
+  {
+   "set": 2,
+   "pmid": "40345413",
+   "q": {
+    "intervention": "semaglutide",
+    "outcome": "hypo",
+    "population": "t2d"
+   },
+   "effect": null
+  },
+  {
+   "set": 2,
+   "pmid": "39820580",
+   "q": {
+    "intervention": "semaglutide",
+    "outcome": "hypo",
+    "population": "t2d"
+   },
+   "effect": null
+  },
+  {
+   "set": 2,
+   "pmid": "29688502",
+   "q": {
+    "intervention": "semaglutide",
+    "outcome": "hypo",
+    "population": "t2d"
+   },
+   "effect": null
+  },
+  {
+   "set": 2,
+   "pmid": "42504064",
+   "q": {
+    "intervention": "semaglutide",
+    "outcome": "hypo",
+    "population": "t2d"
+   },
+   "effect": null
+  },
+  {
+   "set": 2,
+   "pmid": "24948511",
+   "q": {
+    "intervention": "empagliflozin",
+    "outcome": "hba1c",
+    "population": "t2d"
+   },
+   "effect": null
+  },
+  {
+   "set": 2,
+   "pmid": "37622398",
+   "q": {
+    "intervention": "empagliflozin",
+    "outcome": "hba1c",
+    "population": "t2d"
+   },
+   "effect": [
+    -0.57,
+    -0.78,
+    -0.36
+   ]
+  },
+  {
+   "set": 2,
+   "pmid": "32827752",
+   "q": {
+    "intervention": "empagliflozin",
+    "outcome": "hba1c",
+    "population": "t2d"
+   },
+   "effect": null
+  },
+  {
+   "set": 2,
+   "pmid": "34463409",
+   "q": {
+    "intervention": "empagliflozin",
+    "outcome": "hba1c",
+    "population": "t2d"
+   },
+   "effect": null
+  },
+  {
+   "set": 2,
+   "pmid": "29961998",
+   "q": {
+    "intervention": "empagliflozin",
+    "outcome": "hba1c",
+    "population": "t2d"
+   },
+   "effect": null
+  },
+  {
+   "set": 2,
+   "pmid": "37595844",
+   "q": {
+    "intervention": "empagliflozin",
+    "outcome": "hba1c",
+    "population": "t2d"
+   },
+   "effect": null
+  },
+  {
+   "set": 2,
+   "pmid": "39725521",
+   "q": {
+    "intervention": "empagliflozin",
+    "outcome": "mortality",
+    "population": "t2d"
+   },
+   "effect": null
+  },
+  {
+   "set": 2,
+   "pmid": "29777264",
+   "q": {
+    "intervention": "empagliflozin",
+    "outcome": "mortality",
+    "population": "t2d"
+   },
+   "effect": null
+  },
+  {
+   "set": 2,
+   "pmid": "38587237",
+   "q": {
+    "intervention": "empagliflozin",
+    "outcome": "mortality",
+    "population": "t2d"
+   },
+   "effect": null
+  },
+  {
+   "set": 2,
+   "pmid": "28904068",
+   "q": {
+    "intervention": "empagliflozin",
+    "outcome": "mortality",
+    "population": "t2d"
+   },
+   "effect": null
+  },
+  {
+   "set": 2,
+   "pmid": "36129693",
+   "q": {
+    "intervention": "empagliflozin",
+    "outcome": "mortality",
+    "population": "t2d"
+   },
+   "effect": null
+  },
+  {
+   "set": 2,
+   "pmid": "33752390",
+   "q": {
+    "intervention": "empagliflozin",
+    "outcome": "mortality",
+    "population": "t2d"
+   },
+   "effect": null
+  },
+  {
+   "set": 2,
+   "pmid": "30415602",
+   "q": {
+    "intervention": "dapagliflozin",
+    "outcome": "mortality",
+    "population": "t2d"
+   },
+   "effect": [
+    0.93,
+    0.82,
+    1.04
+   ]
+  },
+  {
+   "set": 2,
+   "pmid": "34272327",
+   "q": {
+    "intervention": "dapagliflozin",
+    "outcome": "mortality",
+    "population": "t2d"
+   },
+   "effect": null
+  },
+  {
+   "set": 2,
+   "pmid": "34446370",
+   "q": {
+    "intervention": "dapagliflozin",
+    "outcome": "mortality",
+    "population": "t2d"
+   },
+   "effect": null
+  },
+  {
+   "set": 2,
+   "pmid": "30882238",
+   "q": {
+    "intervention": "dapagliflozin",
+    "outcome": "mortality",
+    "population": "t2d"
+   },
+   "effect": null
+  },
+  {
+   "set": 2,
+   "pmid": "32132141",
+   "q": {
+    "intervention": "liraglutide",
+    "outcome": "severe",
+    "population": "t2d"
+   },
+   "effect": null
+  },
+  {
+   "set": 2,
+   "pmid": "24443830",
+   "q": {
+    "intervention": "liraglutide",
+    "outcome": "severe",
+    "population": "t2d"
+   },
+   "effect": null
+  },
+  {
+   "set": 2,
+   "pmid": "24373063",
+   "q": {
+    "intervention": "liraglutide",
+    "outcome": "severe",
+    "population": "t2d"
+   },
+   "effect": null
+  },
+  {
+   "set": 2,
+   "pmid": "39161074",
+   "q": {
+    "intervention": "telemedicine, telehealth, telemonitoring",
+    "outcome": "hba1c",
+    "population": "t2d"
+   },
+   "effect": [
+    -0.63,
+    -0.94,
+    -0.32
+   ]
+  },
+  {
+   "set": 2,
+   "pmid": "37753721",
+   "q": {
+    "intervention": "telemedicine, telehealth, telemonitoring",
+    "outcome": "hba1c",
+    "population": "t2d"
+   },
+   "effect": [
+    -0.34,
+    -0.57,
+    -0.11
+   ]
+  },
+  {
+   "set": 2,
+   "pmid": "27458809",
+   "q": {
+    "intervention": "telemedicine, telehealth, telemonitoring",
+    "outcome": "hba1c",
+    "population": "t2d"
+   },
+   "effect": [
+    -0.51,
+    -0.81,
+    -0.22
+   ]
+  },
+  {
+   "set": 2,
+   "pmid": "28945160",
+   "q": {
+    "intervention": "telemedicine, telehealth, telemonitoring",
+    "outcome": "hba1c",
+    "population": "t2d"
+   },
+   "effect": null
+  },
+  {
+   "set": 2,
+   "pmid": "39920395",
+   "q": {
+    "intervention": "telemedicine, telehealth, telemonitoring",
+    "outcome": "hba1c",
+    "population": "t2d"
+   },
+   "effect": null,
+   "skip": true
+  },
+  {
+   "set": 2,
+   "pmid": "35877092",
+   "q": {
+    "intervention": "telemedicine, telehealth, telemonitoring",
+    "outcome": "hba1c",
+    "population": "t2d"
+   },
+   "effect": null
+  },
+  {
+   "set": 2,
+   "pmid": "40892411",
+   "q": {
+    "intervention": "mobile app, smartphone, digital health",
+    "outcome": "hba1c",
+    "population": "t2d"
+   },
+   "effect": [
+    -0.3,
+    -0.5,
+    0
+   ]
+  },
+  {
+   "set": 2,
+   "pmid": "41962739",
+   "q": {
+    "intervention": "mobile app, smartphone, digital health",
+    "outcome": "hba1c",
+    "population": "t2d"
+   },
+   "effect": null,
+   "skip": true
+  },
+  {
+   "set": 2,
+   "pmid": "24065010",
+   "q": {
+    "intervention": "insulin pump, continuous subcutaneous insulin infusion, CSII",
+    "outcome": "hba1c",
+    "population": "t1d"
+   },
+   "effect": null
+  },
+  {
+   "set": 2,
+   "pmid": "30537180",
+   "q": {
+    "intervention": "insulin pump, continuous subcutaneous insulin infusion, CSII",
+    "outcome": "hba1c",
+    "population": "t1d"
+   },
+   "effect": null
+  },
+  {
+   "set": 2,
+   "pmid": "19389820",
+   "q": {
+    "intervention": "insulin pump, continuous subcutaneous insulin infusion, CSII",
+    "outcome": "hba1c",
+    "population": "t1d"
+   },
+   "effect": [
+    -0.1,
+    -0.5,
+    0.3
+   ]
+  },
+  {
+   "set": 2,
+   "pmid": "17989308",
+   "q": {
+    "intervention": "insulin pump, continuous subcutaneous insulin infusion, CSII",
+    "outcome": "hba1c",
+    "population": "t1d"
+   },
+   "effect": null
+  },
+  {
+   "set": 2,
+   "pmid": "33687783",
+   "q": {
+    "intervention": "insulin pump, continuous subcutaneous insulin infusion, CSII",
+    "outcome": "hba1c",
+    "population": "t1d"
+   },
+   "effect": null
+  },
+  {
+   "set": 2,
+   "pmid": "20215457",
+   "q": {
+    "intervention": "insulin pump, continuous subcutaneous insulin infusion, CSII",
+    "outcome": "hba1c",
+    "population": "t1d"
+   },
+   "effect": null
+  },
+  {
+   "set": 2,
+   "pmid": "26084342",
+   "q": {
+    "intervention": "exercise, resistance training, aerobic training",
+    "outcome": "hba1c",
+    "population": "t2d"
+   },
+   "effect": null
+  },
+  {
+   "set": 2,
+   "pmid": "38382049",
+   "q": {
+    "intervention": "exercise, resistance training, aerobic training",
+    "outcome": "hba1c",
+    "population": "t2d"
+   },
+   "effect": null
+  },
+  {
+   "set": 2,
+   "pmid": "34924318",
+   "q": {
+    "intervention": "exercise, resistance training, aerobic training",
+    "outcome": "hba1c",
+    "population": "t2d"
+   },
+   "effect": null
+  },
+  {
+   "set": 2,
+   "pmid": "38638032",
+   "q": {
+    "intervention": "exercise, resistance training, aerobic training",
+    "outcome": "hba1c",
+    "population": "t2d"
+   },
+   "effect": [
+    -0.09,
+    -0.32,
+    0.15
+   ]
+  },
+  {
+   "set": 2,
+   "pmid": "23975325",
+   "q": {
+    "intervention": "exercise, resistance training, aerobic training",
+    "outcome": "hba1c",
+    "population": "t2d"
+   },
+   "effect": null
+  },
+  {
+   "set": 2,
+   "pmid": "20818193",
+   "q": {
+    "intervention": "exercise, resistance training, aerobic training",
+    "outcome": "hba1c",
+    "population": "t2d"
+   },
+   "effect": null
+  },
+  {
+   "set": 2,
+   "pmid": "35296307",
+   "q": {
+    "intervention": "pharmacist, pharmacist-led",
+    "outcome": "hba1c",
+    "population": "t2d"
+   },
+   "effect": null
+  },
+  {
+   "set": 2,
+   "pmid": "22028418",
+   "q": {
+    "intervention": "pharmacist, pharmacist-led",
+    "outcome": "hba1c",
+    "population": "t2d"
+   },
+   "effect": null
+  },
+  {
+   "set": 2,
+   "pmid": "30939143",
+   "q": {
+    "intervention": "pharmacist, pharmacist-led",
+    "outcome": "hba1c",
+    "population": "t2d"
+   },
+   "effect": [
+    0.04,
+    -0.22,
+    0.3
+   ]
+  },
+  {
+   "set": 2,
+   "pmid": "41706448",
+   "q": {
+    "intervention": "pharmacist, pharmacist-led",
+    "outcome": "hba1c",
+    "population": "t2d"
+   },
+   "effect": null
+  },
+  {
+   "set": 2,
+   "pmid": "23585636",
+   "q": {
+    "intervention": "peer support, community health worker",
+    "outcome": "hba1c",
+    "population": "t2d"
+   },
+   "effect": null
+  },
+  {
+   "set": 2,
+   "pmid": "42174613",
+   "q": {
+    "intervention": "peer support, community health worker",
+    "outcome": "hba1c",
+    "population": "t2d"
+   },
+   "effect": [
+    -0.46,
+    -1.14,
+    0.22
+   ]
+  },
+  {
+   "set": 2,
+   "pmid": "26858958",
+   "q": {
+    "intervention": "peer support, community health worker",
+    "outcome": "hba1c",
+    "population": "t2d"
+   },
+   "effect": [
+    -0.14,
+    -0.36,
+    0.08
+   ]
+  },
+  {
+   "set": 2,
+   "pmid": "42258200",
+   "q": {
+    "intervention": "peer support, community health worker",
+    "outcome": "hba1c",
+    "population": "t2d"
+   },
+   "effect": [
+    -1,
+    -1.5,
+    -0.4
+   ]
+  },
+  {
+   "set": 2,
+   "pmid": "28459925",
+   "q": {
+    "intervention": "peer support, community health worker",
+    "outcome": "hba1c",
+    "population": "t2d"
+   },
+   "effect": [
+    -0.51,
+    -0.94,
+    -0.08
+   ]
+  },
+  {
+   "set": 2,
+   "pmid": "41699557",
+   "q": {
+    "intervention": "peer support, community health worker",
+    "outcome": "hba1c",
+    "population": "t2d"
+   },
+   "effect": null
+  },
+  {
+   "set": 2,
+   "pmid": "43153221",
+   "q": {
+    "intervention": "cgm",
+    "outcome": "tir",
+    "population": "any"
+   },
+   "effect": null
+  },
+  {
+   "set": 2,
+   "pmid": "40099620",
+   "q": {
+    "intervention": "cgm",
+    "outcome": "tir",
+    "population": "any"
+   },
+   "effect": [
+    7.46,
+    1.67,
+    13.25
+   ]
+  },
+  {
+   "set": 3,
+   "pmid": "24062327",
+   "q": {
+    "intervention": "linagliptin",
+    "outcome": "hba1c",
+    "population": "t2d"
+   },
+   "effect": [
+    -0.65,
+    -0.74,
+    -0.55
+   ]
+  },
+  {
+   "set": 3,
+   "pmid": "42606524",
+   "q": {
+    "intervention": "intermittent fasting, time-restricted eating",
+    "outcome": "hba1c",
+    "population": "t1d"
+   },
+   "effect": null
+  },
+  {
+   "set": 3,
+   "pmid": "34779087",
+   "q": {
+    "intervention": "sitagliptin",
+    "outcome": "hba1c",
+    "population": "t2d"
+   },
+   "effect": [
+    -0.19,
+    -0.68,
+    0.3
+   ]
+  },
+  {
+   "set": 3,
+   "pmid": "26041585",
+   "q": {
+    "intervention": "sitagliptin",
+    "outcome": "hba1c",
+    "population": "t2d"
+   },
+   "effect": null
+  },
+  {
+   "set": 3,
+   "pmid": "41264593",
+   "q": {
+    "intervention": "tirzepatide",
+    "outcome": "hba1c",
+    "population": "t1d"
+   },
+   "effect": [
+    -0.4,
+    -0.7,
+    0
+   ]
+  },
+  {
+   "set": 3,
+   "pmid": "35679098",
+   "q": {
+    "intervention": "exenatide",
+    "outcome": "hba1c",
+    "population": "t2d"
+   },
+   "effect": [
+    -0.85,
+    -1.51,
+    -0.19
+   ]
+  },
+  {
+   "set": 3,
+   "pmid": "42251702",
+   "q": {
+    "intervention": "metformin",
+    "outcome": "hba1c",
+    "population": "t2d"
+   },
+   "effect": null
+  },
+  {
+   "set": 3,
+   "pmid": "23248197",
+   "q": {
+    "intervention": "sitagliptin",
+    "outcome": "hba1c",
+    "population": "t2d"
+   },
+   "effect": null
+  },
+  {
+   "set": 3,
+   "pmid": "27351380",
+   "q": {
+    "intervention": "sitagliptin",
+    "outcome": "hba1c",
+    "population": "t2d"
+   },
+   "effect": [
+    -0.159,
+    -0.278,
+    -0.041
+   ]
+  },
+  {
+   "set": 3,
+   "pmid": "15451900",
+   "q": {
+    "intervention": "inhaled insulin",
+    "outcome": "hba1c",
+    "population": "t2d"
+   },
+   "effect": null,
+   "skip": true
+  },
+  {
+   "set": 3,
+   "pmid": "24965700",
+   "q": {
+    "intervention": "canagliflozin",
+    "outcome": "hba1c",
+    "population": "t2d"
+   },
+   "effect": null
+  },
+  {
+   "set": 3,
+   "pmid": "37732487",
+   "q": {
+    "intervention": "dulaglutide",
+    "outcome": "hba1c",
+    "population": "t2d"
+   },
+   "effect": [
+    -1,
+    -1.1,
+    -0.8
+   ]
+  },
+  {
+   "set": 3,
+   "pmid": "31189511",
+   "q": {
+    "intervention": "dulaglutide",
+    "outcome": "mortality",
+    "population": "t2d"
+   },
+   "effect": [
+    0.9,
+    0.8,
+    1.01
+   ]
+  },
+  {
+   "set": 3,
+   "pmid": "25468945",
+   "q": {
+    "intervention": "canagliflozin",
+    "outcome": "hba1c",
+    "population": "t2d"
+   },
+   "effect": null
+  },
+  {
+   "set": 3,
+   "pmid": "25846721",
+   "q": {
+    "intervention": "insulin glargine 300, Gla-300",
+    "outcome": "hba1c",
+    "population": "t2d"
+   },
+   "effect": null
+  },
+  {
+   "set": 3,
+   "pmid": "26799540",
+   "q": {
+    "intervention": "dulaglutide",
+    "outcome": "hba1c",
+    "population": "t2d"
+   },
+   "effect": [
+    -1.3,
+    -1.6,
+    -1
+   ]
+  },
+  {
+   "set": 3,
+   "pmid": "21332627",
+   "q": {
+    "intervention": "saxagliptin",
+    "outcome": "hba1c",
+    "population": "t2d"
+   },
+   "effect": [
+    -0.42,
+    -0.71,
+    -0.12
+   ]
+  },
+  {
+   "set": 3,
+   "pmid": "29708650",
+   "q": {
+    "intervention": "dulaglutide",
+    "outcome": "hba1c",
+    "population": "t2d"
+   },
+   "effect": null
+  },
+  {
+   "set": 3,
+   "pmid": "26624824",
+   "q": {
+    "intervention": "metformin",
+    "outcome": "hba1c",
+    "population": "t1d"
+   },
+   "effect": [
+    0,
+    -0.3,
+    0.3
+   ]
+  },
+  {
+   "set": 3,
+   "pmid": "26385269",
+   "q": {
+    "intervention": "saxagliptin",
+    "outcome": "hba1c",
+    "population": "t2d"
+   },
+   "effect": null
+  },
+  {
+   "set": 3,
+   "pmid": "23948125",
+   "q": {
+    "intervention": "linagliptin",
+    "outcome": "hypo",
+    "population": "t2d"
+   },
+   "effect": [
+    1.58,
+    0.78,
+    3.78
+   ]
+  },
+  {
+   "set": 3,
+   "pmid": "27914297",
+   "q": {
+    "intervention": "vildagliptin",
+    "outcome": "hypo",
+    "population": "t2d"
+   },
+   "effect": [
+    0.28,
+    0.08,
+    0.97
+   ]
+  },
+  {
+   "set": 3,
+   "pmid": "37633959",
+   "q": {
+    "intervention": "Mediterranean diet, low-carbohydrate diet, low carbohydrate",
+    "outcome": "hba1c",
+    "population": "t2d"
+   },
+   "effect": [
+    -0.65,
+    -0.99,
+    -0.3
+   ]
+  },
+  {
+   "set": 3,
+   "pmid": "33043591",
+   "q": {
+    "intervention": "exenatide",
+    "outcome": "hba1c",
+    "population": "t2d"
+   },
+   "effect": [
+    -0.7,
+    -1.24,
+    -0.15
+   ]
+  },
+  {
+   "set": 3,
+   "pmid": "24518180",
+   "q": {
+    "intervention": "insulin degludec, IDeg",
+    "outcome": "hba1c",
+    "population": "t2d"
+   },
+   "effect": null
+  },
+  {
+   "set": 4,
+   "pmid": "26512041",
+   "q": {
+    "intervention": "liraglutide",
+    "outcome": "hba1c",
+    "population": "t2d"
+   },
+   "effect": [
+    -1.125,
+    -1.445,
+    -0.805
+   ]
+  },
+  {
+   "set": 4,
+   "pmid": "35229427",
+   "q": {
+    "intervention": "teneligliptin",
+    "outcome": "hba1c",
+    "population": "t2d"
+   },
+   "effect": [
+    -0.75,
+    -0.99,
+    -0.51
+   ]
+  },
+  {
+   "set": 4,
+   "pmid": "31984646",
+   "q": {
+    "intervention": "liraglutide",
+    "outcome": "hba1c",
+    "population": "t2d"
+   },
+   "effect": [
+    -0.68,
+    -0.89,
+    -0.48
+   ]
+  },
+  {
+   "set": 4,
+   "pmid": "26656289",
+   "q": {
+    "intervention": "liraglutide",
+    "outcome": "hba1c",
+    "population": "t1d"
+   },
+   "effect": [
+    -0.2,
+    -0.5,
+    0.1
+   ]
+  },
+  {
+   "set": 4,
+   "pmid": "34984815",
+   "q": {
+    "intervention": "imeglimin",
+    "outcome": "hba1c",
+    "population": "t2d"
+   },
+   "effect": [
+    -0.6,
+    -0.8,
+    -0.4
+   ]
+  },
+  {
+   "set": 4,
+   "pmid": "29862617",
+   "q": {
+    "intervention": "trelagliptin",
+    "outcome": "hba1c",
+    "population": "t2d"
+   },
+   "effect": [
+    -0.63,
+    -0.83,
+    -0.44
+   ]
+  },
+  {
+   "set": 4,
+   "pmid": "19515413",
+   "q": {
+    "intervention": "liraglutide",
+    "outcome": "hypo",
+    "population": "t2d"
+   },
+   "effect": null
+  },
+  {
+   "set": 4,
+   "pmid": "33275318",
+   "q": {
+    "intervention": "imeglimin",
+    "outcome": "hba1c",
+    "population": "t2d"
+   },
+   "effect": null
+  },
+  {
+   "set": 4,
+   "pmid": "31173455",
+   "q": {
+    "intervention": "ipragliflozin",
+    "outcome": "hba1c",
+    "population": "t1d"
+   },
+   "effect": [
+    -0.348,
+    -0.567,
+    -0.137
+   ]
+  },
+  {
+   "set": 4,
+   "pmid": "36308299",
+   "q": {
+    "intervention": "ipragliflozin",
+    "outcome": "hba1c",
+    "population": "t2d"
+   },
+   "effect": [
+    -0.1,
+    -0.2,
+    0.1
+   ]
+  },
+  {
+   "set": 4,
+   "pmid": "40345156",
+   "q": {
+    "intervention": "meal replacement, meal replacements, very low-calorie diet",
+    "outcome": "hba1c",
+    "population": "t2d"
+   },
+   "effect": [
+    -0.63,
+    -1,
+    -0.27
+   ]
+  },
+  {
+   "set": 4,
+   "pmid": "29888547",
+   "q": {
+    "intervention": "dapagliflozin",
+    "outcome": "hba1c",
+    "population": "t2d"
+   },
+   "effect": [
+    -0.34,
+    -0.53,
+    -0.15
+   ]
+  },
+  {
+   "set": 4,
+   "pmid": "29059263",
+   "q": {
+    "intervention": "financial incentives, incentive",
+    "outcome": "hba1c",
+    "population": "t1d"
+   },
+   "effect": [
+    0.03,
+    -0.55,
+    0.6
+   ]
+  },
+  {
+   "set": 4,
+   "pmid": "40116188",
+   "q": {
+    "intervention": "imeglimin",
+    "outcome": "hba1c",
+    "population": "t2d"
+   },
+   "effect": [
+    -1.02,
+    -1.33,
+    -0.72
+   ]
+  },
+  {
+   "set": 4,
+   "pmid": "23170990",
+   "q": {
+    "intervention": "gemigliptin",
+    "outcome": "hba1c",
+    "population": "t2d"
+   },
+   "effect": [
+    -0.71,
+    -1.04,
+    -0.37
+   ]
+  },
+  {
+   "set": 4,
+   "pmid": "41022835",
+   "q": {
+    "intervention": "decision support, clinical decision support",
+    "outcome": "hba1c",
+    "population": "t1d"
+   },
+   "effect": [
+    -0.4,
+    -0.75,
+    -0.051
+   ]
+  },
+  {
+   "set": 4,
+   "pmid": "28893244",
+   "q": {
+    "intervention": "omarigliptin",
+    "outcome": "hba1c",
+    "population": "t2d"
+   },
+   "effect": [
+    -0.3,
+    -0.46,
+    -0.14
+   ]
+  },
+  {
+   "set": 4,
+   "pmid": "23529568",
+   "q": {
+    "intervention": "dapagliflozin",
+    "outcome": "hba1c",
+    "population": "t2d"
+   },
+   "effect": null
+  },
+  {
+   "set": 4,
+   "pmid": "33491116",
+   "q": {
+    "intervention": "financial incentives, incentive",
+    "outcome": "hba1c",
+    "population": "t2d"
+   },
+   "effect": [
+    -0.31,
+    -0.67,
+    0.06
+   ]
+  },
+  {
+   "set": 4,
+   "pmid": "32640846",
+   "q": {
+    "intervention": "sotagliflozin",
+    "outcome": "hba1c",
+    "population": "t1d"
+   },
+   "effect": [
+    -0.4,
+    -0.8,
+    0.1
+   ]
+  },
+  {
+   "set": 5,
+   "pmid": "37330638",
+   "q": {
+    "intervention": "exercise, resistance training, aerobic training",
+    "outcome": "hba1c",
+    "population": "any"
+   },
+   "effect": [
+    -0.0366,
+    -0.298,
+    0.226
+   ]
+  },
+  {
+   "set": 5,
+   "pmid": "24958326",
+   "q": {
+    "intervention": "empagliflozin",
+    "outcome": "hba1c",
+    "population": "any"
+   },
+   "effect": null
+  },
+  {
+   "set": 5,
+   "pmid": "32770520",
+   "q": {
+    "intervention": "metformin",
+    "outcome": "hba1c",
+    "population": "any"
+   },
+   "effect": null
+  },
+  {
+   "set": 5,
+   "pmid": "42967509",
+   "q": {
+    "intervention": "mindfulness",
+    "outcome": "hba1c",
+    "population": "any"
+   },
+   "effect": [
+    -1.86,
+    -2.89,
+    -0.84
+   ]
+  },
+  {
+   "set": 5,
+   "pmid": "39740767",
+   "q": {
+    "intervention": "almonds, walnuts, nuts, pistachio",
+    "outcome": "hba1c",
+    "population": "any"
+   },
+   "effect": null
+  },
+  {
+   "set": 5,
+   "pmid": "40440692",
+   "q": {
+    "intervention": "telemedicine, telehealth, telemonitoring",
+    "outcome": "hba1c",
+    "population": "any"
+   },
+   "effect": [
+    -0.5,
+    -0.8,
+    -0.2
+   ]
+  },
+  {
+   "set": 5,
+   "pmid": "32591421",
+   "q": {
+    "intervention": "exercise, resistance training, aerobic training",
+    "outcome": "hypo",
+    "population": "t1d"
+   },
+   "effect": null
+  },
+  {
+   "set": 5,
+   "pmid": "15504996",
+   "q": {
+    "intervention": "inhaled insulin",
+    "outcome": "hypo",
+    "population": "t1d"
+   },
+   "effect": null,
+   "skip": true
+  },
+  {
+   "set": 5,
+   "pmid": "26103794",
+   "q": {
+    "intervention": "telemedicine, telehealth, telemonitoring",
+    "outcome": "hypo",
+    "population": "t2d"
+   },
+   "effect": [
+    0.1273,
+    0.0267,
+    0.6059
+   ]
+  },
+  {
+   "set": 5,
+   "pmid": "42370628",
+   "q": {
+    "intervention": "exercise, resistance training, aerobic training",
+    "outcome": "hba1c",
+    "population": "any"
+   },
+   "effect": null,
+   "skip": true
+  },
+  {
+   "set": 5,
+   "pmid": "16249542",
+   "q": {
+    "intervention": "telemedicine, telehealth, telemonitoring",
+    "outcome": "hba1c",
+    "population": "any"
+   },
+   "effect": null
+  },
+  {
+   "set": 5,
+   "pmid": "28345792",
+   "q": {
+    "intervention": "ultra-rapid lispro, faster aspart, fast-acting insulin aspart",
+    "outcome": "hba1c",
+    "population": "any"
+   },
+   "effect": [
+    -0.94,
+    -1.17,
+    -0.72
+   ]
+  },
+  {
+   "set": 5,
+   "pmid": "31288820",
+   "q": {
+    "intervention": "liraglutide",
+    "outcome": "hba1c",
+    "population": "any"
+   },
+   "effect": [
+    -0.6,
+    -1.1,
+    -0.1
+   ]
+  },
+  {
+   "set": 5,
+   "pmid": "26681713",
+   "q": {
+    "intervention": "liraglutide",
+    "outcome": "hba1c",
+    "population": "any"
+   },
+   "effect": [
+    -0.66,
+    -0.9,
+    -0.43
+   ]
+  }
+ ]
+}

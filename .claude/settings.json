@@ -1,0 +1,16 @@
+{
+  "enableAllProjectMcpServers": true,
+  "permissions": {
+    "allow": [
+      "Bash(node --test:*)",
+      "Bash(node scripts/evaluate.js:*)",
+      "mcp__biomcp__search",
+      "mcp__biomcp__get",
+      "mcp__pubmed__search_articles",
+      "mcp__pubmed__get_article_metadata",
+      "mcp__notebooklm-mcp__notebook_query",
+      "mcp__notebooklm-mcp__notebook_get",
+      "mcp__notebooklm-mcp__source_get_content"
+    ]
+  }
+}

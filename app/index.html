@@ -1,0 +1,762 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GlucoSentinel</title>
+<meta name="claude:search" content="A continuous glucose monitoring (CGM) tool with four views. One patient: load a CGM export for a low-glucose forecast, clinic brief, time-in-range report and daily profile. My clinic: load many files to see who to look at first. Quick check: type two readings 15 minutes apart for the risk of a low, with a printable card. Evidence: trial results quoted word for word and combined after human review. Opens on synthetic demo data. Resembles an AGP report joined to a clinic worklist.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e0e0e);--ink:light-dark(#111,#f1f1f1);--mute:light-dark(#5d5d5d,#a4a4a4);--line:light-dark(#e3e3e3,#2a2a2a);--soft:light-dark(#f4f4f4,#171717);
+--vlow:#a3001b;--low:#e4002b;--ok:light-dark(#1f7a4a,#3fbf7a);--high:#f0a400;--vhigh:#c46a00}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+header.wrap{border-top:10px solid var(--ink);padding-top:18px;padding-bottom:4px}.top{display:flex;flex-wrap:wrap;gap:8px 32px;align-items:center;justify-content:space-between}
+nav{display:flex;overflow-x:auto;border-bottom:3px solid var(--ink);max-width:100%}nav a{flex:none;font-weight:700;text-decoration:none;padding:0 14px;min-height:44px;display:flex;align-items:center}nav a[aria-current]{background:var(--ink);color:var(--bg)}nav a:focus-visible{outline:3px solid var(--low);outline-offset:-3px}
+#v-clinic>section:first-child,#v-check>section:first-child,#v-research>section:first-child{border-top:0}
+#list{list-style:none;margin:0;padding:0;counter-reset:n}#list li{counter-increment:n;display:grid;grid-template-columns:34px minmax(0,1.1fr) minmax(0,1.5fr) minmax(0,1.4fr) auto;gap:4px 18px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}#list li::before{content:counter(n);font:800 24px/1 Archivo;font-variant-numeric:tabular-nums}
+#list b{overflow-wrap:anywhere}#list .mini{display:flex;height:26px;background:var(--soft)}#list .mini i{display:block;height:100%}#list .g{padding-top:26px;border-top:3px solid var(--ink)}
+@media(max-width:760px){#list li{grid-template-columns:30px minmax(0,1fr) auto}#list .why,#list .mini{grid-column:2/-1}#list button{grid-column:3;grid-row:1}}
+@media(max-width:480px){nav{width:100%;justify-content:space-between}nav a{padding:0 7px;font-size:14px}}
+.quick{display:flex;flex-wrap:wrap;gap:16px;margin:16px 0}.quick label{font-weight:700;display:grid;gap:4px;flex:1 1 130px;max-width:220px}.quick input[type=text],.quick select{min-width:0;width:100%;height:64px;font:800 34px Archivo;font-variant-numeric:tabular-nums}.quick select{font:600 18px Archivo}
+#qout{max-width:700px}.pocket{border:3px solid var(--ink);padding:18px 22px;max-width:480px}.pocket ol{font-size:19px;padding-left:24px;margin:10px 0}.pocket li{margin:6px 0}.pocket .eg{background:var(--soft);padding:10px 12px;font-variant-numeric:tabular-nums}
+h1{font:800 clamp(28px,4vw,40px)/1.05 Archivo;font-stretch:112%;margin:0}
+#warngrid td.here{outline:3px solid var(--ink);outline-offset:-3px;font-weight:700}
+h3.vd{font:800 24px/1.15 Archivo;margin:2px 0 4px}
+a{color:inherit;text-underline-offset:3px}
+h2{font:800 26px/1.1 Archivo;font-stretch:112%;margin:0 0 6px}
+p{margin:.3em 0;max-width:70ch}.mute{color:var(--mute)}.small{font-size:13px}
+section{padding:28px 0;border-top:3px solid var(--ink)}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:14px 0}
+button,select,label.file{font:600 16px Archivo;min-height:44px;padding:0 16px;border:2px solid var(--ink);background:var(--bg);color:var(--ink);border-radius:0;cursor:pointer;display:inline-flex;align-items:center}
+button.pri{background:var(--ink);color:var(--bg)}
+button:disabled{opacity:.4;cursor:not-allowed}
+button:focus-visible,select:focus-visible,label.file:focus-within{outline:3px solid var(--low);outline-offset:2px}
+input[type=file]{position:absolute;opacity:0;width:1px}
+.hero{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:24px;align-items:stretch}
+@media(max-width:820px){.hero{grid-template-columns:minmax(0,1fr)}}
+#chart{width:100%;height:340px;display:block}
+.alert{padding:18px;border:3px solid var(--ok);display:flex;flex-direction:column;gap:6px}
+.alert.on{border-color:var(--low);background:color-mix(in srgb,var(--low) 10%,transparent)}
+.alert b{font:800 22px/1.15 Archivo}
+.big{font:800 64px/1 Archivo;font-stretch:112%;font-variant-numeric:tabular-nums}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:0;border-left:1px solid var(--line)}
+.figs div{padding:10px 16px;border-right:1px solid var(--line)}
+.figs strong{display:block;font:800 40px/1.1 Archivo;font-variant-numeric:tabular-nums}
+.stack{display:flex;height:44px;margin:12px 0 6px}
+.stack span{display:flex;align-items:center;justify-content:center;color:#fff;font:700 13px Archivo;overflow:hidden;white-space:nowrap}
+.rows{display:grid;gap:2px;margin-top:12px}
+.row{display:grid;grid-template-columns:minmax(0,1.6fr) 80px 120px 70px;gap:10px;padding:8px 0;border-bottom:1px solid var(--line);align-items:center;font-variant-numeric:tabular-nums}
+.row .v{text-align:right;font-weight:700}.pass{color:var(--ok);font-weight:700}.fail{color:var(--low);font-weight:700}
+@media(max-width:520px){.row{grid-template-columns:minmax(0,1fr) 64px 64px}.row .g{display:none}}
+#agp{width:100%;height:280px;display:block}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:32px}
+.hb{display:grid;grid-template-columns:140px minmax(0,1fr) 64px;gap:8px;align-items:center;margin:6px 0;font-variant-numeric:tabular-nums}
+.hb i{display:block;height:18px;background:var(--ink)}
+.hb i.neg{background:var(--low)}.hb i.pos{background:var(--ok)}
+.hb .track{background:var(--soft)}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:8px 10px 8px 0;border-bottom:1px solid var(--line)}
+th{font-weight:700}
+.scroll{overflow-x:auto}
+footer.wrap{border-top:10px solid var(--ink);padding-top:18px;padding-bottom:40px}
+details{margin-top:12px}summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
+pre{overflow-x:auto;background:var(--soft);padding:12px}
+.llm{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px;margin-top:14px}
+.card{border-top:4px solid var(--ink);padding-top:10px}
+.card pre{white-space:pre-wrap;background:none;padding:0;font:15px/1.55 Archivo}
+mark{background:color-mix(in srgb,var(--low) 25%,transparent);color:inherit;outline:1px solid var(--low)}
+#mon{width:100%;height:90px;display:block;margin-top:6px}
+.tag{display:inline-block;font:700 13px Archivo;padding:2px 8px;margin:4px 6px 4px 0;border:2px solid currentColor}
+input[type=text]{font:16px Archivo;min-height:44px;padding:0 12px;border:2px solid var(--ink);background:var(--bg);color:var(--ink);min-width:min(420px,100%)}
+input[type=text]:focus-visible{outline:3px solid var(--low);outline-offset:2px}
+[hidden]{display:none!important}
+.seg{display:inline-flex}.seg button{padding:0 10px;font-size:14px}.seg button+button{border-left:0}.seg button[aria-pressed=true],#evtabs button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.st{font-weight:700}.st,.nw{white-space:nowrap}
+@media screen and (max-width:640px){#briefrows tr{display:flex;flex-wrap:wrap;gap:4px 14px;padding:12px 0;border-bottom:1px solid var(--line)}#briefrows td{border:0;padding:0}#briefrows td:first-child,#briefrows td:nth-child(4){flex-basis:100%}#brief>.scroll thead{display:none}}
+.ev{border-top:1px solid var(--line);padding:14px 0;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 20px;align-items:start}
+.ev q{quotes:none;display:block;font-size:17px;line-height:1.5;max-width:75ch}
+.ev u{text-decoration-color:var(--ok);text-decoration-thickness:2px;text-underline-offset:3px}.ev u.o{text-decoration-color:var(--high)}
+@media(max-width:640px){.ev{grid-template-columns:minmax(0,1fr)}}
+#fp{margin:14px 0}.fr{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr) 170px;gap:14px;align-items:center;min-height:30px;font-variant-numeric:tabular-nums}
+.fr .t{position:relative;height:22px}.fr .t i{position:absolute;top:10px;height:2px;background:var(--ink)}.fr .t b{position:absolute;top:5px;width:12px;height:12px;margin-left:-6px;border:2px solid var(--ink);background:var(--bg)}.fr.on .t b{background:var(--ink)}
+.fr .t::before{content:'';position:absolute;left:var(--z);top:-5px;bottom:-5px;border-left:1px dashed var(--mute)}.fr.sum{border-top:3px solid var(--ink);padding-top:6px;margin-top:6px;font-weight:700}.fr.sum .t i{height:12px;top:5px}.fr.sum .t b{display:none}.fr.ax{min-height:0}.fr.ax .t{height:auto;display:flex;justify-content:space-between}.fr.ax .t::before{display:none}
+@media(max-width:640px){.fr{grid-template-columns:minmax(0,1fr) auto;gap:0 10px;padding:4px 0}.fr .t{grid-column:1/-1;grid-row:2}.fr.ax .t{grid-row:auto}}
+#gap td,#gap th{text-align:center;padding:4px}#gap td:first-child,#gap th:first-child{text-align:left}#gap button{width:100%;justify-content:center;border:0;background:color-mix(in srgb,var(--ok) var(--a),var(--soft))}#gap button.z{background:none;border:2px dashed var(--low)}
+@media print{.np,nav,footer details,#v-patient>*:not(#brief),#v-check>*:not(#card){display:none!important}#card .pocket,#list .mini i{print-color-adjust:exact;-webkit-print-color-adjust:exact}#list button{display:none}#list li{break-inside:avoid;padding:7px 0;grid-template-columns:34px minmax(0,1fr) minmax(0,1.7fr) minmax(0,1.2fr)}#list .why,#list .mini{grid-column:auto}:root{color-scheme:light}section{border:0}}
+svg text{fill:var(--mute);font:12px Archivo}
+@media(prefers-reduced-motion:no-preference){.alert{transition:border-color .3s}}
+</style>
+</head>
+<body>
+<header class="wrap">
+  <div class="top"><h1>GlucoSentinel</h1>
+  <nav aria-label="Views"><a href="#patient">One patient</a><a href="#clinic">My clinic</a><a href="#check">Quick check</a><a href="#research">Evidence</a></nav></div>
+  <p class="small mute np">Research prototype, not a medical device. Files are read in this browser and never uploaded.</p>
+</header>
+
+<main class="wrap">
+<div id="v-patient">
+  <div class="bar np">
+    <label class="file" for="file">Load CGM file<input type="file" id="file" accept=".csv,.txt,.xml"></label>
+    <button id="demo" type="button">Demo data</button>
+    <a href="#clinic" id="back" hidden>Back to the clinic list</a>
+    <span id="src" class="small mute" role="status"></span>
+  </div>
+  <div class="hero">
+    <div><svg id="chart" role="img" aria-label="Last six hours of glucose with forecast"></svg></div>
+    <div class="alert" id="alert" aria-live="polite">
+      <span class="small mute">Forecast</span>
+      <span class="big" id="yhat">–</span>
+      <span id="range" class="mute"></span>
+      <b id="verdict">Load data to start</b>
+      <span id="why" class="small"></span>
+    </div>
+  </div>
+  <details class="np"><summary>Forecast settings</summary><div class="bar">
+    <select id="horizon" aria-label="Forecast horizon"><option value="15">15 min ahead</option><option value="30" selected>30 min ahead</option><option value="60">60 min ahead</option></select>
+    <select id="alpha" aria-label="Prediction interval"><option value="0.2">80% interval</option><option value="0.1" selected>90% interval</option><option value="0.05">95% interval</option></select>
+    <select id="model" aria-label="Forecast model"><option value="ridge">Ridge (linear)</option><option value="mlp">Neural network</option><option value="ensemble" selected>Ensemble</option></select>
+    <select id="cal" aria-label="Interval calibration"><option value="std">Standard interval</option><option value="band">Per glucose band</option></select>
+    <select id="rule" aria-label="Alert rule"><option value="0.05">Alert at risk ≥5%</option><option value="0.1" selected>Alert at risk ≥10%</option><option value="0.2">Alert at risk ≥20%</option><option value="interval">Alert at interval edge</option></select>
+  </div></details>
+
+  <section id="brief">
+    <h2 id="brieftitle">Clinic brief</h2>
+    <p class="mute small" id="briefdata"></p>
+    <div id="briefflags"></div>
+    <div class="scroll"><table><thead><tr><th>Pattern</th><th>Seen on</th><th>Status</th><th>Ask at the visit</th><th class="np">Evidence</th><th>Your decision</th></tr></thead><tbody id="briefrows"></tbody></table></div>
+    <p class="small mute" id="briefnone"></p>
+    <div class="bar np"><button data-print="brief" type="button">Print brief</button><button id="briefjson" type="button">Export with decisions</button><span class="small mute">Decisions are not stored. Print or export to keep them.</span></div>
+    <details class="np"><summary>What the statuses mean, and how often they hold</summary>
+      <p class="small"><b>Confirmed</b>: seen on at least 3 days, with at least a 90% probability that it happens on 1 day in 5 or more. <b>Review</b>: seen, but not established. <b>Insufficient</b>: fewer than 5 days with enough readings at that time, so no judgement. With under 14 days or under 70% wear, nothing is marked Confirmed.</p>
+      <p class="small">Tested on 125 public recordings (Shanghai T1DM/T2DM): status set from the first half, checked in the second half.</p>
+      <div class="scroll"><table><thead><tr><th>Status in first half</th><th>Lows came back (95% CI)</th><th>Highs came back (95% CI)</th></tr></thead><tbody>
+        <tr><td>Confirmed</td><td>55% (32–76)</td><td>79% (67–88)</td></tr><tr><td>Review</td><td>35% (23–47)</td><td>36% (24–49)</td></tr><tr><td>Not seen</td><td>8% (4–13)</td><td>4% (1–9)</td></tr><tr><td>Insufficient</td><td>25% (15–35)</td><td>49% (38–59)</td></tr></tbody></table></div>
+      <p class="small mute">Recordings were short (about a week per half), so this tested the pattern rule without the 14-day requirement. Treatment may have changed between halves.</p>
+      <p class="small">Tested again with the full rule: status from 14 days, checked in the next 14 days, in 1,314 people with type 1 diabetes (DiaData).</p>
+      <div class="scroll"><table><thead><tr><th>Status in first 14 days</th><th>Lows came back (95% CI)</th><th>Highs came back (95% CI)</th></tr></thead><tbody>
+        <tr><td>Confirmed</td><td>78% (76–80)</td><td>95% (94–96)</td></tr><tr><td>Review</td><td>43% (41–45)</td><td>66% (63–69)</td></tr><tr><td>Not seen</td><td>15% (12–17)</td><td>25% (18–32)</td></tr></tbody></table></div>
+    </details>
+  </section>
+
+  <section id="warn">
+    <h2 id="warntitle">Is a low coming in the next 30 minutes?</h2>
+    <p id="warnline"></p>
+    <h3>Two alarms on this record</h3>
+    <div class="scroll"><table><thead><tr><th>Alarm</th><th>Lows caught at least 15 min ahead</th><th>False alerts per 24 h</th></tr></thead><tbody id="warnrows"></tbody></table></div>
+    <p class="small np"><a href="#check">See the risk table behind this figure</a></p>
+  </section>
+
+  <section>
+    <h2 id="headline">Consensus CGM report</h2>
+    <p class="mute small" id="period"></p>
+    <div class="stack" id="tirbar"></div>
+    <div class="figs" id="figs"></div>
+    <div class="rows" id="targets"></div>
+    <p class="small mute">Targets: International Consensus on Time in Range (Battelino et al., Diabetes Care 2019). For older or high-risk adults the consensus uses TIR &gt;50% and time below 70 &lt;1%. GRI: Klonoff et al., 2023.</p>
+  </section>
+
+  <section>
+    <h2>Ambulatory glucose profile</h2>
+    <p class="mute small">Median (line), 25–75th (dark band) and 5–95th percentile (light band) by time of day; target range 70–180 shaded.</p>
+    <svg id="agp" role="img" aria-label="Ambulatory glucose profile"></svg>
+  </section>
+
+  <section>
+    <h2>Hypoglycaemia events</h2>
+    <p class="mute small">≥15 min below threshold; an event ends after ≥15 min at or above it.</p>
+    <div class="scroll"><table><thead><tr><th>Start</th><th>Duration</th><th>Nadir</th><th>Level</th></tr></thead><tbody id="ev"></tbody></table></div>
+  </section>
+
+  <section class="two">
+    <div>
+      <h2>Is the forecast trustworthy?</h2>
+      <p class="mute small" id="split"></p>
+      <div id="val"></div>
+      <svg id="mon" role="img" aria-label="Rolling 24-hour interval coverage on test data"></svg>
+      <div class="bar"><button id="cmp" type="button">Compare all models</button><button id="stab" type="button">Check stability</button><span id="cmpst" class="small mute"></span></div>
+      <p class="small" id="stabout"></p>
+      <div class="scroll" id="cmpout"></div>
+      <details><summary>External validation: Shanghai T1DM/T2DM, 122 records</summary>
+        <p class="small mute">Public cohort (Zhao et al., Sci Data 2023; 16 T1D and 106 T2D records from 109 patients after 3 exclusions; FreeStyle Libre, 15-minute readings). Same calibration and test windows for every model; population models trained with 5-fold cross-validation grouped by patient. RMSE in mg/dL with 95% patient-cluster bootstrap CI.</p>
+        <div class="scroll"><table><thead><tr><th>Model</th><th>RMSE 30 min</th><th>RMSE 60 min</th><th>Coverage (target 90%)</th><th>Forecast change on retraining</th><th>Alert flips</th></tr></thead><tbody>
+          <tr><td>No change</td><td>15.8</td><td>26.2</td><td>–</td><td>–</td><td>–</td></tr>
+          <tr><td>Ridge, per patient</td><td>12.6 (12.0–13.2)</td><td>23.0</td><td>89.6%</td><td>1.4 mg/dL</td><td>1.2%</td></tr>
+          <tr><td>Neural net, per patient</td><td>13.4 (12.7–14.0)</td><td>23.5</td><td>89.9%</td><td>4.7 mg/dL</td><td>4.1%</td></tr>
+          <tr><td>Neural net, population only</td><td>12.2 (11.6–12.8)</td><td>22.1</td><td>90.3%</td><td>–</td><td>–</td></tr>
+          <tr><td>Neural net, population + fine-tuned</td><td class="pass">11.9 (11.3–12.5)</td><td class="pass">21.4</td><td>89.9%</td><td>2.5 mg/dL</td><td>1.9%</td></tr>
+        </tbody></table></div>
+        <p class="small"><b>Alert rule (ridge, 30 min).</b> Alerting at the interval edge caught 96% of lows but only 11% of alerts were real (8.9 alerts per 24 h); net benefit turned negative above a 5% threshold. Alerting when the calibrated risk of a low is ≥10% caught 83% of lows with 22% of alerts real (3.9 per 24 h), and net benefit was positive at every threshold from 2% to 30%. Gain at 10%: +4.3 per 1,000 windows (95% CI 2.8–5.9). Alert decisions also flipped less on retraining (0.8% vs 1.2%).</p>
+        <p class="small mute">The risk over-predicts about 2× on this cohort (2.1% predicted vs 1.0% observed), which leans toward more alerts. Recalibration learned on other patients (patient-grouped cross-validation) fixed it (1.03% vs 1.04%) but is specific to this sensor and setting, so the app does not apply it. Coverage held at 89–92% in T1D, T2D, both sexes, age under and over 65, and HbA1c under and over 8%.</p>
+      </details>
+    </div>
+    <div>
+      <h2>Why this forecast</h2>
+      <p class="mute small">How much the forecast moves (mg/dL) when each input is replaced by its typical value. Exact for the linear model, an approximation for the network.</p>
+      <div id="contrib"></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>AI interpretation</h2>
+    <p class="mute small">Built-in rules write a summary offline, with no language model. A language model, through the local server, can write one instead; every number comes from the computed metrics above. Each number is checked against them and treatment advice is flagged. Only the aggregate summary below is sent, never raw readings.</p>
+    <div class="bar">
+      <select id="prov" aria-label="Interpretation source"><option value="rules">Built-in rules (no LLM, offline)</option><option value="claude">Claude (Anthropic)</option><option value="openai">GPT (OpenAI)</option><option value="gemini">Gemini (Google)</option><option value="all">Compare all three</option></select>
+      <button class="pri" id="narr" type="button">Write interpretation</button>
+      <span id="llmst" class="small mute"></span>
+    </div>
+    <div class="llm" id="llmout"></div>
+    <details><summary>Exactly what is sent</summary><pre id="payload"></pre></details>
+  </section>
+</div>
+
+<div id="v-clinic" hidden>
+  <section>
+    <h2 id="listtitle">Who to look at first</h2>
+    <p id="listline">Choose one CGM file per patient. The list puts serious lows first.</p>
+    <div class="bar np">
+      <label class="file" for="clinicfiles">Choose patient files<input type="file" id="clinicfiles" accept=".csv,.txt,.xml" multiple></label>
+      <button id="democlinic" type="button">Demo clinic</button>
+      <select id="listby" aria-label="Order of the list"><option value="low">Lows first</option><option value="high">Highs first</option></select>
+      <select id="listfor" aria-label="Targets"><option value="0">Targets for most adults</option><option value="1">Targets for older or high-risk adults</option></select>
+      <span id="clinicst" class="small mute" role="status"></span>
+    </div>
+    <ol id="list"></ol>
+    <p class="small mute" id="listkey"></p>
+    <div class="bar np"><button data-print="clinic" type="button">Print list</button><button id="listcsv" type="button">Export CSV</button><span class="small mute">Patients are named by their file name. Nothing is stored.</span></div>
+    <details class="np"><summary>How well this order works, and what it misses</summary>
+      <p class="small">Tested on 1,296 people from 7 type 1 diabetes cohorts (DiaData). Each cohort was ranked on days 1–14. The table shows how much of the trouble in days 15–28 fell to the first fifth of the list. A random order would give 20%.</p>
+      <div class="scroll"><table><thead><tr><th>Order</th><th>Events below 54 in the next two weeks (95% CI)</th><th>Time above 250 in the next two weeks (95% CI)</th></tr></thead><tbody id="triagerows"></tbody></table></div>
+      <ul class="small"><li><b>No single order finds both.</b> Lows first misses most highs, and highs first misses most lows. Use both.</li>
+        <li><b>The first fifth is not everyone.</b> More than half of the serious events happened to people further down.</li>
+        <li><b>A flag is not a forecast.</b> Of 522 people with a “time below 54” flag, 49% were again at 1% or more in the next two weeks.</li>
+        <li>The limits are consensus targets (Battelino et al., Diabetes Care 2019). The lows-first order is a design choice, fixed before this test. The highs-first order was added after seeing its first result. Not tested in type 2 diabetes, pregnancy or hospital care, and not shown to improve outcomes. Pregnancy has its own targets, which this list does not use.</li>
+        <li>Stanford’s clinic uses a similar list; it was linked to less review time per patient (<a href="https://doi.org/10.1111/pedi.13256" target="_blank" rel="noopener">Ferstad et al., 2021</a>).</li></ul>
+    </details>
+  </section>
+  <section class="np">
+    <h2>Do the 30-minute risk figures hold in this clinic?</h2>
+    <p class="small">Uses the same files. Compares the lows that happened with the lows the risk figures expected, in type 1 diabetes. It needs at least 20 patients with about 14 days each.</p>
+    <div id="clinicout"></div>
+  </section>
+</div>
+
+<div id="v-check" hidden>
+  <section class="np">
+    <h2>Two readings, 15 minutes apart</h2>
+    <p>For type 1 diabetes. No file, account or internet connection needed.</p>
+    <form id="qf" class="quick">
+      <label>15 minutes ago<input id="qprev" type="text" inputmode="decimal" autocomplete="off"></label>
+      <label>Now<input id="qnow" type="text" inputmode="decimal" autocomplete="off"></label>
+      <label>Unit<select id="qunit"><option value="mg">mg/dL</option><option value="mmol">mmol/L</option></select></label>
+    </form>
+    <div id="qout" class="alert" aria-live="polite"><span class="small mute" id="qlab"></span><span class="big" id="qbig"></span><b id="qsay"></b><span class="small" id="qwhy"></span></div>
+    <p class="small mute" id="qsrc"></p>
+  </section>
+  <section class="np">
+    <h2>How often a low followed</h2>
+    <div class="scroll"><table id="warngrid"></table></div>
+    <p class="small mute">Share of 15-minute checks followed by a reading below 70 mg/dL (3.9 mmol/L) within 30 minutes, in 1,702 people with type 1 diabetes. Columns show the change over the last 15 minutes. The outlined cell matches the two readings above; it averages its whole band, so it can differ from the figure in the box. The box turns red at a risk of 10% or more, or when the same change again would end below 70.</p>
+    <details class="np"><summary>How well this works, and where it does not</summary>
+      <p class="small">Each of 11 cohorts was predicted by models trained only on the others (1,702 people, 47,658 patient-days, 34,401 lows; DiaData, CC BY-NC 4.0). Averages with 95% confidence intervals.</p>
+      <div class="scroll"><table><thead><tr><th>Alarm</th><th>Lows caught</th><th>False alerts per 24 h</th></tr></thead><tbody>
+        <tr><td>Glucose below 80 now</td><td>70% (63–77)</td><td>0.92 (0.80–1.03)</td></tr>
+        <tr><td>Below 70 if the last 15-min fall repeats</td><td>79% (76–81)</td><td>0.76 (0.55–0.97)</td></tr>
+        <tr><td>Two-number risk, at the false alerts of the 80 alarm</td><td>86%</td><td>same as the 80 alarm</td></tr>
+        <tr><td>Neural network, at the false alerts of the 80 alarm</td><td>86%</td><td>same as the 80 alarm</td></tr>
+        <tr><td>Larger neural network on 5-minute readings</td><td>90%</td><td>same as the 80 alarm</td></tr></tbody></table></div>
+      <ul class="small"><li><b>Found after looking at the data.</b> The planned test compared other models; the two-number version came later and still has to be confirmed on data nobody has opened.</li>
+        <li><b>Type 2 diabetes:</b> the risk figures were about 3 times too high in 97 Shanghai patients. Do not read them for type 2.</li>
+        <li><b>The gain depends on the alarm setting:</b> at equal false alerts, the two-number risk caught 22 points more lows than an alarm at 75, 16 more than one at 80, 5 more than one at 90 and 2 more than one at 100.</li>
+        <li><b>A larger neural network does slightly better:</b> with 5-minute readings it caught 3 points more lows than the two-number risk (1 to 5).</li>
+        <li><b>Night:</b> between midnight and 6 am the falling-glucose alarm caught no more lows than the 80 alarm at the same number of false alerts.</li>
+        <li><b>Notice is short:</b> only about 40% of lows were flagged 30 minutes ahead or more.</li>
+        <li><b>A new clinic can differ:</b> observed lows may be 0.73 to 1.38 times the expected number. Treatment matters: in the closed-loop trial this ratio fell from 0.97 in week 1 to 0.74 in week 6.</li></ul>
+    </details>
+  </section>
+  <section id="card">
+    <h2>Pocket card</h2>
+    <div class="pocket"><h3 class="vd">Is a low on its way?</h3>
+      <ol><li>Read glucose now, and the value 15 minutes ago.</li><li>If it fell, take the same fall off again.</li><li>Below <span class="u70">70 mg/dL</span>? Check with a fingerstick or your CGM.</li></ol>
+      <p class="eg" id="qeg"></p>
+      <p class="small">Type 1 diabetes only. In past recordings this caught 79% of lows, with about 3 false alerts every 4 days, and it was no better than a plain 80 mg/dL alarm at night. Research version, still to be confirmed. It does not replace your CGM’s alarms.</p></div>
+    <div class="bar np"><button data-print="card" type="button">Print card</button></div>
+  </section>
+</div>
+
+<div id="v-research" hidden>
+  <section id="evidence" class="np">
+    <h2>Published evidence, sentence by sentence</h2>
+    <p class="mute small">Finds trials and meta-analyses in Europe PMC, quotes the sentence that answers the question word for word, and holds back anything it cannot verify. It reports research, not advice for this patient. Only the question is sent, never patient data.</p>
+    <div class="bar">
+      <select id="evi" aria-label="Intervention"></select><select id="evo" aria-label="Outcome"></select><select id="evp" aria-label="Population"></select>
+      <button class="pri" id="evgo" type="button">Search live</button><span id="evst" class="small mute" role="status"></span>
+    </div>
+    <div class="bar" id="evcustom" hidden><label for="evterm" class="small">Intervention terms, separated by commas</label><input id="evterm" type="text" placeholder="metformin, glucophage"></div>
+    <div class="bar" id="evllm" hidden><button id="evprop" type="button">Ask a language model about held papers</button><span class="small mute">It may only point to a sentence. The same checks decide.</span></div>
+    <div id="evverdict"></div>
+    <div class="bar" id="evtabs"></div>
+    <div id="evrows"></div>
+    <div class="bar"><button id="evcsv" type="button">Export CSV</button><button id="evjson" type="button">Export JSON with audit record</button><span class="small mute">Your decisions are not stored. Export to keep them.</span></div>
+    <details><summary>How far to trust the automatic check</summary>
+      <p class="small">In a final blind check on 10 new questions, 37 of 45 accepted sentences had the right direction (82%, 95% CI 69–91%); one was reversed. Two earlier rounds scored 57% and 65% and were used to improve the rules. The reference labels came from one AI reader, not independent clinicians. That is why the confirmed verdict counts only sentences you accept.</p>
+      <p class="small">The verdict counts trials by direction, one vote per registered trial. It says nothing about effect size, study quality or risk of bias, and the search reads the first 25 trials and 25 meta-analyses, not the whole literature. Method adapted from OpenCurateGPT.</p>
+    </details>
+  </section>
+
+  <section id="mine" class="np">
+    <h2 id="minetitle">What the trials add up to</h2>
+    <p class="mute small">Reads every matching randomised trial, pulls out each effect with its 95% confidence interval, checks that the numbers agree with each other, and combines the ones you confirm. Same question as above. Only the question is sent, never patient data.</p>
+    <div class="bar"><button class="pri" id="mxgo" type="button">Mine databases live</button><span id="mxst" class="small mute" role="status"></span></div>
+    <div id="mxsum" aria-live="polite"></div>
+    <div id="fp"></div>
+    <div id="mxrows"></div>
+    <details id="mxheld"><summary></summary><div></div></details>
+    <div class="bar"><button id="mxcsv" type="button">Export CSV</button><button id="mxjson" type="button">Export JSON with searches</button></div>
+    <div class="two" id="mxmore"></div>
+    <h3 class="vd" id="gaptitle" style="margin-top:24px">Where trials are missing</h3>
+    <p class="mute small" id="gapnote"></p>
+    <div class="scroll"><table id="gap"></table></div>
+    <details><summary>How far to trust the mined numbers</summary>
+      <p class="small">In the last three blind checks, all 56 results were copied correctly from the abstract. Picking the right comparison is harder: in the final check, on new questions, 7 of 12 accepted results answered the question asked (58%, 95% CI 32–81%); in the one before, 14 of 20. Wrong ones were mostly another dose, another drug, another time point or people without diabetes. That is why nothing is combined until you confirm it. A separate audit found one result stored with its direction reversed; that rule is now stricter. The reference labels came from one AI reader, not independent clinicians.</p>
+      <p class="small">As a check on the arithmetic, the 7 automatically accepted closed-loop trials give 12.5 more points of time in range (95% CI 7.8–17.2). Published meta-analyses report 11.4 (<a href="https://doi.org/10.2337/dc23-0504" target="_blank" rel="noopener">2023</a>), 11.7 (<a href="https://doi.org/10.4093/dmj.2024.0130" target="_blank" rel="noopener">2025</a>) and 11.5 in children (<a href="https://doi.org/10.1001/jamapediatrics.2025.2740" target="_blank" rel="noopener">2025</a>).</p>
+      <p class="small">Only abstracts are read, so trials that report results without an interval, or only in the full text, are missed. Risk of bias is not assessed. This supports a systematic review; it does not replace one.</p>
+    </details>
+  </section>
+</div>
+</main>
+
+<footer class="wrap small">
+  <p><b>Research prototype, not a medical device.</b> Do not use it to make treatment decisions. Forecasts are not validated for clinical use. A low-glucose alert here does not replace a CGM's own alarms or a fingerstick check.</p>
+  <p class="mute">Data stays in this browser: files are read locally and never uploaded. Demo data is synthetic, generated by a seeded simulator.</p>
+  <details><summary>File formats</summary><pre>time,glucose
+2026-11-01T00:00:00,142
+2026-11-01T00:05:00,139</pre><p>CSV exports laid out like Dexcom Clarity, LibreView, Glooko or CareLink, or any file with a time column and a glucose column. “Low” and “High” readings are kept as 39 and 401 mg/dL. mmol/L is detected and converted. Regular readings (5-minute, or 15-minute as from FreeStyle Libre; the interval is detected) are needed for the forecaster: at least 300 forecast windows, about 1.5 days at 5 minutes or 4 days at 15 minutes. OhioT1DM <code>*-ws-*.xml</code> files are also read (glucose_level only).</p></details>
+</footer>
+
+<script src="core.js"></script>
+<script src="warn.js"></script>
+<script src="evidence.js"></script>
+<script src="evidence-library.js"></script>
+<script src="mining.js"></script>
+<script src="mining-library.js"></script>
+<script>
+{
+  const $ = id => document.getElementById(id), MIN = 60000;
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+  const f0 = x => Math.round(x), f1 = x => x.toFixed(1);
+  const fmtT = t => new Date(t).toLocaleString([], { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' });
+  const col = g => g < 54 ? 'var(--vlow)' : g < 70 ? 'var(--low)' : g <= 180 ? 'var(--ok)' : g <= 250 ? 'var(--high)' : 'var(--vhigh)';
+  let rs = null, M = null, model = null, fc = null, err = '';
+
+  const opts = () => ({ horizon: +$('horizon').value, alpha: +$('alpha').value, model: $('model').value, mondrian: $('cal').value === 'band', alert: $('rule').value === 'interval' ? 'interval' : +$('rule').value });
+  function run() {
+    if (!rs) return;
+        M = GS.metrics(rs);
+    $('split').textContent = 'Training…';
+    setTimeout(() => {
+      try { model = GS.fit(rs, opts()); fc = GS.forecast(model, rs); err = ''; }
+      catch (e) { model = fc = null; err = e.message; }
+      $('cmpout').innerHTML = ''; $('cmpst').textContent = ''; $('stabout').textContent = '';
+      render();
+    }, 20);
+  }
+
+  function render() {
+    const tbr = M.vlow + M.low, tar = M.high + M.vhigh;
+    $('headline').textContent = `${f0(M.tir)}% of time in range, ${f1(tbr)}% below 70`;
+    $('period').textContent = `${fmtT(rs[0].t)} – ${fmtT(rs[rs.length - 1].t)} · ${f1(M.days)} days · ${M.n.toLocaleString()} readings · ${f0(M.wear)}% sensor wear`;
+    const segs = [['vlow', M.vlow, '<54'], ['low', M.low, '54–69'], ['ok', M.tir, '70–180'], ['high', M.high, '181–250'], ['vhigh', M.vhigh, '>250']];
+    $('tirbar').innerHTML = segs.map(([c, v, l]) => `<span style="width:${v}%;background:var(--${c})" title="${l}: ${f1(v)}%">${v >= 6 ? `${l} ${f0(v)}%` : ''}</span>`).join('');
+    const figs = [['GMI', `${f1(M.gmi)}%`], ['Mean glucose', `${f0(M.mean)}`], ['CV', `${f1(M.cv)}%`], ['GRI', `${f0(M.gri)} · ${M.griZone}`], ['Events <70', M.l1.length], ['Events <54', M.l2.length]];
+    $('figs').innerHTML = figs.map(([k, v]) => `<div><span class="small mute">${k}</span><strong>${v}</strong></div>`).join('');
+    $('targets').innerHTML = GS.TARGETS.map(t => {
+      const v = t.v ? t.v(M) : M[t.k], ok = t.ok(M);
+      return `<div class="row"><span>${t.label}</span><span class="v">${f1(v)}%</span><span class="g mute">goal ${t.goal}</span><span class="${ok ? 'pass' : 'fail'}">${ok ? 'Met' : 'Not met'}</span></div>`;
+    }).join('');
+
+    drawBrief(); drawWarn();
+
+    // forecast panel
+    const al = $('alert');
+    if (fc) {
+      al.classList.toggle('on', fc.alert);
+      $('yhat').textContent = f0(fc.yhat);
+      $('range').textContent = `mg/dL at ${new Date(fc.t).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })} · ${100 - model.alpha * 100}% interval ${f0(fc.lo)}–${f0(fc.hi)} · now ${f0(fc.now)} · risk of a low ${fc.risk < 0.01 ? '<1' : f0(100 * fc.risk)}%`;
+      $('verdict').textContent = fc.alert ? `Low-glucose risk within ${model.horizon} min` : `No low predicted in ${model.horizon} min`;
+      const rule = model.alert === 'interval' ? 'the lower edge of the interval is below 70 mg/dL' : `the risk of going below 70 mg/dL is ${f0(100 * fc.risk)}%, at or above the ${f0(100 * model.alert)}% alert threshold`;
+      $('why').textContent = fc.alert ? `Alert because ${rule}. Check with a fingerstick or your CGM before acting.` : model.alert === 'interval' ? 'The whole interval stays at or above 70 mg/dL.' : `Risk of a low is below the ${f0(100 * model.alert)}% alert threshold.${fc.lo < 70 && !model.mondrian ? ' The interval dips below 70 because it uses errors from all glucose levels; the risk uses errors seen at this level, which are smaller. Choose "Per glucose band" to match them.' : ''}`;
+    } else {
+      al.classList.remove('on');
+      $('yhat').textContent = '–'; $('range').textContent = '';
+      $('verdict').textContent = err ? 'Forecast unavailable' : 'Not enough recent data';
+      $('why').textContent = err || 'The latest readings must be evenly spaced, with no gaps.';
+    }
+    drawChart(); drawAgp();
+    $('payload').textContent = JSON.stringify(GS.llmSummary(M, rs, model), null, 1);
+
+    // validation
+    if (model) {
+      const T = model.test, mx = Math.max(T.persistenceMae, T.mae, T.rmse);
+      $('split').textContent = `Trained on the first ${model.nTrain.toLocaleString()} windows, calibrated on the next ${model.nCal.toLocaleString()}, scored on the last ${model.nTest.toLocaleString()} it never saw (in time order).`;
+      const bars = [['Model MAE', T.mae, ''], ['No-change MAE', T.persistenceMae, 'neg'], ['Model RMSE', T.rmse, '']];
+      const rates = [['Interval coverage', T.coverage, `target ${100 - model.alpha * 100}%`], ['Average precision', T.ap, `for lows; chance level ${f1(100 * T.prevalence)}%`], ['Sensitivity for lows', T.sens, `${T.tp} of ${T.tp + T.fn} lows caught`], ['Specificity', T.spec, `${T.fp} false alerts`], ['PPV', T.ppv, `${T.tp} of ${T.tp + T.fp} alerts were lows`]];
+      $('val').innerHTML = bars.map(([k, v, c]) => `<div class="hb"><span>${k}</span><span class="track"><i class="${c}" style="width:${100 * v / mx}%"></i></span><b>${f1(v)}</b></div>`).join('')
+        + `<p class="small mute">mg/dL error at ${model.horizon} min. "No change" assumes glucose stays where it is.</p>`
+        + rates.filter(r => isFinite(r[1])).map(([k, v, n]) => `<div class="hb"><span>${k}</span><span class="track"><i class="pos" style="width:${100 * v}%"></i></span><b>${f0(100 * v)}%</b></div><p class="small mute" style="margin:-4px 0 6px">${n}</p>`).join('')
+        + `<p class="small mute">${T.fewEvents ? `Only ${T.tp + T.fn} test windows ended low: these rates are unstable.` : 'Lows are rare, so these rates rest on few events.'} A wider interval catches more lows and raises more false alerts.${T.leakageFlag ? ' <b class="fail">Near-perfect discrimination: check the data for leakage before trusting it.</b>' : ''}</p>`
+        + `<p class="small"><b>Alarm burden</b>: ${f1(T.alertsPerDay)} alerts per 24 h of readings.</p>`
+        + (T.tp + T.fn === 0 ? '' : `<p class="small"><b>Decision curve</b>, net benefit per 1,000 windows: ${T.decisionCurve.filter(d => [0.05, 0.1, 0.2].includes(d.pt)).map(d => `accepting ${f0(1 / d.pt - 1)} false alerts per caught low: risk rule <b class="${d.risk > Math.max(0, d.all, d.interval) ? 'pass' : d.risk > 0 ? '' : 'fail'}">${f1(1000 * d.risk)}</b>, interval ${f1(1000 * d.interval)}, alert everyone ${f1(1000 * d.all)}`).join(' · ')}. Risk of a low: ${f1(100 * T.riskCalibration.predicted)}% predicted vs ${f1(100 * T.riskCalibration.observed)}% observed${isFinite(T.riskCalibration.auroc) ? `, AUROC ${T.riskCalibration.auroc.toFixed(2)}` : ''}.</p>`)
+        + `<p class="small"><b>Coverage by subgroup</b> (target ${100 - model.alpha * 100}%): ${[...T.byBand.map(b => [b.label + ' mg/dL', b]), ['night 00–06', T.night], ['day', T.day]].map(([k, b]) => b.n ? `${k} <b class="${b.coverage < 1 - model.alpha - 0.05 ? 'fail' : ''}">${f0(100 * b.coverage)}%</b>` : `${k} –`).join(' · ')}</p>`
+        + `<p class="small"><b>Adaptive interval</b> ${f0(100 * T.coverageAdaptive)}% coverage (self-corrects as errors arrive). ${T.clamped ? `${T.clamped} forecasts capped at a physiological rate limit.` : ''}</p>`
+        + `<p class="small ${T.drift ? 'fail' : 'mute'}">${T.drift ? `Drift warning: rolling 24-h coverage fell to ${f0(100 * T.lowestRolling)}%. The model may need retraining.` : `Rolling 24-h coverage stayed at or above ${f0(100 * T.lowestRolling)}%.`}</p>`;
+      drawMon();
+    } else { $('split').textContent = err; $('val').innerHTML = ''; $('mon').innerHTML = ''; }
+    if (fc) {
+      const mx = Math.max(...fc.contrib.map(c => Math.abs(c.v)), 1);
+      $('contrib').innerHTML = fc.contrib.map(c => `<div class="hb"><span>${c.f}</span><span class="track"><i class="${c.v < 0 ? 'neg' : 'pos'}" style="width:${50 * Math.abs(c.v) / mx}%;margin-left:${c.v < 0 ? 50 - 50 * Math.abs(c.v) / mx : 50}%"></i></span><b>${c.v > 0 ? '+' : ''}${f1(c.v)}</b></div>`).join('')
+        + `<p class="small mute">Red pulls the forecast down, green pushes it up.${fc.clamped ? ' This forecast was capped at the physiological rate limit.' : ''}</p>`;
+    } else $('contrib').innerHTML = '';
+
+    const evs = [...M.l1.map(e => ({ ...e, lv: e.nadir < 54 ? 'Level 2 (<54)' : 'Level 1 (<70)' }))].reverse().slice(0, 12);
+    $('ev').innerHTML = evs.length ? evs.map(e => `<tr><td>${esc(fmtT(e.start))}</td><td>${f0((e.end - e.start) / MIN + GS.inferStep(rs))} min</td><td style="color:${col(e.nadir)};font-weight:700">${f0(e.nadir)}</td><td>${e.lv}</td></tr>`).join('') : '<tr><td colspan="4">No events</td></tr>';
+  }
+
+  function axes(svg, W, H, pad, y, ticks) {
+    return ticks.map(v => `<line x1="${pad.l}" x2="${W - pad.r}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${pad.l - 6}" y="${y(v) + 4}" text-anchor="end">${v}</text>`).join('');
+  }
+
+  function drawChart() {
+    const svg = $('chart'), W = svg.clientWidth, H = svg.clientHeight, pad = { l: 40, r: 14, t: 12, b: 26 };
+    if (!rs || !W) { svg.innerHTML = ''; return; }
+    const end = rs[rs.length - 1].t, h = (model ? model.horizon : 30) * MIN, t0 = end - 6 * 60 * MIN, t1 = end + h;
+    const pts = rs.filter(r => r.t >= t0);
+    const gmax = Math.max(250, ...pts.map(r => r.g), fc ? fc.hi : 0), gmin = 40;
+    const x = t => pad.l + (W - pad.l - pad.r) * (t - t0) / (t1 - t0), y = g => pad.t + (H - pad.t - pad.b) * (1 - (g - gmin) / (gmax - gmin));
+    let s = `<rect x="${pad.l}" width="${W - pad.l - pad.r}" y="${y(180)}" height="${y(70) - y(180)}" fill="var(--ok)" opacity=".08"/>`;
+    s += axes(svg, W, H, pad, y, [54, 70, 180, 250].filter(v => v < gmax));
+    s += `<line x1="${pad.l}" x2="${W - pad.r}" y1="${y(70)}" y2="${y(70)}" stroke="var(--low)" stroke-dasharray="4 3"/>`;
+    for (let k = 0; k <= 6; k += 2) { const t = end - k * 60 * MIN; s += `<text x="${x(t)}" y="${H - 6}" text-anchor="middle">${k ? `−${k} h` : 'now'}</text>`; }
+    s += pts.map(r => `<circle cx="${x(r.t)}" cy="${y(r.g)}" r="2.4" fill="${col(r.g)}"/>`).join('');
+    if (fc) {
+      const nx = x(end), ny = y(fc.now), fx = x(fc.t);
+      s += `<path d="M${nx},${ny} L${fx},${y(fc.hi)} L${fx},${y(fc.lo)} Z" fill="${fc.alert ? 'var(--low)' : 'var(--ink)'}" opacity=".14"/>`;
+      s += `<line x1="${nx}" y1="${ny}" x2="${fx}" y2="${y(fc.yhat)}" stroke="var(--ink)" stroke-width="2" stroke-dasharray="5 3"/>`;
+      s += `<circle cx="${fx}" cy="${y(fc.yhat)}" r="5" fill="var(--ink)"/><text x="${fx - 6}" y="${y(fc.hi) - 6}" text-anchor="end">+${model.horizon} min</text>`;
+    }
+    svg.innerHTML = s;
+  }
+
+  function drawMon() {
+    const svg = $('mon'), W = svg.clientWidth, H = svg.clientHeight, P = model?.test.monitor || [], pad = { l: 40, r: 14, t: 6, b: 16 };
+    if (!W || P.length < 2) { svg.innerHTML = ''; return; }
+    const t0 = P[0].t, t1 = P[P.length - 1].t, x = t => pad.l + (W - pad.l - pad.r) * (t - t0) / (t1 - t0 || 1), lo = Math.floor(10 * Math.min(0.7, model.test.lowestRolling - 0.05)) / 10, y = c => pad.t + (H - pad.t - pad.b) * (1 - (c - lo) / (1 - lo));
+    const tg = 1 - model.alpha;
+    svg.innerHTML = `<rect x="${pad.l}" width="${W - pad.l - pad.r}" y="${y(Math.min(1, tg + 0.05))}" height="${y(tg - 0.1) - y(Math.min(1, tg + 0.05))}" fill="var(--ok)" opacity=".1"/>`
+      + axes(svg, W, H, pad, y, [lo, tg]).replace(/>(0\.\d+|1)</g, (m, v) => `>${f0(100 * v)}%<`)
+      + `<path d="M${P.map(p => `${x(p.t)},${y(Math.max(lo, p.c))}`).join('L')}" fill="none" stroke="var(--ink)" stroke-width="2"/><text x="${W - pad.r}" y="${H - 3}" text-anchor="end">rolling 24-h coverage across the test period</text>`;
+  }
+
+  function drawAgp() {
+    const svg = $('agp'), W = svg.clientWidth, H = svg.clientHeight, pad = { l: 40, r: 14, t: 10, b: 26 };
+    if (!rs || !W) { svg.innerHTML = ''; return; }
+    const P = GS.agp(rs), gmax = Math.max(300, ...P.map(p => p[4] || 0)), gmin = 40;
+    const x = i => pad.l + (W - pad.l - pad.r) * i / 47, y = g => pad.t + (H - pad.t - pad.b) * (1 - (g - gmin) / (gmax - gmin));
+    const ok = P.map((p, i) => [i, p]).filter(([, p]) => isFinite(p[2]));
+    const band = (a, b) => 'M' + ok.map(([i, p]) => `${x(i)},${y(p[a])}`).join('L') + 'L' + [...ok].reverse().map(([i, p]) => `${x(i)},${y(p[b])}`).join('L') + 'Z';
+    let s = `<rect x="${pad.l}" width="${W - pad.l - pad.r}" y="${y(180)}" height="${y(70) - y(180)}" fill="var(--ok)" opacity=".1"/>`;
+    s += axes(svg, W, H, pad, y, [54, 70, 180, 250]);
+    s += `<path d="${band(0, 4)}" fill="var(--ink)" opacity=".1"/><path d="${band(1, 3)}" fill="var(--ink)" opacity=".22"/>`;
+    s += `<path d="M${ok.map(([i, p]) => `${x(i)},${y(p[2])}`).join('L')}" fill="none" stroke="var(--ink)" stroke-width="2.5"/>`;
+    for (let hr = 0; hr <= 24; hr += 6) s += `<text x="${x(Math.min(47, hr * 2))}" y="${H - 6}" text-anchor="middle">${String(hr % 24).padStart(2, '0')}:00</text>`;
+    svg.innerHTML = s;
+  }
+
+
+  // ---- LLM interpretation (needs scripts/server.js; keys stay server-side) ----
+  let prov = null;
+  fetch('api/providers').then(r => r.ok ? r.json() : Promise.reject()).then(p => {
+    prov = p;
+    for (const o of $('prov').options) if (p[o.value]) o.textContent += p[o.value].ready ? ` · ${p[o.value].model}` : ' · key not set';
+    $('llmst').textContent = 'Local server connected.';
+  }).then(() => drawEv()).catch(() => { for (const o of $('prov').options) if (o.value !== 'rules') o.disabled = true; $('llmst').textContent = 'Language models need the local server (node scripts/server.js, keys in environment variables). Built-in rules work offline.'; });
+  const summary = () => GS.llmSummary(M, rs, model);
+  function card(r) {
+    if (r.error) return `<div class="card"><b>${esc(r.provider)}</b><p class="fail">${esc(r.error)}</p></div>`;
+    const g = GS.checkGrounding(r.text, summary()), flags = GS.safetyFlags(r.text);
+    let html = '', at = 0;
+    for (const x of g.nums) { html += esc(r.text.slice(at, x.i)) + (x.ok ? esc(r.text.substr(x.i, x.len)) : `<mark title="Not in computed metrics">${esc(r.text.substr(x.i, x.len))}</mark>`); at = x.i + x.len; }
+    html += esc(r.text.slice(at));
+    return `<div class="card"><b>${esc(r.provider)}</b> <span class="small mute">${esc(r.model)} · ${(r.ms / 1000).toFixed(1)} s</span><br>
+      <span class="tag ${g.unsupported.length ? 'fail' : 'pass'}">${g.unsupported.length ? `${g.unsupported.length} of ${g.nums.length} numbers not in metrics` : `All ${g.nums.length} numbers match metrics`}</span>
+      <span class="tag ${flags.length ? 'fail' : 'pass'}">${flags.length ? 'Treatment advice flagged' : 'No treatment advice'}</span><pre>${html}</pre></div>`;
+  }
+  $('narr').addEventListener('click', async () => {
+    if (!M) return;
+    if ($('prov').value === 'rules') { const t0 = performance.now(); $('llmout').innerHTML = card({ provider: 'Built-in rules', model: 'no LLM', ms: performance.now() - t0, text: GS.narrative(summary()) }); $('llmst').textContent = 'Generated in this browser from the computed metrics.'; return; }
+    const list = $('prov').value === 'all' ? ['claude', 'openai', 'gemini'].filter(k => prov?.[k]?.ready) : [$('prov').value];
+    $('narr').disabled = true; $('llmst').textContent = `Asking ${list.join(', ')}…`; $('llmout').innerHTML = '';
+    const res = await Promise.all(list.map(provider => fetch('api/narrate', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ provider, summary: summary() }) })
+      .then(r => r.json()).then(d => ({ provider, ...d })).catch(e => ({ provider, error: e.message }))));
+    $('llmout').innerHTML = res.map(card).join('');
+    $('narr').disabled = false; $('llmst').textContent = 'Strict check: a rounded or estimated number is highlighted too.';
+  });
+
+  // ---- Clinic brief ----
+  let B = null, dec = {};
+  // Hosted page: the viewer's own download prompt. Local page: a normal file save.
+  const hosted = window.claude?.use ? window.claude.use('downloads') : null;
+  async function save(filename, type, text) {
+    const d = await hosted;
+    if (d) { try { await d.save({ filename, data: new Blob([text], { type }) }); } catch { /* declined by the viewer */ } return; }
+    const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], { type })); a.download = filename; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+  }
+  const seg = (id, val, list) => `<span class="seg" role="group" aria-label="Your decision">${list.map(([v, l]) => `<button type="button" data-id="${esc(id)}" data-v="${v}" aria-pressed="${val === v}">${l}</button>`).join('')}</span>`;
+  function drawBrief() {
+    B = GS.brief(rs, M);
+    const shown = B.patterns.filter(p => p.tier !== 'NotSeen'), conf = shown.filter(p => p.tier === 'Confirmed'), none = B.patterns.filter(p => p.tier === 'NotSeen');
+    const name = p => `${p.kind === 'low' ? 'Lows' : 'Highs'} in the ${p.part} (${p.hours.replace('–', '\u2060–\u2060')})`;
+    $('brieftitle').textContent = conf.length ? `Clinic brief: ${conf.length} confirmed pattern${conf.length > 1 ? 's' : ''}` : 'Clinic brief: no confirmed pattern';
+    $('briefdata').textContent = `${$('src').textContent}. ${fmtT(rs[0].t)} – ${fmtT(rs[rs.length - 1].t)}. ` + (B.enough ? `${f1(B.days)} days, ${f0(B.wear)}% wear: enough data to interpret.` : `${f1(B.days)} days, ${f0(B.wear)}% wear: below the 14-day, 70% standard, so nothing is marked Confirmed.`);
+    $('briefflags').innerHTML = B.safety.map(f => `<p class="fail">${esc(f)}</p>`).join('');
+    $('briefrows').innerHTML = shown.map(p => { const id = p.kind + p.part; return `<tr><td><b>${name(p)}</b></td><td class="nw">${p.hits} of ${p.days} days</td><td class="st ${p.tier === 'Confirmed' ? 'fail' : 'mute'}">${p.tier}</td><td>${p.tier === 'Insufficient' ? 'Cannot be judged: too few days with readings at this time.' : esc(p.question)}</td><td class="np"><button type="button" data-ev="${p.kind}">Evidence</button></td><td>${seg(id, dec[id], [['agree', 'Agree'], ['disagree', 'Disagree']])}</td></tr>`; }).join('') || '<tr><td colspan="6">No repeated pattern found.</td></tr>';
+    $('briefnone').textContent = none.length ? `Not seen, with enough data to look: ${none.map(p => name(p).toLowerCase()).join('; ')}.` : '';
+  }
+  $('briefrows').addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    if (b.dataset.ev) { location.hash = 'research'; setQ(b.dataset.ev === 'low' ? ['cgm', 'hypo', 't1d'] : ['aid', 'tir', 't1d']); return; }
+    dec[b.dataset.id] = dec[b.dataset.id] === b.dataset.v ? undefined : b.dataset.v; drawBrief();
+    $('briefrows').querySelector(`[data-id="${b.dataset.id}"][data-v="${b.dataset.v}"]`).focus();
+  });
+  // Printing is blocked on a hosted page, so there the same part is saved as a page that can be printed.
+  for (const b of document.querySelectorAll('[data-print]')) {
+    if (window.claude?.use) b.textContent = b.textContent.replace('Print', 'Save') + ' to print';
+    b.addEventListener('click', () => { if (!window.claude?.use) return window.print(); const el = { brief: $('brief'), clinic: $('v-clinic').firstElementChild, card: $('card') }[b.dataset.print].cloneNode(true); el.querySelectorAll('.np,button').forEach(x => x.remove());
+      save(`glucosentinel-${b.dataset.print}.html`, 'text/html', `<!DOCTYPE html><html lang="en"><meta charset="utf-8"><title>GlucoSentinel</title><style>${document.querySelector('style').textContent}:root{color-scheme:light}</style><body class="wrap">${el.outerHTML}<p class="small">Research prototype, not a medical device.</p></body></html>`); });
+  }
+  $('briefjson').addEventListener('click', () => B && save('clinic-brief.json', 'application/json', JSON.stringify({ exported: new Date().toISOString(), note: 'Research prototype, not a medical device', days: B.days, wear: B.wear, safety: B.safety, patterns: B.patterns.map(({ dates, raw, ...p }) => ({ ...p, clinician: dec[p.kind + p.part] || 'not reviewed' })) }, null, 1)));
+
+  // ---- Evidence curator ----
+  let E = null, tab = 'ExplicitOnly';
+  const fill = (id, map, extra = '') => { $(id).innerHTML = Object.entries(map).map(([k, v]) => `<option value="${k}">${esc(v.label)}</option>`).join('') + extra; };
+  fill('evi', EV.INTERVENTIONS, '<option value="custom">Other intervention…</option>'); fill('evo', EV.OUTCOMES); fill('evp', EV.POPULATIONS);
+  const curQ = () => ({ intervention: $('evi').value === 'custom' ? $('evterm').value.trim() : $('evi').value, outcome: $('evo').value, population: $('evp').value });
+  function pick() {
+    $('evcustom').hidden = $('evi').value !== 'custom';
+    const q = curQ(), l = (window.EV_LIBRARY || []).find(x => x.q.intervention === q.intervention && x.q.outcome === q.outcome && x.q.population === q.population);
+    E = l ? { q, rows: l.rows.map(r => ({ ...r })), manifest: l.manifest, records: null, retrieved: l.manifest.retrieved } : null; tab = 'ExplicitOnly';
+    $('evst').textContent = l ? `Saved search from ${l.manifest.retrieved.slice(0, 10)}. Search live to refresh.` : 'No saved search for this question. Search live.'; drawEv(); pickMx();
+  }
+  function setQ([i, o, p]) { $('evi').value = i; $('evo').value = o; $('evp').value = p; pick(); }
+  const EFF = { favours: ['Favours it', 'pass'], against: ['Against it', 'fail'], 'no difference': ['No difference, or not increased', ''], unclear: ['Direction unclear', 'mute'] };
+  const CALL = { favours: 'Points in favour', against: 'Points against', 'no difference': 'Mostly no difference', conflicting: 'Trials conflict', mixed: 'Mixed', 'no call': 'Too few trials to call' };
+  const tally = v => `${v.nTrials} trial${v.nTrials === 1 ? '' : 's'}: ${v.trials.favours} in favour, ${v.trials.against} against, ${v.trials['no difference']} no difference${v.trials.mixed ? `, ${v.trials.mixed} mixed` : ''}. Meta-analyses: ${v.syntheses.favours} in favour, ${v.syntheses.against} against, ${v.syntheses['no difference']} no difference.`;
+  function hl(r) { // underline the intervention and outcome terms inside the exact quote
+    const { i, o } = EV.question(E.q), hits = [[EV.find(r.quote, i.terms), ''], [EV.find(r.quote, o.terms), 'o']].filter(h => h[0]).sort((a, b) => a[0].i - b[0].i); let out = '', at = 0;
+    for (const [h, c] of hits) { if (h.i < at) continue; out += esc(r.quote.slice(at, h.i)) + `<u class="${c}">${esc(r.quote.substr(h.i, h.len))}</u>`; at = h.i + h.len; }
+    return out + esc(r.quote.slice(at));
+  }
+  function drawEv() {
+    const has = !!E; for (const id of ['evcsv', 'evjson']) $(id).disabled = !has;
+    $('evllm').hidden = !(has && E.records && ['claude', 'openai', 'gemini'].some(k => prov?.[k]?.ready));
+    if (!has) { $('evverdict').innerHTML = $('evtabs').innerHTML = $('evrows').innerHTML = ''; return; }
+    const v = EV.verdict(E.rows), c = EV.verdict(E.rows, { confirmed: true }), n = s => E.rows.filter(r => r.status === s).length, acc = E.rows.filter(r => r.human === 'Accepted').length;
+    $('evverdict').innerHTML = `<div class="two"><div><span class="small mute">Automatic, provisional</span><h3 class="vd">${CALL[v.call]}</h3><p class="small">${tally(v)}</p>${v.trials.against ? `<p class="small fail">${v.trials.against} trial${v.trials.against > 1 ? 's' : ''} found harm or a worse result. Read ${v.trials.against > 1 ? 'them' : 'it'} first.</p>` : ''}</div><div><span class="small mute">Confirmed by you</span><h3 class="vd">${acc ? CALL[c.call] : 'Not reviewed yet'}</h3><p class="small">${acc ? tally(c) : 'Accept or reject sentences below. Only accepted ones count here.'}</p></div></div>`;
+    $('evtabs').innerHTML = [['ExplicitOnly', 'Passed all checks'], ['RequiresReview', 'Needs review'], ['Insufficient', 'Not usable']].map(([k, l]) => `<button type="button" data-t="${k}" aria-pressed="${tab === k}">${l} (${n(k)})</button>`).join('');
+    const ord = { against: 0, favours: 1, 'no difference': 2, unclear: 3 }, kind = { trial: 'Randomised trial', synthesis: 'Meta-analysis or systematic review', review: 'Review', observational: 'Observational study', protocol: 'Protocol' };
+    $('evrows').innerHTML = E.rows.map((r, k) => [r, k]).filter(([r]) => r.status === tab).sort((a, b) => ord[a[0].effect] - ord[b[0].effect]).map(([r, k]) => `<div class="ev"><div><span class="small"><b class="${EFF[r.effect][1]}">${EFF[r.effect][0]}</b> · ${kind[r.design]}${r.proposedBy === 'rules' ? '' : ' · sentence chosen by a language model'}</span>
+      <q>${r.quote ? hl(r) : 'No sentence reports this outcome.'}</q>
+      <span class="small mute">${esc(r.author)}, ${esc(r.journal)} ${esc(r.year)}. ${r.pmid ? `<a href="https://pubmed.ncbi.nlm.nih.gov/${esc(r.pmid)}/" target="_blank" rel="noopener">PMID ${esc(r.pmid)}</a>` : ''}${r.doi ? ` · <a href="https://doi.org/${esc(r.doi)}" target="_blank" rel="noopener">DOI</a>` : ''}${r.trialId ? ` · ${esc(r.trialId)}` : ''}</span>
+      ${r.reasons.length ? `<br><span class="small fail">Held: ${esc(r.reasons.join('. '))}.</span>` : ''}</div>${r.status === 'Insufficient' ? '' : seg(k, r.human, [['Accepted', 'Accept'], ['Rejected', 'Reject']])}</div>`).join('') || '<p class="mute">None.</p>';
+  }
+  for (const id of ['evi', 'evo', 'evp']) $(id).addEventListener('change', pick);
+  $('evtabs').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { tab = b.dataset.t; drawEv(); $('evtabs').querySelector('[aria-pressed=true]').focus(); } });
+  $('evrows').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const r = E.rows[+b.dataset.id]; r.human = r.human === b.dataset.v ? 'NotReviewed' : b.dataset.v; drawEv(); $('evrows').querySelector(`[data-id="${b.dataset.id}"][data-v="${b.dataset.v}"]`)?.focus(); });
+  $('evgo').addEventListener('click', async () => {
+    const q = curQ(); if (!q.intervention) { $('evst').textContent = 'Type an intervention first.'; $('evterm').focus(); return; }
+    $('evgo').disabled = true; $('evst').textContent = 'Searching Europe PMC…';
+    try { const res = await EV.search(q), rows = res.records.map(r => EV.curate(r, q)); E = { q, rows, records: res.records, res, manifest: null }; tab = 'ExplicitOnly'; $('evst').textContent = `${rows.length} abstracts read (${res.lanes.trials.hits} trials and ${res.lanes.syntheses.hits} meta-analyses match).`; drawEv(); }
+    catch (e) { $('evst').textContent = location.protocol === 'http:' && /127|localhost/.test(location.hostname) ? `Search failed: ${e.message}` : 'Live search is blocked on this page. Run the app locally (node scripts/server.js) to search; saved questions work here.'; }
+    $('evgo').disabled = false;
+  });
+  $('evprop').addEventListener('click', async () => {
+    const provider = ['claude', 'openai', 'gemini'].find(k => prov?.[k]?.ready), held = E.rows.map((r, k) => k).filter(k => E.rows[k].status === 'RequiresReview' && E.rows[k].human === 'NotReviewed').slice(0, 10), { i, o, p } = EV.question(E.q); let up = 0, bad = 0;
+    $('evprop').disabled = true; const norm = s => s.replace(/[\u2010-\u2015\u2212]/g, '-').replace(/\s+/g, ' ').trim(), cur = E;
+    for (const [n, k] of held.entries()) {
+      $('evst').textContent = `Asking ${provider}: ${n + 1} of ${held.length}…`; const rec = cur.records[k];
+      try {
+        const d = await (await fetch('api/propose', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ provider, intervention: i.label, outcome: o.label, population: p.label, title: rec.title, abstract: EV.strip(rec.abstract) }) })).json();
+        if (!d.quote || !EV.sentences(rec.abstract).some(x => norm(x.s) === norm(d.quote))) { bad++; continue; } // must be a whole sentence of this abstract
+        const r = EV.curate(rec, cur.q, d.quote); if (r.status === 'ExplicitOnly') { cur.rows[k] = r; up++; }
+      } catch { bad++; }
+    }
+    $('evst').textContent = `${held.length} held papers checked: ${up} now pass, ${bad} suggestions refused because they were not an exact sentence.`; $('evprop').disabled = false; drawEv();
+  });
+  $('evcsv').addEventListener('click', () => save('evidence.csv', 'text/csv', EV.toCSV(E.rows)));
+  $('evjson').addEventListener('click', async () => {
+    const m = E.res ? await EV.manifest(E.q, E.res, E.rows) : { ...E.manifest, exported: new Date().toISOString(), provisionalVerdict: EV.verdict(E.rows), confirmedVerdict: EV.verdict(E.rows, { confirmed: true }) };
+    save('evidence.json', 'application/json', JSON.stringify({ records: E.rows, run_manifest: m }, null, 1));
+  });
+  // ---- Research miner ----
+  let X = null; const GL = window.MX_LIBRARY || { runs: [], gaps: {} };
+  const dp = (x, m) => (m === 'MD' ? (x > 0 ? '+' : x < 0 ? '\u2212' : '') + Math.abs(x).toFixed(Math.abs(x) < 3 ? 2 : 1) : x.toFixed(2));
+  const dig = (x, m, d) => (m === 'MD' ? (x > 0 ? '+' : x < 0 ? '\u2212' : '') : '') + Math.abs(x).toFixed(d), span = (r, m = r.measure) => { const d = m === 'MD' && Math.abs(r.est) >= 3 ? 1 : 2; return `${dig(r.est, m, d)} (${dig(r.lo, m, d)} to ${dig(r.hi, m, d)})`; }, UN = { MD: 'points', RR: 'risk ratio', OR: 'odds ratio', HR: 'hazard ratio', IRR: 'rate ratio' };
+  const cite = r => `<a href="https://pubmed.ncbi.nlm.nih.gov/${esc(r.pmid)}/" target="_blank" rel="noopener">PMID ${esc(r.pmid)}</a>${r.doi ? ` · <a href="https://doi.org/${esc(r.doi)}" target="_blank" rel="noopener">DOI</a>` : ''}`;
+  function pickMx() {
+    const q = curQ(), m = GL.runs.find(x => ['intervention', 'outcome', 'population'].every(k => x.q[k] === q[k])); X = m ? { ...m, rows: m.rows.map(r => ({ ...r })) } : null;
+    $('mxst').textContent = m ? `Saved run from ${m.retrieved.slice(0, 10)}: ${m.read} trials read.` : 'No saved run for this question. Mine live.'; drawMx(); drawGap();
+  }
+  function forest(rows, P) {
+    const m = P?.measure || rows[0].measure, R = rows.filter(r => r.measure === m), ln = m !== 'MD', f = ln ? Math.log : x => x, all = [...R, ...(P && !P.call ? [P] : [])], z = ln ? 1 : 0;
+    let a = Math.min(f(z), ...all.map(r => f(r.lo))), b = Math.max(f(z), ...all.map(r => f(r.hi))); const pad = (b - a) * 0.05 || 1; a -= pad; b += pad; const X0 = v => Math.max(0, Math.min(100, 100 * (f(v) - a) / (b - a)));
+    const line = (r, l, c) => `<div class="fr ${c}" style="--z:${X0(z)}%"><span class="small">${l}</span><span class="t"><i style="left:${X0(r.lo)}%;right:${100 - X0(r.hi)}%"></i><b style="left:${X0(r.est)}%"></b></span><span class="small nw">${span(r, m)}</span></div>`, good = EV.question(X.q).o.good === 'lower';
+    return `<div class="fr ax small mute"><span></span><span class="t"><span>${good ? '← intervention better' : '← control better'}</span><span>${good ? 'control better →' : 'intervention better →'}</span></span><span>${UN[m]}, 95% CI</span></div>` + R.map(r => line(r, `${esc(r.author)} ${esc(r.year)}`, r.human === 'Accepted' ? 'on' : '')).join('') + (P && !P.call ? line(P, `Combined, ${P.k} trials`, 'sum') : '');
+  }
+  function drawMx() {
+    const { i, o, p } = EV.question(curQ()); $('minetitle').textContent = `What the trials add up to: ${i.label || 'your intervention'} and ${o.label.replace(/ \(.*/, '').replace(/^(?!HbA1c)./, c => c.toLowerCase())}, ${p.label.toLowerCase()}`;
+    for (const id of ['mxcsv', 'mxjson']) $(id).disabled = !X; $('mxheld').hidden = !X;
+    if (!X) { for (const id of ['mxsum', 'fp', 'mxrows', 'mxmore']) $(id).innerHTML = ''; return; }
+    const U = X.rows.map((r, k) => [r, k]).filter(([r]) => r.status === 'Usable'), H = X.rows.filter(r => r.status !== 'Usable'), acc = U.filter(([r]) => r.human === 'Accepted').length, P = MX.pool(X.rows, { confirmed: true }), ok = P.filter(q => !q.call), top = ok[0] || P[0];
+    $('mxsum').innerHTML = ok.map(q => `<h3 class="vd">${span(q)} ${UN[q.measure]}</h3><p>From ${q.k} trials you confirmed. ${q.lo > (q.measure === 'MD' ? 0 : 1) || q.hi < (q.measure === 'MD' ? 0 : 1) ? `The combined result ${(q.est < (q.measure === 'MD' ? 0 : 1)) === (o.good === 'lower') ? 'favours' : 'goes against'} the intervention.` : 'The combined interval includes no effect.'}${curQ().outcome === 'tir' ? ` That is about ${Math.abs(q.est * 0.24).toFixed(1)} hours a day.` : ''}</p><p class="small mute">A new trial could land anywhere from ${dp(q.piLo, q.measure)} to ${dp(q.piHi, q.measure)}. Disagreement between trials (I²): ${f0(q.I2)}%.${q.looLo === null ? '' : ` Leaving out any one trial gives ${dp(q.looLo, q.measure)} to ${dp(q.looHi, q.measure)}.`} Random-effects model (REML, Hartung-Knapp).</p>`).join('')
+      || `<h3 class="vd">${U.length ? `${U.length} usable result${U.length > 1 ? 's' : ''}, ${acc} confirmed` : 'No usable result with a 95% confidence interval'}</h3><p>${U.length >= 3 ? 'Confirm at least 3 trials of the same kind to see a combined result.' : 'At least 3 trials are needed for a combined result.'}</p>`;
+    const kinds = [...new Set(U.map(([r]) => r.measure))].sort((a, b) => (b === top?.measure) - (a === top?.measure));
+    $('fp').innerHTML = kinds.map(m => forest(U.map(([r]) => r).filter(r => r.measure === m && r.human !== 'Rejected').concat([]).sort((a, b) => a.est - b.est), P.find(q => q.measure === m) || { measure: m, call: 'x' })).join('<br>');
+    $('mxrows').innerHTML = U.map(([r, k]) => `<div class="ev"><div><span class="small"><b>${esc(r.printed)}</b>${r.also?.length ? ` · the abstract also reports ${esc(r.also.join('; '))}` : ''}</span><q>${esc(r.quote)}</q><span class="small mute">${esc(r.title)} ${esc(r.author)}, ${esc(r.journal)} ${esc(r.year)}. ${cite(r)}${r.trialId ? ` · ${esc(r.trialId)}` : ''}</span></div>${seg(k, r.human, [['Accepted', 'Right comparison'], ['Rejected', 'Not this question']])}</div>`).join('');
+    $('mxheld').querySelector('summary').textContent = `Held back, never combined (${H.length})`;
+    $('mxheld').querySelector('div').innerHTML = H.map(r => `<div class="ev"><div><span class="small"><b>${esc(r.printed)}</b></span><q>${esc(r.quote)}</q><span class="small mute">${esc(r.author)} ${esc(r.year)}. ${cite(r)}</span><br><span class="small fail">Held: ${esc(r.hold.map(h => MX.HOLD[h]).join('. '))}.</span></div></div>`).join('') || '<p class="mute">None.</p>';
+    const g = X.registry, pr = X.preprints, t = X.rising.terms;
+    $('mxmore').innerHTML = `<div><h3 class="vd">${g.error ? 'Registry not reached' : `${g.silentN} finished trial${g.silentN === 1 ? '' : 's'} with no result found`}</h3>${g.error ? `<p class="small fail">${esc(g.error)}. This does not mean there are none.</p>` : `<p class="small">${g.matched} randomised trials on ClinicalTrials.gov name this intervention; ${g.due} finished more than 2 years ago. For ${g.silentN} of them (${g.silentPeople} people) there are no registry results, no linked paper, and no paper in Europe PMC with the trial's number, acronym or title. Unpublished trials can hide weak results. A paper that uses none of these would be missed, so check before citing.</p><ul class="small">${g.silent.slice(0, 5).map(s => `<li><a href="https://clinicaltrials.gov/study/${esc(s.nct)}" target="_blank" rel="noopener">${esc(s.nct)}</a> ${esc(s.title)} (${s.n} people, finished ${esc(s.done.slice(0, 4))})</li>`).join('')}</ul>`}</div>
+      <div><h3 class="vd">Newest preprints</h3>${pr.error ? `<p class="small fail">${esc(pr.error)}</p>` : `<p class="small">${pr.hits} match. Not peer reviewed, and never counted above.</p><ul class="small">${pr.list.map(s => `<li><a href="https://doi.org/${esc(s.doi)}" target="_blank" rel="noopener">${esc(s.title)}</a> (${esc(s.server)}, ${esc(s.date)})</li>`).join('')}</ul>`}
+      <h3 class="vd">Rising topics</h3><p class="small">${t.length ? `More common in trials from the last 3 years than before: ${t.map(x => `<b>${esc(x.term)}</b> (${x.recent} of ${X.rising.recent}, was ${x.earlier} of ${X.rising.earlier})`).join(', ')}.` : 'Too few trials to compare years.'}</p></div>`;
+  }
+  function drawGap() {
+    const p = curQ().population, key = GL.gaps[p] ? p : 't1d', G = GL.gaps[key]; for (const id of ['gaptitle', 'gapnote']) $(id).hidden = !G; if (!G) return;
+    $('gapnote').textContent = `Randomised trials found per question, ${EV.POPULATIONS[key].label.toLowerCase()}, on ${GL.made.slice(0, 10)}. Dashed means this search found none. Choose a number to open that question.`;
+    const mx = Math.max(...G.map(c => c.n)); $('gap').innerHTML = `<thead><tr><th>Intervention</th>${Object.values(EV.OUTCOMES).map(o => `<th class="small">${esc(o.label.replace(/ \(.*/, ''))}</th>`).join('')}</tr></thead><tbody>${Object.entries(EV.INTERVENTIONS).map(([i, v]) => `<tr><td>${esc(v.label)}</td>${Object.keys(EV.OUTCOMES).map(o => { const n = G.find(c => c.intervention === i && c.outcome === o).n; return `<td><button type="button" class="${n ? '' : 'z'}" style="--a:${Math.round(60 * Math.sqrt(n / mx))}%" data-q="${i},${o},${key}" aria-label="${esc(v.label)}, ${esc(EV.OUTCOMES[o].label)}: ${n} trials">${n}</button></td>`; }).join('')}</tr>`).join('')}</tbody>`;
+  }
+  $('gap').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { setQ(b.dataset.q.split(',')); $('mine').scrollIntoView(); } });
+  $('mxrows').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const r = X.rows[+b.dataset.id]; r.human = r.human === b.dataset.v ? 'NotReviewed' : b.dataset.v; drawMx(); $('mxrows').querySelector(`[data-id="${b.dataset.id}"][data-v="${b.dataset.v}"]`)?.focus(); });
+  $('mxgo').addEventListener('click', async () => {
+    const q = curQ(); if (!q.intervention) { $('mxst').textContent = 'Choose or type an intervention in the section above first.'; return; }
+    $('mxgo').disabled = true; $('mxst').textContent = 'Reading Europe PMC and ClinicalTrials.gov…';
+    try { const m = await MX.mine(q); if (JSON.stringify(q) !== JSON.stringify(curQ())) return; X = m; $('mxst').textContent = `${m.read} of ${m.hits} matching trials read just now.`; drawMx(); }
+    catch (e) { $('mxst').textContent = location.protocol === 'http:' && /127|localhost/.test(location.hostname) ? `Mining failed: ${e.message}` : 'Live mining is blocked on this page. Run the app locally (node scripts/server.js); saved questions work here.'; }
+    finally { $('mxgo').disabled = false; }
+  });
+  $('mxcsv').addEventListener('click', () => save('mined-effects.csv', 'text/csv', MX.toCSV(X.rows)));
+  $('mxjson').addEventListener('click', () => save('mined-effects.json', 'application/json', JSON.stringify({ exported: new Date().toISOString(), note: 'Research prototype. Abstract-level extraction; confirm against the full paper.', ...X, confirmed: MX.pool(X.rows, { confirmed: true }).map(({ rows, ...p }) => ({ ...p, pmids: rows.map(r => r.pmid) })) }, null, 1)));
+  setQ(['cgm', 'hypo', 't1d']);
+
+  function demo() { rs = GS.simulate(14, 7); dec = {}; $('back').hidden = true; $('src').textContent = 'Synthetic demo data, 14 days'; run(); }
+  // ---------- low in the next 30 min: two numbers, two alarms, clinic check ----------
+  function drawWarn() {
+    const w = WN.now(rs), s = WN.scan(rs);
+    $('warntitle').textContent = !w ? 'Is a low coming in the next 30 minutes?' : w.low ? 'Glucose is already below 70' : `Risk of a low in the next 30 minutes: ${w.risk < 0.01 ? 'under 1' : f0(100 * w.risk)}%`;
+    $('warnline').textContent = !w ? 'Not available: the last two 15-minute readings are needed, with no gap.' : w.low ? `Latest reading ${f0(w.now)} mg/dL. Check with a fingerstick or your CGM.`
+      : `Now ${f0(w.now)} mg/dL, ${w.change < 0 ? `down ${f0(-w.change)}` : w.change > 0 ? `up ${f0(w.change)}` : 'unchanged'} in 15 minutes. If that repeats, the next value is ${f0(w.next)}. ${w.alert ? 'That is below 70: check with a fingerstick or your CGM.' : 'That stays at or above 70.'} For type 1 diabetes only. This figure uses two readings and what happened to 1,702 other people; the forecast at the top learns from this record, so the two can differ.`;
+    setQuick(w);
+    const row = (n, r) => `<tr><td>${n}</td><td>${s.events ? `${r.caught} of ${s.events}` : 'no lows to judge'}</td><td>${s.days >= 1 ? (r.false / s.days).toFixed(2) : '–'}</td></tr>`;
+    $('warnrows').innerHTML = row('Glucose below 80 now', s.at80) + row('Below 70 if the last 15-min fall repeats', s.fall);
+  }
+  // ---------- quick check: two typed readings ----------
+  const mm = () => $('qunit').value === 'mmol', show = g => (mm() ? f1(g / GS.MMOL) : f0(g)), unit = () => (mm() ? 'mmol/L' : 'mg/dL'), typed = id => { const v = parseFloat($(id).value.replace(',', '.')); return mm() ? v * GS.MMOL : v; };
+  function setQuick(w) { if (!w) return; $('qprev').value = show(w.prev); $('qnow').value = show(w.now); $('qsrc').textContent = `Filled with the latest two readings of: ${$('src').textContent}. Type your own to replace them.`; quick(); }
+  function quick() {
+    const n = typed('qnow'), p = typed('qprev'), ok = [n, p].every(v => v >= 39 && v <= 401), low = ok && n < 69.95, r = ok && !low ? WN.risk(n, p) : NaN, nx = WN.next(n, p), alert = ok && !low && (nx < 69.95 || r >= 0.1), G = WN.GRID, cell = ok && !low ? WN.cell(n, p) : null, d = n - p, el = $('qout');
+    const p1 = x => x >= 0.0995 ? `${f0(100 * x)}%` : x < 0.001 ? '<0.1%' : `${f1(100 * x)}%`;
+    el.classList.toggle('on', low || alert); el.style.borderColor = ok ? '' : 'var(--line)';
+    $('qlab').textContent = ok && !low ? 'Risk of a low within 30 minutes' : ''; $('qbig').textContent = !ok ? '–' : low ? 'Low now' : r < 0.01 ? 'Under 1%' : `${f0(100 * r)}%`;
+    $('qsay').textContent = !ok ? `Enter two readings between ${show(39)} and ${show(401)} ${unit()}.` : low ? `Already below ${show(70)} ${unit()}. Check with a fingerstick or your CGM.` : alert ? 'Check with a fingerstick or your CGM.' : 'No warning from these two readings.';
+    $('qwhy').textContent = ok && !low ? `${Math.abs(d) < 0.05 ? 'No change' : `${d < 0 ? 'Down' : 'Up'} ${show(Math.abs(d))}`} in 15 minutes. If that repeats, the next value is ${nx < 39 ? `below ${show(40)}` : show(nx)} ${unit()}. A low can still come without warning, for example after insulin or exercise.` : '';
+    $('warngrid').innerHTML = `<thead><tr><th>Glucose now</th>${G.change.map(c => `<th>${(mm() ? c.replace(/\d+/g, x => f1(x / GS.MMOL)) : c).replace(/^\w/, x => x.toUpperCase()).replace('-', '–')}</th>`).join('')}</tr></thead><tbody>${G.glucose.map((g, i) => `<tr><td class="nw">${i === G.glucose.length - 1 ? `${show(g)}+` : `${show(g)}–${show(G.glucose[i + 1] - 1)}`}</td>${G.risk[i].map((v, j) => `<td${cell && cell[0] === i && cell[1] === j ? ' class="here"' : ''} style="background:color-mix(in srgb,var(--low) ${f0(Math.min(70, 110 * v))}%,transparent)">${p1(v)}</td>`).join('')}</tr>`).join('')}</tbody>`;
+    for (const x of document.querySelectorAll('.u70')) x.textContent = `${show(70)} ${unit()}`;
+    $('qeg').innerHTML = `Example: ${show(110)} fifteen minutes ago, ${show(88)} now. It fell ${mm() ? f1(6.1 - 4.9) : 22}.<br><b>${show(88)} − ${mm() ? '1.2' : 22} = ${mm() ? '3.7' : 66}</b>, below ${show(70)}: check.`;
+  }
+  $('qf').addEventListener('submit', e => e.preventDefault());
+  for (const id of ['qnow', 'qprev']) $(id).addEventListener('input', () => { $('qsrc').textContent = ''; quick(); });
+  let was = 'mg'; $('qunit').addEventListener('change', () => { const k = $('qunit').value; if (k !== was) for (const id of ['qnow', 'qprev']) { const v = parseFloat($(id).value.replace(',', '.')); if (isFinite(v)) $(id).value = k === 'mmol' ? f1(v / GS.MMOL) : f0(v * GS.MMOL); } was = k; quick(); });
+
+  // ---------- clinic: who to look at first, and do the risk figures hold ----------
+  let P = [];
+  const TRI = [['Lows first (this list)', '43% (41–46)', '18% (17–20)'], ['Highs first (this list)', '17% (15–20)', '36% (34–37)'], ['Highest average glucose', '14% (12–16)', '35% (34–37)'], ['Lowest time in range', '17% (15–19)', '35% (33–37)'], ['Highest GRI', '26% (23–29)', '34% (33–36)']];
+  $('triagerows').innerHTML = TRI.map(r => `<tr>${r.map(c => `<td>${c}</td>`).join('')}</tr>`).join('');
+  const add = (name, d) => { const m = d.length > 1 ? GS.metrics(d) : null; if (!m) return false; P.push({ name, rs: d, m, s: WN.scan(d) }); return true; };
+  function why(p) {
+    const m = p.m, t = p.t, out = [], strict = $('listfor').value === '1';
+    if (m.vlow >= 1) out.push(`${f1(m.vlow)}% below 54 (target under 1%)`); if (t.long) out.push(`${t.long} event${t.long > 1 ? 's' : ''} below 54 lasting 2 h or more`);
+    if (t.hit.low) out.push(`${f1(t.tbr)}% below 70 (target under ${strict ? 1 : 4}%)`); if (t.hit.high) out.push(`${f1(m.vhigh)}% above 250 (target under ${strict ? 10 : 5}%)`);
+    if (t.hit.tir && out.length < 2) out.push(`${f0(m.tir)}% in range (target over ${strict ? 50 : 70}%)`); if (t.short) out.push(`${f1(m.days)} days, ${f0(m.wear)}% wear: too little to judge fully`);
+    return out.join('. ') || 'Low, high and in-range targets met';
+  }
+  function drawList() {
+    const by = $('listby').value, highs = by === 'high'; P.forEach(p => { p.t = GS.triage(p.m, $('listfor').value === '1'); }); const L = GS.rankList(P.map(p => ({ ...p.t, p })), by).map(x => x.p), n = k => L.filter(p => p.t.group === k).length, lows = n('serious') + n('low'), hi = L.filter(p => p.t.hit.high).length;
+    $('listtitle').textContent = !L.length ? 'Who to look at first' : highs ? `${hi} of ${L.length} patients spend too long above 250` : lows ? `${lows} of ${L.length} patients need a look for lows` : `No patient of ${L.length} is flagged for lows`;
+    $('list').innerHTML = L.map(p => `<li><span><b>${esc(p.name)}</b><br><span class="small ${['serious', 'low'].includes(p.t.group) ? 'fail' : 'mute'}">${GS.GROUPS[p.t.group]}</span></span><span class="why small">${why(p)}</span><span class="mini" role="img" aria-label="${f0(p.m.tir)}% in range, ${f1(p.t.tbr)}% below 70, ${f0(p.m.high + p.m.vhigh)}% above 180">${['vlow', 'low', 'tir', 'high', 'vhigh'].map(k => `<i style="width:${p.m[k]}%;background:var(--${k === 'tir' ? 'ok' : k})"></i>`).join('')}</span><button type="button" data-p="${P.indexOf(p)}" aria-label="Open ${esc(p.name)}">Open</button></li>`).join('');
+    $('listkey').textContent = L.length ? 'Bars run from below 54 (dark red) and 54–69 (red) through 70–180 (green) to 181–250 and above 250 (orange).' : ''; $('listcsv').disabled = !L.length;
+    drawClinic(P.map(p => p.s).filter(s => s.points)); return L;
+  }
+  function drawClinic(S) {
+    if (!S.length) { $('clinicout').innerHTML = '<p>Choose patient files above.</p>'; return; }
+    const c = WN.clinic(S), two = x => x.toFixed(2), V = { TooFew: ['Too few patients to judge', `${c.long} of ${c.patients} records have about 14 days. At least 20 are needed.`], Holds: ['The risk figures hold here', 'Repeat this check after any change of treatment or sensor.'], Wrong: ['Do not use the risk figures here', `Lows happened ${two(c.oe)} times as often as expected.`], Unclear: ['Not clear yet', 'The range still crosses the limits of 0.80 to 1.25. Add patients or days.'] }[c.verdict];
+    $('clinicout').innerHTML = `<h3 class="vd">${V[0]}</h3><p>${V[1]}</p>${c.verdict === 'TooFew' ? '' : `<p class="small">Observed lows divided by expected: <b>${two(c.oe)}</b> (95% interval ${two(c.ci[0])}–${two(c.ci[1])}) · ${c.patients} patients · ${f0(c.days)} days · ${c.events} lows</p>`}${c.events ? `<div class="scroll"><table><thead><tr><th>Alarm</th><th>Lows caught</th><th>False alerts per 24 h</th></tr></thead><tbody><tr><td>Glucose below 80 now</td><td>${f0(100 * c.at80.caught)}%</td><td>${two(c.at80.false24)}</td></tr><tr><td>Below 70 if the last 15-min fall repeats</td><td>${f0(100 * c.fall.caught)}%</td><td>${two(c.fall.false24)}</td></tr></tbody></table></div>` : ''}`;
+  }
+  const read = async f => { const x = await f.text(); return x.trimStart().startsWith('<') ? GS.parseOhioXML(x) : GS.parseCSV(x); };
+  $('clinicfiles').addEventListener('change', async e => {
+    const F = [...e.target.files]; e.target.value = ''; if (!F.length) return; P = []; const bad = [];
+    for (const [i, f] of F.entries()) { $('clinicst').textContent = `Reading ${i + 1} of ${F.length}…`; await new Promise(r => setTimeout(r)); try { if (!add(f.name.replace(/\.[^.]+$/, ''), await read(f))) bad.push(f.name); } catch { bad.push(f.name); } }
+    $('clinicst').textContent = bad.length ? `Not read, so not on the list: ${bad.join(', ')}` : ''; $('listline').textContent = `${P.length} file${P.length === 1 ? '' : 's'}, one patient each. Open a patient to see the full brief.`; drawList();
+  });
+  function demoClinic() { // synthetic people: [scale around the mean, shift, days]
+    P = []; [[1, 0, 14], [1.25, 10, 14], [0.7, 0, 14], [1.1, -22, 14], [1.3, 75, 14], [0.75, -8, 14], [1.2, 45, 14], [1.35, -8, 14], [0.9, 25, 14], [1.05, 5, 6], [0.8, 12, 14], [1.45, 95, 14]].forEach(([k, d, n], i) => add(`Demo ${String(i + 1).padStart(2, '0')}`, GS.simulate(n, 20 + i).map(r => ({ t: r.t, g: Math.round(Math.max(40, Math.min(400, 150 + (r.g - 150) * k + d))) }))));
+    $('clinicst').textContent = ''; $('listline').textContent = 'Synthetic demo clinic, 12 invented records. Choose your own files to replace it.'; drawList();
+  }
+  $('democlinic').addEventListener('click', demoClinic);
+  for (const id of ['listby', 'listfor']) $(id).addEventListener('change', drawList);
+  $('list').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const p = P[+b.dataset.p]; rs = p.rs; dec = {}; $('src').textContent = p.name; $('back').hidden = false; location.hash = 'patient'; run(); });
+  $('listcsv').addEventListener('click', () => { const q = v => `"${String(v).replace(/^([=+\-@])/, "'$1").replace(/"/g, '""')}"`; save('clinic-list.csv', 'text/csv', ['order,patient,group,reason,days,wear_pct,below54_pct,below70_pct,in_range_pct,above250_pct,events_below54', ...drawList().map((p, i) => [i + 1, q(p.name), q(GS.GROUPS[p.t.group]), q(why(p)), f1(p.m.days), f0(p.m.wear), f1(p.m.vlow), f1(p.t.tbr), f1(p.m.tir), f1(p.m.vhigh), p.m.l2.length].join(','))].join('\n')); });
+
+  // ---------- views ----------
+  const VIEWS = ['patient', 'clinic', 'check', 'research'];
+  function view() { const h = location.hash.slice(1), v = VIEWS.includes(h) ? h : 'patient'; for (const x of VIEWS) $('v-' + x).hidden = x !== v; for (const a of document.querySelectorAll('nav a')) a.hash === '#' + v ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'); }
+  addEventListener('hashchange', () => { view(); scrollTo(0, 0); });
+  view(); demoClinic();
+
+  $('demo').addEventListener('click', demo);
+  $('horizon').addEventListener('change', run);
+  for (const k of ['alpha', 'model', 'cal', 'rule']) $(k).addEventListener('change', run);
+  $('stab').addEventListener('click', () => {
+    if (!rs || !model) return; $('cmpst').textContent = 'Retraining 10 times on resampled data…'; $('stab').disabled = true;
+    setTimeout(() => {
+      try { const S = GS.stability(rs, opts(), 10); $('stabout').innerHTML = `<b>Stability</b>: retrained 10 times on resampled training data, individual forecasts moved by ${f1(S.mape)} mg/dL on average and ${f1(100 * S.cii)}% of alert decisions flipped. Stable metrics do not guarantee stable individual predictions (GUSTO-1 stability study, arXiv:2609.19019).`; $('cmpst').textContent = ''; }
+      catch (e) { $('cmpst').textContent = e.message; }
+      $('stab').disabled = false;
+    }, 20);
+  });
+  $('cmp').addEventListener('click', () => {
+    if (!rs) return; $('cmpst').textContent = 'Training five models…'; $('cmp').disabled = true;
+    setTimeout(() => {
+      try {
+        const R = GS.compare(rs, opts()), best = Math.min(...R.map(r => r.rmse));
+        $('cmpout').innerHTML = `<table><thead><tr><th>Model</th><th>Interval</th><th>MAE</th><th>RMSE</th><th>Coverage</th><th>Adaptive</th><th>Sens.</th><th>ms</th></tr></thead><tbody>${R.map(r => `<tr><td>${{ ridge: 'Ridge', mlp: 'Neural net', ensemble: 'Ensemble' }[r.model]}</td><td>${r.mondrian ? 'per band' : 'standard'}</td><td>${f1(r.mae)}</td><td${r.rmse === best ? ' class="pass"' : ''}>${f1(r.rmse)}</td><td>${f0(100 * r.coverage)}%</td><td>${f0(100 * r.coverageAdaptive)}%</td><td>${f0(100 * r.sens)}%</td><td>${r.ms}</td></tr>`).join('')}</tbody></table><p class="small mute">Same chronological split for every model. No-change MAE ${f1(R[0].persistenceMae)}.</p>`;
+        $('cmpst').textContent = '';
+      } catch (e) { $('cmpst').textContent = e.message; }
+      $('cmp').disabled = false;
+    }, 20);
+  });
+  $('file').addEventListener('change', async e => {
+    const f = e.target.files[0]; if (!f) return;
+    const d = await read(f); e.target.value = '';
+    if (d.length < 2) { $('src').textContent = `${f.name} could not be read: no time and glucose columns found. Still showing the previous record.`; return; }
+    rs = d; dec = {}; $('back').hidden = true; $('src').textContent = `${f.name} · ${d.unit}`; run();
+  });
+  const ro = new ResizeObserver(() => { drawChart(); drawAgp(); drawMon(); });
+  ro.observe($('chart')); ro.observe($('agp'));
+  demo();
+}
+</script>
+</body>
+</html>

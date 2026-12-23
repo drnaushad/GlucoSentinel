@@ -1,0 +1,262 @@
+# GlucoSentinel
+
+Will glucose fall below 70 mg/dL in the next 30 minutes? GlucoSentinel answers with a per-patient
+forecast **and an honest, calibrated interval**, next to the international-consensus CGM report.
+
+Research prototype, not a medical device.
+
+## Open it
+- **No terminal:** double-click `GlucoSentinel.html`. One file, works offline on a computer. Rebuild it after any change with `node scripts/bundle.js`.
+- **With live literature search or language models:** `node scripts/server.js`, then http://127.0.0.1:8000.
+
+Four views: **One patient** (forecast, clinic brief, report), **My clinic** (who to look at first), **Quick check** (two typed readings, pocket card), **Evidence**.
+Reads CSV laid out like Dexcom Clarity, LibreView, Glooko and CareLink. These were tested on samples written to the published layouts, not yet on real exports.
+
+## My clinic: who to look at first
+Load one CGM file per patient. People past a consensus limit for lows come first, then highs, then records too short to judge. A short record is never shown as "on target".
+The lows-first rules were fixed before the test; the highs-first order was added after its first result. Method: rank 1,296 people in 7 type 1 cohorts on days 1–14, then see what happens on days 15–28 (`results/triage.json`).
+
+| Order | Share of events below 54 in the first fifth of the list | Share of time above 250 |
+|---|---|---|
+| Lows first | **43% (41–46)** | 18% (17–20) |
+| Highs first | 17% (15–20) | **36% (34–37)** |
+| Highest average glucose | 14% (12–16) | 35% (34–37) |
+| Highest GRI | 26% (23–29) | 34% (33–36) |
+
+Chance is 20%. No single order finds both. More than half of serious events still happen further down the list. It has not been shown to improve outcomes.
+Same data as the main study, so this is a check of the app, not a new validation cohort. Reproduce: `node scripts/triage.js data/diadata/work/csv28 --out results/triage.json`
+
+## What it does
+- **Consensus CGM report** — TIR/TBR/TAR, CV, GMI, GRI, level 1/2 hypoglycaemia events, AGP (ATTD 2019).
+- **Three forecasters, one honest comparison** — ridge (linear), a neural network (1 hidden layer, 16 tanh units,
+  Adam, early stopping, seeded so results reproduce) and their ensemble; inputs are level, 5–30 min trends and time of
+  day. Optional population pre-training + per-patient fine-tuning (`ohio.js --pop`). Forecasts are capped at a
+  physiological rate (5 mg/dL/min). "Compare all models" runs every variant on the same chronological split.
+- **Calibrated, drift-aware uncertainty** — split-conformal interval; optional per-glucose-band (Mondrian) calibration
+  so coverage holds in the hypo range, not only on average; adaptive conformal inference (Gibbs & Candès 2021) that
+  self-corrects under drift; rolling 24-h coverage monitor with a drift warning. Alert when the lower edge crosses 70.
+- **Validation you can see** — chronological train/calibrate/test, MAE vs no-change baseline, coverage vs nominal,
+  coverage per glucose band and night/day, sensitivity/specificity/PPV for lows with raw counts.
+- **Prediction stability** — bootstrap refits report how much individual forecasts move (MAPE) and how many alert
+  decisions flip (CII); stable metrics do not guarantee stable predictions (GUSTO-1 study).
+- **Clinical utility** — the alert fires when the calibrated risk of a low reaches a threshold you choose (5/10/20%,
+  or the interval edge); decision curve, alarm burden (alerts / 24 h), risk calibration (Brier, slope, AUROC), average
+  precision; leakage tripwire for near-perfect results.
+- **Explainable** — occlusion attributions (exact for ridge, model-agnostic for the network).
+- **Interpretation with or without an LLM** — built-in rule-based summary (offline, deterministic, no data leaves
+  the browser) or Claude, GPT, Gemini, or all three side by side — the LLM writes the narrative from an
+  aggregate summary; every number it states is checked against the computed metrics (unmatched ones highlighted) and
+  treatment advice is flagged. Keys stay in a local server, never in the browser.
+- **Private** — analysis runs in the browser; only the aggregate summary goes to an LLM, and only if you ask. Zero dependencies.
+
+## Run
+```bash
+node --test                       # 54 tests
+node scripts/evaluate.js                 # synthetic 28-day evaluation (JSON)
+node scripts/evaluate.js my_cgm.csv --horizon 30 --alpha 0.1 --model ensemble --mondrian
+node scripts/evaluate.js --compare                 # all models, same split
+python3 -m http.server -d app 8000       # UI at http://localhost:8000
+node scripts/ohio.js ~/data/OhioT1DM --models ridge,mlp,ensemble --pop --out results/ohio.json   # real-data benchmark
+ANTHROPIC_API_KEY=.. OPENAI_API_KEY=.. GEMINI_API_KEY=.. node scripts/server.js   # UI + LLMs at :8000
+node scripts/llm-bench.js --n 10                                # multi-LLM grounding benchmark
+python3 -P scripts/shanghai-to-csv.py <figshare unzip dir> data/shanghai   # needs pandas, openpyxl, xlrd
+node scripts/shanghai.js data/shanghai --stability 10 --out results/shanghai.json   # external validation (~1 min)
+```
+
+## Main study: do low-glucose warnings hold up in a new clinic? (open data only)
+No hospital data needed. **1,702 people with type 1 diabetes, 11 cohorts, 47,658 patient-days, 34,401 lows** (DiaData, CC BY-NC 4.0), plus 97
+people with type 2 (Shanghai). Every cohort is predicted by models trained only on the others. The plan was fixed and hashed before any glucose
+value was opened: [docs/ANALYSIS_PLAN.md](docs/ANALYSIS_PLAN.md). Results: `results/transport.json`, `results/transport-extra.json`.
+
+| Planned question | Answer |
+|---|---|
+| Value: at the false alerts of a plain 80 mg/dL alarm, how many more lows does a learned model catch? | +15.2 points for logistic regression (95% CI 13.0–17.4), +15.9 for a recurrent network (13.3–18.4); all 11 cohorts improve |
+| Transport: are the risks right in the next clinic? | On average yes (observed/expected 0.99, 0.92–1.07). Expected range for a new clinic 0.76–1.28, just outside the pre-set 0.80–1.25, so **no** |
+| Type 1 → type 2 | Fails: observed/expected 0.38 |
+| Repair: how much local data? | 20 patients × 14 days brought ≥90% of draws within limits in 6 of 7 cohorts; in the closed-loop trial DCLP3 the figure was 84–88%. All 7 were already within limits before repair, and small samples (5 patients × 3 days) made them worse |
+
+Found afterwards, so **still to be confirmed** ([docs/CONFIRMATION_PLAN.md](docs/CONFIRMATION_PLAN.md), four unopened cohorts):
+- Two numbers (glucose now, change over 15 min) do as well as the planned network: network minus two-number −0.5 points (−1.4 to 0.4).
+- One line of arithmetic, *now minus the last 15-min fall is below 70*, caught 79% of lows with 0.76 false alerts per 24 h; the 80 mg/dL alarm caught 70% with 0.92.
+- **The gain depends on the alarm** (two-number model, equal false alerts): +22 points over an alarm at 75 mg/dL, +16 at 80, +10 at 85, +5 at 90, +2 at 100, +7 over a straight-line alarm.
+- It is not explained by people who joined several trials (trained on 64 people from other centres: +17.3), nor by visible sensors (+16.5 where hidden), and it holds outside the US (+15.7, only 56 people). `results/robustness.json`
+- **A larger network on 5-minute readings beats them** by 3.1 points (1.3 to 5.0), most in the closed-loop trials (PEDAP 9.2, DCLP3 5.8). Giving the simple model 5-minute readings recovers 1.0 of that (0.3 to 1.6). So: close to deep learning, not equal to it.
+- No gain at night for that rule; only about 40% of lows get ≥30 min notice; 10–20% of lows cannot be judged because readings were missing.
+
+In the app: risk of a low in the next 30 min, both alarms on the loaded record, and a **clinic check** that tells a clinic whether the risks hold for its own patients.
+```
+python3 -P scripts/transport.py selftest
+python3 -I scripts/transport.py prep MDB_5min_sampling_raw.zip <DiaData csv dir> <Shanghai csv dir> data/diadata/work
+python3 -P scripts/transport.py fit data/diadata/work && python3 -P scripts/transport.py score data/diadata/work results/transport.json
+python3 -P scripts/transport.py explore data/diadata/work results/transport-extra.json
+python3 -I scripts/robust.py prep MDB_5min_sampling_raw.zip data/diadata/work
+python3 -P scripts/robust.py fit data/diadata/work && python3 -P scripts/robust.py score data/diadata/work results/robustness.json   # needs a GPU
+python3 -P scripts/transport.py freeze data/diadata/work results/frozen-models.json
+python3 -P scripts/robust.py freeze data/diadata/work results/frozen-larger-gru.npz   # already frozen; refuses to overwrite
+```
+
+## Clinic brief: which patterns are real enough to raise
+Lows and highs in each 6-hour part of the day, each with a status. **Confirmed**: ≥3 days and ≥90% probability of happening on
+≥1 day in 5. **Review**: seen, not established. **Insufficient**: <5 assessable days, never reported as "no pattern". Below 14 days or 70%
+wear nothing is Confirmed. Each pattern has a question for the visit and an agree/disagree decision; the page prints.
+
+Status set from the first half of each Shanghai recording, checked in the second half (125 records, 109 patients, patient-cluster bootstrap CI):
+
+| First-half status | Lows came back | Highs came back |
+|---|---|---|
+| Confirmed | 55% (32–76) | 79% (67–88) |
+| Review | 35% (23–47) | 36% (24–49) |
+| Not seen | 8% (4–13) | 4% (1–9) |
+| Insufficient | 25% (15–35) | 49% (38–59) |
+
+Rules were fixed before this test. Halves are about a week, so the 14-day requirement itself is untested; the thresholds are design choices, not consensus values.
+Reproduce: `node scripts/patterns.js data/shanghai --out results/patterns.json`
+
+Tested again with the full 14-day rule in 1,314 people with type 1 diabetes (`results/patterns-t1d.json`): Confirmed low patterns came back in the
+next 14 days in 78% (95% CI 76–80), Review 43%, Not seen 15%; highs 95%, 66%, 25%.
+
+## Evidence curator (method from OpenCurateGPT)
+Question → Europe PMC (trials, meta-analyses) → one exact sentence per paper → named gates → `ExplicitOnly` / `RequiresReview` / `Insufficient`
+→ one vote per registered trial → human accept/reject → CSV/JSON with SHA-256 of every source abstract. Deterministic by default. A language model
+may only nominate a sentence; the same gates decide. Only the question leaves the machine.
+
+Blind checks of accepted sentences (direction correct):
+
+| Round | Questions | Correct | Then |
+|---|---|---|---|
+| 1 | 6 | 8/14 (57%) | used to improve the rules |
+| 2 | 6 new | 13/20 (65%) | used to improve the rules |
+| **3 (final, rules frozen)** | 10 new | **37/45 (82%, 95% CI 69–91%)**, 1 reversed | reported as is |
+
+Labels come from one AI reader, blind to predictions: not independent clinicians, and round 3 measures precision only (recall was 37–44% in rounds 1–2,
+because the gates prefer to hold). So the confirmed verdict counts human-accepted rows only. `node scripts/evidence.js --raters` writes a blinded sheet for two clinicians.
+Verdicts are vote counts by direction: no effect size, no risk of bias, first 25 trials and 25 meta-analyses only.
+
+```bash
+node scripts/evidence.js --intervention aid --outcome tir --population t1d --out results/ev-aid   # live search
+node scripts/evidence.js --bench      # re-score the benchmark
+node scripts/evidence.js --library    # rebuild the offline snapshot in the app
+```
+
+
+## Research miner (effect sizes from research databases)
+`app/mining.js` reads every matching randomised trial in Europe PMC (PubMed records), plus preprints and ClinicalTrials.gov, and shows:
+- each between-group effect with its 95% CI, the exact sentence, and arithmetic checks (estimate inside its interval, P value agrees, plausible size, unit and direction stated);
+- a random-effects summary (REML, Hartung-Knapp, prediction interval, leave-one-out) **of the trials a person has confirmed**, at least 3, one per registered trial;
+- finished trials with no result found, newest preprints (never counted), rising topics, and a map of missing trials.
+
+No language model, no key, no patient data sent. **Accuracy** (`results/mining-benchmark.json`, labels by one AI reader, not clinicians): in the last three blind rounds all 56 results
+were copied correctly, but only 13/24, 14/20 and finally 7/12 (58%, 95% CI 32–81%) answered the question asked. One reversed direction was found by audit and fixed. So nothing is combined until confirmed.
+Pooling reproduces metafor on the BCG vaccine trials; 7 unconfirmed closed-loop trials give +12.5 points of time in range (7.8–17.2) against 11.4–11.7 in published meta-analyses.
+Limits: abstracts only; no risk-of-bias assessment; a trial paper that uses neither the registry number, acronym nor title looks unpublished.
+
+```
+node scripts/mine.js --intervention aid --outcome tir --population t1d --out results/mine-aid   # live
+node scripts/mine.js --bench      # re-score the benchmark
+node scripts/mine.js --library    # rebuild the offline snapshot in the app
+```
+
+## External validation: Shanghai T1DM/T2DM (open data)
+[Zhao et al., Sci Data 2023](https://doi.org/10.1038/s41597-023-01940-7), [figshare](https://doi.org/10.6084/m9.figshare.20444397), CC BY 4.0.
+125 records / 112 patients (FreeStyle Libre, 15-min); 3 records excluded (< 300 windows) → **122 records, 109 patients**
+(16 T1D records from 12 patients, 106 T2D). Every arm is scored on the same calibration (60–80%) and test (last 20%)
+windows of each record. Population arms: 5-fold cross-validation **grouped by patient** (no patient's other records
+in their own training pool). CIs: patient-cluster bootstrap. Full output: `results/shanghai.json`.
+
+| Model | RMSE 30 min (95% CI) | RMSE 60 min | Coverage 30 min (target 90%) | Sens / PPV for lows, 30 min | Forecast change on retraining (MAPE) | Alert flips (CII) |
+|---|---|---|---|---|---|---|
+| No change | 15.8 | 26.2 | – | – | – | – |
+| Ridge, per patient | 12.6 (12.0–13.2) | 23.0 | 89.6% | 96% / 11% | 1.38 mg/dL | 1.2% |
+| Neural net, per patient | 13.4 (12.7–14.0) | 23.5 | 89.9% | 93% / 9% | 4.72 mg/dL | 4.1% |
+| Ensemble | 12.7 (12.1–13.2) | 22.7 | 89.7% | 95% / 11% | – | – |
+| Ridge, pooled with other patients | 12.6 (12.0–13.2) | 23.1 | 90.1% | 96% / 8% | – | – |
+| Neural net, population only | 12.2 (11.6–12.8) | 22.1 | 90.3% | 95% / 9% | – | – |
+| **Neural net, population + fine-tuned** | **11.9 (11.3–12.5)** | **21.4** | 89.9% | 96% / 10% | 2.45 mg/dL | 1.9% |
+
+Findings:
+1. All arms beat no-change (per-patient Wilcoxon p < 1e-10 at 30 min). Fine-tuned population network beats per-patient
+   ridge at both horizons (p < 1e-10): −5.6% RMSE at 30 min, −7.0% at 60 min.
+2. A network trained on one patient's 3–14 days is *worse* than ridge and 3.4× less stable: too little data per patient
+   (ML needs 5–10× the sample size of regression; pmsims). Population pretraining fixes both: best accuracy, instability halved.
+3. Conformal coverage held at 88.9–91.7% in every subgroup (T1D/T2D, sex, age < / ≥ 65, HbA1c < / ≥ 8%);
+   sensitivity 94–100% across subgroups (equalised odds).
+4. **Alert rule.** The interval-edge rule over-fires (PPV ~10%, 8.9 alerts / 24 h; net benefit negative above pt 0.05).
+   Replaced by default with a **calibrated risk of a low** (conformal predictive distribution from signed calibration errors
+   in the same glucose band) and **alert when risk ≥ pt**. pt is the clinician's trade-off (1 caught low is worth
+   1/pt − 1 false alerts), not a parameter tuned on outcomes; decision theory says this rule maximises net benefit at pt
+   when risks are calibrated. Ridge, 30 min:
+
+   | Rule | Sens | PPV | Alerts / 24 h | Net benefit ‰ at pt 0.1 |
+   |---|---|---|---|---|
+   | Interval edge | 96% | 11% | 8.9 | 0.8 |
+   | Risk ≥ 5% | 91% | 14% | 6.3 | – |
+   | **Risk ≥ 10% (app default)** | 83% | 22% | 3.9 | **5.1** |
+   | Risk ≥ 20% | 69% | 30% | 2.3 | – |
+   | Alert everyone | 100% | 1% | – | −99.6 |
+
+   Risk rule net benefit is positive at every pt from 0.02 to 0.3 (30 min, both arms); gain over the interval rule at
+   pt 0.1: +4.3‰ (95% patient-cluster CI 2.8–5.9), +9.7‰ at 60 min. Alert decisions flip less on retraining (CII 0.8%
+   vs 1.2%). AUROC of the risk 0.97 (30 min), 0.92 (60 min). Low counts are window-level, correlated within patient.
+5. **Risk calibration.** Raw risks over-predict ~2× (2.05% vs 1.04% observed; intercept −0.65, slope 1.17), erring toward
+   more alerts. Logistic recalibration learned on other patients (patient-grouped 5-fold, never on the scored patients)
+   fixes it (1.03% vs 1.04%, slope 0.99) and rescues 60-min net benefit for the fine-tuned net (−0.8 → +4.3‰ at pt 0.1);
+   coefficients are stable across folds but cohort-specific (one sensor, inpatients), so the app does not apply them.
+   Per-patient online recalibration is the next step.
+6. Leakage audit: features are CGM-only (insulin, meals, CBG and ketones excluded: recorded around events); no ID
+   features; patient-grouped folds; tripwire (AP or sens & spec > 0.99) flagged 0 of 1,464 fits.
+
+Caveats: single centre, Chinese adults, mostly T2D and inpatient-length recordings (3–14 days), one sensor type.
+Retrospective; not evidence of clinical benefit.
+
+### OhioT1DM validation
+BGLP protocol: per patient, fit on `<id>-ws-training.xml` (last 20% of it calibrates the interval), score on
+`<id>-ws-testing.xml`. Reports RMSE/MAE at 30 and 60 min, the no-change baseline, interval coverage and
+sensitivity for lows. Reference to beat: RMSE 18.64 @30 min, 31.07 @60 min (Zhu et al., evidential RNN).
+The data needs a data use agreement: http://smarthealth.cs.ohio.edu/OhioT1DM-dataset.html
+CSV: a time column and a glucose column (mg/dL or mmol/L, auto-detected); 5- or 15-minute readings (interval detected).
+
+## Study protocol
+GlucoSentinel-1 protocol and ethics summary (draft v0.1, Claude Doc, exports to Word for IRB):
+https://claude.ai/artifact/C5kyMjDBAbNEc2inqmgy5r
+
+## Claude Code setup
+- `CLAUDE.md` — project rules and clinical guardrails.
+- `.mcp.json` — BioMCP, PubMed, NotebookLM (notebook alias `diabetes-ai`).
+- `.claude/skills/` — `cgm-metrics`, `evidence-scan`, `clinical-safety-review`.
+- `plugins/glucosentinel/` — shareable plugin: the three skills, agent `clinical-evidence-reviewer`,
+  commands `/validate-model`, `/evidence`. Install: `/plugin marketplace add ./` then `/plugin install glucosentinel@limho`.
+
+## Synthetic benchmark (seed 11, 28 days, 30-min horizon, 90% interval)
+| Model | MAE | RMSE | Coverage | Adaptive coverage |
+|---|---|---|---|---|
+| No change | 15.8 | – | – | – |
+| Ridge | 10.9 | 19.2 | 90.8% | 90.2% |
+| Neural network | 10.6 | 17.0 | 88.9% | 90.0% |
+| Ensemble | 10.1 | 17.4 | 90.6% | 90.0% |
+
+Synthetic data only: it shows the pipeline works, not clinical performance. Lows are rare, so sensitivity rests on
+few events. Real-data validation is the next milestone. See `docs/EVIDENCE.md`.
+
+## Gaps in the field and what this repo does about them
+Gaps from `artificial-intelligence-in-diabetes_f8662e.pdf` and 2025–26 literature (sources in `docs/EVIDENCE.md`).
+| Gap | What GlucoSentinel does | Still open |
+|---|---|---|
+| Prediction models rarely validated externally or prospectively | External validation on Shanghai T1DM/T2DM (122 records); patient-grouped CV; persistence baseline always shown | Multi-site, prospective (Ajou protocol); OhioT1DM (DUA) |
+| Black-box deep learning, low clinician trust | Ridge baseline next to the network; occlusion attributions; physiological rate cap | Clinician usability study |
+| Point forecasts with no uncertainty | Split-conformal intervals, coverage reported | — |
+| Average coverage hides failure in the hypo range (equity across glucose levels) | Per-band (Mondrian) calibration; coverage by band and night/day | Demographic subgroups need real cohorts |
+| Performance drift after deployment | Adaptive conformal inference; rolling 24-h coverage monitor with drift flag | Prospective monitoring |
+| One-size-fits-all models | Per-patient training; population pre-train + fine-tune | Cold-start with < 2 days data |
+| Privacy | All computation in the browser; LLMs get a 30-number aggregate only | Federated training across sites |
+| LLM hallucination and unsafe advice | Number-level grounding check, treatment-advice flags, no-LLM rule-based comparator | Blinded clinician rating (Study B) |
+| CGM under-used vs retinal imaging | Whole app is CGM-first | Multimodal (CGM + retina) |
+
+## Roadmap — ranked by lives-saved potential × feasibility
+| # | Idea | Why it matters | Status |
+|---|---|---|---|
+| 1 | Validate on OhioT1DM / T1DEXI, nocturnal subset | Night lows are the deadliest and least noticed | harness ready, awaiting data |
+| 2 | Adaptive conformal (drift-robust coverage) | Sensors, illness, exercise shift the distribution | done (synthetic) |
+| 3 | GluFormer-style self-supervised CGM encoder as features | Foundation models transfer across devices/countries | research |
+| 4 | Federated per-clinic training | Equity: reach under-served sites without moving data | research |
+| 5 | LLM narrative of the AGP, grounded in computed metrics only | Clinician time; metrics stay deterministic | built; rating study planned |
+| 6 | Retina + CGM multimodal complication risk | Retina is a systemic biomarker (CKD, CVD) | idea |

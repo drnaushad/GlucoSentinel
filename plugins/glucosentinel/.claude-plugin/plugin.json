@@ -1,0 +1,7 @@
+{
+  "name": "glucosentinel",
+  "version": "0.1.0",
+  "description": "Diabetes-AI research toolkit: CGM consensus metrics, conformal glucose forecast validation, evidence scanning and clinical safety review.",
+  "author": { "name": "MD Naushad Alam" },
+  "keywords": ["diabetes", "cgm", "clinical-ai", "forecasting", "evidence"]
+}

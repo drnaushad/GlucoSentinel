@@ -1,0 +1,12 @@
+node_modules/
+*.log
+data/
+*.csv
+!tests/fixtures/*.csv
+.claude/settings.local.json
+OhioT1DM/
+*-ws-training.xml
+*-ws-testing.xml
+.mcp.json
+__pycache__/
+.env*
