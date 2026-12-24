@@ -177,7 +177,7 @@ Rules written before the run: [docs/CORRECTION_PLAN.md](docs/CORRECTION_PLAN.md)
 
 The rule asked for 80% in three of four cohorts; none reached it (48% to 77%). The app therefore offers no correction. `python3 -I scripts/correct.py data/confirm results/correction.json`
 
-### A risk that learns from the person's own past (exploratory, promising, not proven)
+### A risk that learns from the person's own past (confirmed in a registered test, not yet in the app)
 Two people with the same two readings do not have the same risk. The *own-record* model adds one input: how often this person's earlier points were followed by a low, against how often the two-number
 risk expected it. Its four constants are learned from other people in other cohorts. Rules written before the run: [docs/OWN_RECORD_PLAN.md](docs/OWN_RECORD_PLAN.md); results: `results/own-record.json`.
 
@@ -189,9 +189,22 @@ risk expected it. Its four constants are learned from other people in other coho
 | The same, four confirmation cohorts | | +1.4 (−3.3 to 6.2) |
 | Type 2 diabetes (Shanghai), observed/expected | 0.24 | 0.59, still wrong |
 
-**Two of the three pre-set conditions held; the third did not** (lower limit above −1 point in both sets; the four cohorts were too small), so the app does not use it. Control, added afterwards: with another
-patient's past the clinic average is repaired about as well, but individual risks get worse (`results/own-record-control.json`). All these cohorts had been opened before. The plan for a registered test in four
-unopened studies (about 1,390 people) is ready to register: [docs/OWN_RECORD_CONFIRMATION.md](docs/OWN_RECORD_CONFIRMATION.md), script `scripts/stage3.py`. Scripts: `scripts/own.py`, `scripts/own_control.py`.
+**In this first, exploratory look two of the three pre-set conditions held; the third did not** (lower limit above −1 point in both sets; the four cohorts were too small). Control, added afterwards: with another
+patient's past the clinic average is repaired about as well, but individual risks get worse (`results/own-record-control.json`). All these cohorts had been opened before. Scripts: `scripts/own.py`, `scripts/own_control.py`.
+
+**Registered test (Stage 3), run once on 24 December 2026.** Plan public at [osf.io/mkwnj](https://osf.io/mkwnj) before any download ([docs/OWN_RECORD_CONFIRMATION.md](docs/OWN_RECORD_CONFIRMATION.md)); frozen model;
+four studies run by the Jaeb Center, from MetaboNet 1.3: 1,386 people, 28,426 lows. Result: `results/stage3.json`, script `scripts/stage3.py`.
+
+| | Loop | IOBP2 | FLAIR | DCLP5 | Pooled (95% CI) | Verdict |
+|---|---|---|---|---|---|---|
+| Observed/expected, two numbers | 0.89 | 0.86 | 0.86 | 0.78 | | |
+| Observed/expected, plus own record | 0.99 | 0.95 | 0.93 | 0.94 | 0.96 (0.91–1.00) | confirmed |
+| People whose risk was within half to double, two numbers → own record | 80% → 97% | 86% → 97% | 84% → 97% | 79% → 97% | spread −0.19 (−0.25 to −0.13) | confirmed |
+| Lows caught at the false alerts of an 80 mg/dL alarm, change in points | +0.8 | −0.3 | −0.8 | +1.7 | +0.3 (−1.3 to 1.8) | no important loss: confirmed |
+
+All three were also confirmed with the model learned only from 64 people outside the Jaeb Center, with 1 mg/dL added to Loop, and without Loop. What it does not show: the own record makes the risk figure right for more people, it does **not** catch
+more lows; the two-number risk was already within 0.80–1.25 in three of these four studies; in children (DCLP5) high risks are still too high and low ones too low (calibration slope 0.70); all four are US studies, mostly on closed loop; no patient benefit was tested.
+Data: MetaboNet 1.3 ([doi:10.1177/19322968261441637](https://doi.org/10.1177/19322968261441637)), non-commercial research use only. The source of the data is the Jaeb Center for Health Research; the analyses, content and conclusions are the authors' own and were not reviewed or approved by the Jaeb Center or the study groups.
 
 ## Clinic brief: which patterns are real enough to raise
 Lows and highs in each 6-hour part of the day, each with a status. **Confirmed**: ≥3 days and ≥90% probability of happening on

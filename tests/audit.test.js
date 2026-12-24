@@ -39,17 +39,21 @@ test('the correction that failed its own rule is reported and not offered', () =
   const J = JSON.parse(f('results/correction.json')), M = Object.values(J.cohorts).map(c => c.main), pc = M.map(m => Math.round(100 * m.after.within)), html = f('app/index.html'); assert.equal(J.verdict.offer, false); assert.equal(J.plan, require('crypto').createHash('sha256').update(f('docs/CORRECTION_PLAN.md')).digest('hex'));
   const s = `${Math.min(...pc)}% to ${Math.max(...pc)}%`, n = `${Math.min(...M.map(m => m.learn))} to ${Math.max(...M.map(m => m.learn))}`; assert.equal(html.split(s).length, 3); assert.ok(html.includes(`${n} other people`) && html.includes(`${n} people to learn from`)); assert.ok(f('README.md').includes(s));
 });
-test('the own-record model is reported with the condition it failed, and is not used in the app', () => {
+test('the own-record model is reported with its exploratory result, and is not used in the app', () => {
   const J = JSON.parse(f('results/own-record.json')), sha = p => require('crypto').createHash('sha256').update(fs.readFileSync(path.join(__dirname, '..', p))).digest('hex'), html = f('app/index.html'), md = f('README.md'), C = Object.values(J.set2.cohorts), two = k => C.map(c => c[k].oe.est.toFixed(2)), r = k => { const v = two(k).sort(); return `${v[0]}–${v[3]}`; };
   assert.equal(J.plan, sha('docs/OWN_RECORD_PLAN.md')); assert.deepEqual([J.rule, J.better], [{ 1: true, 2: true, 3: false }, false]);
-  assert.ok(html.includes(`from ${r('two')} to ${r('own')} times as often`)); assert.ok(html.includes('Promising, not proven')); assert.ok(!/frozen-own|ownRecord/.test(html + f('app/warn.js')));
+  assert.ok(html.includes(`from ${r('two')} to ${r('own')} times as often`)); assert.ok(!/frozen-own|ownRecord/.test(html + f('app/warn.js')));
   for (const k of ['two', 'own']) { assert.ok(md.includes(two(k).join(' · '))); assert.ok(md.includes(J.set1.pooled[k].pi.map(x => x.toFixed(2)).join('–'))); } const p = x => (100 * x).toFixed(1).replace('-', '−');
   for (const s of ['set1', 'set2']) { const g = J[s].pooled.gain.meta; assert.ok(md.includes(`+${p(g.est)} (${p(g.ci[0])} to ${p(g.ci[1])})`)); }
   const F = JSON.parse(f('results/frozen-own-record.json')); assert.ok(f('docs/OWN_RECORD_CONFIRMATION.md').includes(sha('results/frozen-own-record.json'))); assert.deepEqual([F.k, F.a, F.b, F.c], [J.model.k, J.model.a, J.model.b, J.model.c]);
 });
-test('Stage 3 plan names the exact models and script, and has not been run', () => {
+test('Stage 3: the plan names the exact models and script, and the app and README text match the result', () => {
   const sha = p => require('crypto').createHash('sha256').update(fs.readFileSync(path.join(__dirname, '..', p))).digest('hex'), plan = f('docs/OWN_RECORD_CONFIRMATION.md');
   for (const p of ['results/frozen-own-record.json', 'results/frozen-own-record-outside.json', 'scripts/own.py']) assert.ok(plan.includes(sha(p)), p); assert.ok(f('docs/STAGE3_HASHES.md').includes(sha('scripts/stage3.py')));
   const P = JSON.parse(f('results/stage3-power.json')); assert.ok(plan.includes(`test 3 in ${Math.round(100 * P.all15.lows)}%, all three in ${Math.round(100 * P.all15.all)}%`)); assert.equal(P.atLeast100People.all, 1);
-  assert.ok(!fs.existsSync(path.join(__dirname, '../results/stage3.json')) || /osf\.io/.test(f('results/stage3.json')));
+  const J = JSON.parse(f('results/stage3.json')), html = f('app/index.html'), md = f('README.md'), C = Object.values(J.main.cohorts), oe = k => C.map(c => c[k].oe.est.toFixed(2)), r = k => { const v = oe(k).sort(); return `${v[0]}–${v[3]}`; }, pt = x => (x < 0 ? '−' : '+') + Math.abs(100 * x).toFixed(1), n = q => C.reduce((s, c) => s + c[q], 0).toLocaleString('en-US');
+  assert.equal(J.plan, sha('docs/OWN_RECORD_CONFIRMATION.md')); assert.equal(J.registration, 'https://osf.io/mkwnj'); for (const v of ['main', 'outsideJaeb', 'loopPlusOne', 'withoutLoop']) assert.deepEqual(Object.values(J[v].verdicts), ['confirmed', 'confirmed', 'confirmed']);
+  const share = k => Math.round(100 * C.reduce((s, c) => s + c[k].people.within2 * c[k].people.n, 0) / C.reduce((s, c) => s + c[k].people.n, 0)); assert.ok(html.includes(`Lows came ${r('own')} times as often as expected, against ${r('two')} without`)); assert.ok(html.includes(`for ${share('own')}% of people instead of ${share('two')}%`)); assert.ok(html.includes(`(${n('people')} people`));
+  for (const k of ['two', 'own']) assert.ok(md.includes(oe(k).join(' | '))); assert.ok(md.includes(C.map(c => pt(c.gain.est)).join(' | '))); assert.ok(md.includes(C.map(c => `${Math.round(100 * c.two.people.within2)}% → ${Math.round(100 * c.own.people.within2)}%`).join(' | '))); assert.ok(md.includes(`${n('people')} people, ${n('lows')} lows`));
+  const g = J.main.lowsCaughtChange.meta, a = J.main.average.reml; assert.ok(md.includes(`${pt(g.est)} (${pt(g.ci[0])} to ${(100 * g.ci[1]).toFixed(1)})`)); assert.ok(md.includes(`${a.est.toFixed(2)} (${a.ci.map(x => x.toFixed(2)).join('–')})`));
 });
