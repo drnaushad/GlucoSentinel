@@ -1,0 +1,547 @@
+{
+ "status": "exploratory, planned after the registered result was known",
+ "plan": "523ce09f5e7e8f87a98dfca4c105d1f4446479e2e8cad64e8121cbc72243cdab",
+ "cohorts": {
+  "AZT1D": {
+   "people": 25,
+   "canLearn": 25,
+   "canTest": 25,
+   "overall": 0.616,
+   "main": {
+    "draws": 500,
+    "learn": 12,
+    "test": 13,
+    "before": {
+     "median": 0.611,
+     "range": [
+      0.493,
+      0.697
+     ],
+     "within": 0.0
+    },
+    "after": {
+     "median": 0.976,
+     "range": [
+      0.689,
+      1.414
+     ],
+     "within": 0.774
+    },
+    "shift": {
+     "median": -0.575,
+     "range": [
+      -0.879,
+      -0.359
+     ]
+    },
+    "slopeAfter": {
+     "median": 1.08,
+     "range": [
+      0.941,
+      1.237
+     ]
+    },
+    "above10After": {
+     "median": 1.109,
+     "range": [
+      0.771,
+      1.566
+     ]
+    }
+   },
+   "few": {
+    "5": {
+     "draws": 500,
+     "learn": 5,
+     "test": 13,
+     "before": {
+      "median": 0.606,
+      "range": [
+       0.498,
+       0.704
+      ],
+      "within": 0.0
+     },
+     "after": {
+      "median": 0.972,
+      "range": [
+       0.643,
+       1.753
+      ],
+      "within": 0.532
+     },
+     "shift": {
+      "median": -0.567,
+      "range": [
+       -1.198,
+       -0.226
+      ]
+     },
+     "slopeAfter": {
+      "median": 1.079,
+      "range": [
+       0.934,
+       1.241
+      ]
+     },
+     "above10After": {
+      "median": 1.11,
+      "range": [
+       0.722,
+       1.956
+      ]
+     }
+    },
+    "10": {
+     "draws": 500,
+     "learn": 10,
+     "test": 13,
+     "before": {
+      "median": 0.608,
+      "range": [
+       0.486,
+       0.698
+      ],
+      "within": 0.0
+     },
+     "after": {
+      "median": 0.983,
+      "range": [
+       0.664,
+       1.458
+      ],
+      "within": 0.744
+     },
+     "shift": {
+      "median": -0.567,
+      "range": [
+       -0.967,
+       -0.33
+      ]
+     },
+     "slopeAfter": {
+      "median": 1.085,
+      "range": [
+       0.936,
+       1.229
+      ]
+     },
+     "above10After": {
+      "median": 1.116,
+      "range": [
+       0.753,
+       1.66
+      ]
+     }
+    }
+   }
+  },
+  "T1D-UOM": {
+   "people": 17,
+   "canLearn": 17,
+   "canTest": 17,
+   "overall": 0.647,
+   "main": {
+    "draws": 500,
+    "learn": 8,
+    "test": 9,
+    "before": {
+     "median": 0.679,
+     "range": [
+      0.519,
+      0.852
+     ],
+     "within": 0.092
+    },
+    "after": {
+     "median": 1.175,
+     "range": [
+      0.694,
+      2.162
+     ],
+     "within": 0.48
+    },
+    "shift": {
+     "median": -0.669,
+     "range": [
+      -1.154,
+      -0.309
+     ]
+    },
+    "slopeAfter": {
+     "median": 0.927,
+     "range": [
+      0.838,
+      1.013
+     ]
+    },
+    "above10After": {
+     "median": 1.169,
+     "range": [
+      0.698,
+      2.101
+     ]
+    }
+   },
+   "few": {
+    "5": {
+     "draws": 500,
+     "learn": 5,
+     "test": 9,
+     "before": {
+      "median": 0.685,
+      "range": [
+       0.539,
+       0.853
+      ],
+      "within": 0.092
+     },
+     "after": {
+      "median": 1.212,
+      "range": [
+       0.628,
+       2.365
+      ],
+      "within": 0.402
+     },
+     "shift": {
+      "median": -0.705,
+      "range": [
+       -1.353,
+       -0.095
+      ]
+     },
+     "slopeAfter": {
+      "median": 0.925,
+      "range": [
+       0.84,
+       1.023
+      ]
+     },
+     "above10After": {
+      "median": 1.179,
+      "range": [
+       0.639,
+       2.33
+      ]
+     }
+    },
+    "10": {
+     "draws": 500,
+     "learn": 8,
+     "test": 9,
+     "before": {
+      "median": 0.672,
+      "range": [
+       0.523,
+       0.822
+      ],
+      "within": 0.09
+     },
+     "after": {
+      "median": 1.136,
+      "range": [
+       0.677,
+       2.067
+      ],
+      "within": 0.502
+     },
+     "shift": {
+      "median": -0.65,
+      "range": [
+       -1.126,
+       -0.276
+      ]
+     },
+     "slopeAfter": {
+      "median": 0.923,
+      "range": [
+       0.83,
+       1.017
+      ]
+     },
+     "above10After": {
+      "median": 1.121,
+      "range": [
+       0.671,
+       2.034
+      ]
+     }
+    }
+   }
+  },
+  "BrisT1D": {
+   "people": 20,
+   "canLearn": 20,
+   "canTest": 20,
+   "overall": 0.699,
+   "main": {
+    "draws": 500,
+    "learn": 10,
+    "test": 10,
+    "before": {
+     "median": 0.666,
+     "range": [
+      0.541,
+      0.809
+     ],
+     "within": 0.04
+    },
+    "after": {
+     "median": 0.874,
+     "range": [
+      0.64,
+      1.23
+     ],
+     "within": 0.658
+    },
+    "shift": {
+     "median": -0.349,
+     "range": [
+      -0.6,
+      -0.135
+     ]
+    },
+    "slopeAfter": {
+     "median": 0.903,
+     "range": [
+      0.813,
+      1.023
+     ]
+    },
+    "above10After": {
+     "median": 0.931,
+     "range": [
+      0.699,
+      1.234
+     ]
+    }
+   },
+   "few": {
+    "5": {
+     "draws": 500,
+     "learn": 5,
+     "test": 10,
+     "before": {
+      "median": 0.67,
+      "range": [
+       0.542,
+       0.808
+      ],
+      "within": 0.042
+     },
+     "after": {
+      "median": 0.873,
+      "range": [
+       0.58,
+       1.352
+      ],
+      "within": 0.578
+     },
+     "shift": {
+      "median": -0.334,
+      "range": [
+       -0.789,
+       0.021
+      ]
+     },
+     "slopeAfter": {
+      "median": 0.903,
+      "range": [
+       0.818,
+       1.015
+      ]
+     },
+     "above10After": {
+      "median": 0.919,
+      "range": [
+       0.638,
+       1.388
+      ]
+     }
+    },
+    "10": {
+     "draws": 500,
+     "learn": 10,
+     "test": 10,
+     "before": {
+      "median": 0.656,
+      "range": [
+       0.533,
+       0.813
+      ],
+      "within": 0.042
+     },
+     "after": {
+      "median": 0.861,
+      "range": [
+       0.62,
+       1.189
+      ],
+      "within": 0.648
+     },
+     "shift": {
+      "median": -0.349,
+      "range": [
+       -0.609,
+       -0.127
+      ]
+     },
+     "slopeAfter": {
+      "median": 0.906,
+      "range": [
+       0.821,
+       1.015
+      ]
+     },
+     "above10After": {
+      "median": 0.908,
+      "range": [
+       0.699,
+       1.214
+      ]
+     }
+    }
+   }
+  },
+  "MealTime": {
+   "people": 28,
+   "canLearn": 27,
+   "canTest": 28,
+   "overall": 0.727,
+   "main": {
+    "draws": 500,
+    "learn": 14,
+    "test": 14,
+    "before": {
+     "median": 0.758,
+     "range": [
+      0.641,
+      0.859
+     ],
+     "within": 0.23
+    },
+    "after": {
+     "median": 1.132,
+     "range": [
+      0.861,
+      1.467
+     ],
+     "within": 0.756
+    },
+    "shift": {
+     "median": -0.507,
+     "range": [
+      -0.703,
+      -0.337
+     ]
+    },
+    "slopeAfter": {
+     "median": 0.948,
+     "range": [
+      0.846,
+      1.085
+     ]
+    },
+    "above10After": {
+     "median": 1.189,
+     "range": [
+      0.937,
+      1.473
+     ]
+    }
+   },
+   "few": {
+    "5": {
+     "draws": 500,
+     "learn": 5,
+     "test": 14,
+     "before": {
+      "median": 0.759,
+      "range": [
+       0.65,
+       0.856
+      ],
+      "within": 0.216
+     },
+     "after": {
+      "median": 1.132,
+      "range": [
+       0.837,
+       1.798
+      ],
+      "within": 0.654
+     },
+     "shift": {
+      "median": -0.512,
+      "range": [
+       -0.996,
+       -0.232
+      ]
+     },
+     "slopeAfter": {
+      "median": 0.95,
+      "range": [
+       0.85,
+       1.069
+      ]
+     },
+     "above10After": {
+      "median": 1.181,
+      "range": [
+       0.928,
+       1.815
+      ]
+     }
+    },
+    "10": {
+     "draws": 500,
+     "learn": 10,
+     "test": 14,
+     "before": {
+      "median": 0.752,
+      "range": [
+       0.644,
+       0.857
+      ],
+      "within": 0.206
+     },
+     "after": {
+      "median": 1.135,
+      "range": [
+       0.89,
+       1.54
+      ],
+      "within": 0.758
+     },
+     "shift": {
+      "median": -0.51,
+      "range": [
+       -0.787,
+       -0.299
+      ]
+     },
+     "slopeAfter": {
+      "median": 0.944,
+      "range": [
+       0.849,
+       1.083
+      ]
+     },
+     "above10After": {
+      "median": 1.185,
+      "range": [
+       0.959,
+       1.526
+      ]
+     }
+    }
+   }
+  }
+ },
+ "verdict": {
+  "meets": [],
+  "furtherFromOne": [],
+  "offer": false
+ }
+}

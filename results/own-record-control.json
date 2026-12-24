@@ -1,0 +1,88 @@
+{
+ "status": "added after the result was seen",
+ "control": {
+  "AZT1D": {
+   "two": {
+    "oe": 0.604,
+    "spread": 0.587,
+    "brier": 0.010512
+   },
+   "own": {
+    "oe": 0.874,
+    "spread": 0.41,
+    "brier": 0.010127
+   },
+   "wrongPerson": {
+    "oe": 0.933,
+    "spread": 0.635,
+    "brier": 0.010389,
+    "ownSpreadSmallerIn": 1.0,
+    "ownBrierSmallerIn": 1.0
+   }
+  },
+  "T1D-UOM": {
+   "two": {
+    "oe": 0.672,
+    "spread": 0.529,
+    "brier": 0.015934
+   },
+   "own": {
+    "oe": 0.998,
+    "spread": 0.272,
+    "brier": 0.015039
+   },
+   "wrongPerson": {
+    "oe": 0.947,
+    "spread": 0.696,
+    "brier": 0.015984,
+    "ownSpreadSmallerIn": 1.0,
+    "ownBrierSmallerIn": 1.0
+   }
+  },
+  "BrisT1D": {
+   "two": {
+    "oe": 0.682,
+    "spread": 0.489,
+    "brier": 0.013591
+   },
+   "own": {
+    "oe": 0.888,
+    "spread": 0.277,
+    "brier": 0.013132
+   },
+   "wrongPerson": {
+    "oe": 0.868,
+    "spread": 0.563,
+    "brier": 0.013507,
+    "ownSpreadSmallerIn": 1.0,
+    "ownBrierSmallerIn": 0.995
+   }
+  },
+  "MealTime": {
+   "two": {
+    "oe": 0.739,
+    "spread": 0.608,
+    "brier": 0.024439
+   },
+   "own": {
+    "oe": 1.02,
+    "spread": 0.38,
+    "brier": 0.024041
+   },
+   "wrongPerson": {
+    "oe": 1.052,
+    "spread": 0.696,
+    "brier": 0.024572,
+    "ownSpreadSmallerIn": 1.0,
+    "ownBrierSmallerIn": 1.0
+   }
+  }
+ },
+ "seTimesRootLows": 0.348,
+ "lowsNeeded": {
+  "margin 1 points": 12711,
+  "margin 2 points": 3178,
+  "margin 3 points": 1413
+ },
+ "lowsSet2": 1504
+}

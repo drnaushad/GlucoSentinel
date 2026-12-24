@@ -291,6 +291,8 @@ table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}th,t
       <ul class="small"><li><b>The gain depends on the alarm setting here too:</b> 12 points over an alarm at {75}, 9 over {85}, 7 over {90} and 2 over {100}.</li>
         <li><b>Deep lows:</b> of lows that went below {54}, the two-number risk caught 20 points more than the {80} alarm (16 to 25).</li>
         <li><b>No clear gain</b> at night, or in lows flagged 30 minutes ahead or more.</li>
+        <li><b>Can a clinic correct the risks itself?</b> Not reliably. Afterwards we shifted them using 8 to 14 other people from the same data set. The average came right, but only 48% to 77% of tries landed within the limits, and we had asked for 80%. So the app offers no correction.</li>
+        <li><b>Does the person’s own past help?</b> Promising, not proven. Two people with the same two readings can have different risks. Adding how often each person’s earlier warnings came true moved lows in these four data sets from 0.60–0.74 to 0.87–1.02 times as often as expected. We had also asked for proof that no more than 1 point of lows is lost, and 90 people were too few for that. So the app does not use it yet. A larger test on data nobody here has opened is planned.</li>
         <li>Nobody has tested whether patients do better with this warning.</li></ul>
     </details>
   <details class="sec np"><summary><h2>How it did in the first 11 cohorts</h2><span>1,702 people</span></summary>
@@ -319,7 +321,7 @@ table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}th,t
 <div id="v-research" hidden>
   <div class="band np">
     <h2>What does the research say?</h2>
-    <div id="rtabs" role="group" aria-label="Parts of the evidence page"><button type="button" data-r="evidence" aria-pressed="true">Trial by trial</button><button type="button" data-r="mine" aria-pressed="false">Combined results</button><button type="button" data-r="landscape" aria-pressed="false">What AI studies leave out</button><button type="button" data-r="askbox" aria-pressed="false">Before you trust an AI tool</button></div>
+    <div id="rtabs" role="group" aria-label="Parts of the evidence page"><button type="button" data-r="evidence" aria-pressed="true">Trial by trial</button><button type="button" data-r="mine" aria-pressed="false">Combined results</button><button type="button" data-r="tested" aria-pressed="false">AI tested in patients</button><button type="button" data-r="landscape" aria-pressed="false">What AI studies leave out</button><button type="button" data-r="askbox" aria-pressed="false">Before you trust an AI tool</button><button type="button" data-r="auditbox" aria-pressed="false">Check a model</button></div>
     <div id="qbar"><div class="bar"><select id="evi" aria-label="Intervention"></select><select id="evo" aria-label="Outcome"></select><select id="evp" aria-label="Population"></select></div>
     <div class="bar" id="evcustom" hidden><label for="evterm" class="small">Intervention terms, separated by commas</label><input id="evterm" type="text" placeholder="metformin, glucophage"></div>
     <p class="small mute">Research results, not advice for one patient. Only the question is sent, never patient data.</p></div>
@@ -358,6 +360,12 @@ table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}th,t
     </details>
   </section>
 
+  <section id="tested" class="np" hidden>
+    <h2>Which AI tools were tested in patients?</h2>
+    <p id="trlead"></p>
+    <table class="cards" id="trtable"></table>
+    <p class="small mute">These are the randomised trials in our map of leading journals, found through Europe PMC and read in PubMed. It is not a complete list. One AI reader put the results in its own words; “our reading” is about the main result only. Open the paper before you rely on it. This app has not been tested in a trial.</p>
+  </section>
   <section id="landscape" class="np" hidden>
     <h2>What AI studies in diabetes leave out</h2>
     <p id="lslead"></p>
@@ -377,6 +385,24 @@ table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}th,t
     <div class="scroll"><table id="ask" class="res"></table></div>
     <p class="small mute">Shares come from the study map: one AI reader, exploratory. See “What AI studies leave out” for the method and its limits.</p>
   </section>
+  <section id="auditbox" class="np" hidden>
+    <h2>Check any risk model on your own data</h2>
+    <p>You need a CSV file with one row per prediction: who it was, the predicted risk (0 to 1) and whether it happened (0 or 1). A group column, such as sex or clinic, is optional.</p>
+    <p class="small mute">The file is read in this browser and never uploaded. The saved report holds totals only.</p>
+    <div class="bar"><label class="file pri" for="audfile">Choose a CSV file<input type="file" id="audfile" accept=".csv,.tsv,.txt"></label><button id="auddemo" type="button">Try it with invented data</button><button id="audex" type="button" class="txt">Save the example file</button></div>
+    <p id="audst" class="small" role="status"></p>
+    <div class="bar" id="audcols" hidden></div>
+    <div id="audout"></div>
+    <div class="bar"><button id="audsave" type="button" hidden>Save the report</button></div>
+    <details><summary>How it is worked out, and what it cannot tell you</summary><ul class="small">
+      <li><b>It cannot see whether these people were new to the model.</b> If they helped to build it, every figure here is too good.</li>
+      <li>Intervals resample whole people, because several rows of one person are not independent. Without a person column they can be far too narrow.</li>
+      <li>The limits of 0.80 to 1.25 for observed over expected are the ones we set for our own study before looking at results.</li>
+      <li><a href="https://doi.org/10.1177/0272989X06295361" target="_blank" rel="noopener">Net benefit</a> counts true alerts minus false ones, weighted by the cut-off. Choose the cut-off for clinical reasons, not because it looks best here.</li>
+      <li>At least <a href="https://doi.org/10.1002/sim.6787" target="_blank" rel="noopener">100 rows with the outcome and 100 without</a> are advised. Below 10 of either, or 20 people, the file is refused.</li>
+      <li>The report follows the item numbers of <a href="https://doi.org/10.1136/bmj-2023-078378" target="_blank" rel="noopener">TRIPOD+AI</a>, the checklist for prediction models.</li>
+      <li><b>If the risks are wrong, a quick local fix may not hold.</b> We tried one for our own low warning in four data sets, with 8 to 14 people to learn from. It was right on average, but landed within the limits in only 48% to 77% of tries, so we do not offer it.</li></ul></details>
+  </section>
 </div>
 </main>
 
@@ -395,6 +421,8 @@ table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}th,t
 <script src="mining.js"></script>
 <script src="mining-library.js"></script>
 <script src="landscape.js"></script>
+<script src="trials.js"></script>
+<script src="audit.js"></script>
 <script>
 {
   document.querySelector('main').innerHTML = document.querySelector('main').innerHTML.replace(/\{(\d+)\}/g, '<span data-g="$1">$1</span>').replace(/\{u\}/g, '<span class="un">mg/dL</span>');
@@ -719,7 +747,7 @@ table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}th,t
   const LS = window.LANDSCAPE, LT = { eye: 'Eye disease', complication: 'Heart, kidney, nerve and foot', onset: 'Finding or predicting diabetes', glucose: 'Glucose and lows', control: 'Insulin and self-care support', llm: 'Language models', other: 'Laboratory and methods' };
   const LF = { external: ['e', 'Tested on other people or places'], calibration: ['c', 'Risk checked against what happened'], benefit: ['b', 'Benefit weighed against harm or cost'], subgroup: ['s', 'Accuracy by sex, age or ethnicity'] };
   let lsShown = 15;
-  const lsRows = () => { const t = $('lstask').value, f = $('lsflag').value, q = $('lsq').value.trim().toLowerCase(); return LS.p.filter(r => (!t || r[6] === t) && (!f || (r[7].includes(f) && (!'ecbs'.includes(f) || r[7].includes('F')))) && (!q || `${r[2]} ${r[3]} ${r[4]} ${r[5]}`.toLowerCase().includes(q))); };
+  const lsRows = () => { const t = $('lstask').value, f = $('lsflag').value, q = $('lsq').value.trim().toLowerCase(); return LS.p.filter(r => (!t || r[6] === t) && (!f || ([...f].every(k => r[7].includes(k)) && (!/^[ecbs]+$/.test(f) || r[7].includes('F')))) && (!q || `${r[2]} ${r[3]} ${r[4]} ${r[5]}`.toLowerCase().includes(q))); };
   function drawLs() {
     const R = lsRows(), tag = { T: 'randomised trial of the tool', R: 'review', e: 'tested elsewhere', c: 'risk checked', b: 'benefit weighed', s: 'accuracy by group', u: 'uncertainty shown', f: 'false alarms per day or week', o: 'code shared' };
     $('lsn').textContent = `${R.length} paper${R.length === 1 ? '' : 's'}${R.length > lsShown ? `, newest ${lsShown} shown` : ''}`;
@@ -729,10 +757,10 @@ table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}th,t
   }
   if (LS) {
     const s = LS.s, pc = (a, b) => `${Math.round(100 * a / b)}%`, T = Object.keys(LT).filter(k => s.task[k].fulltext >= 10);
-    $('lslead').innerHTML = `We went through ${s.papers} papers from leading journals, ${s.fulltext} studies of them in full. Of the ${s.studies} original studies, <b>${s.trials} randomised people to the AI tool or not</b> and reported results. Of ${s.risk.n} studies that predict diabetes or its complications and could be read in full, <b>${s.risk.calibration} checked whether the predicted risk matched what happened</b>.`;
+    $('lslead').innerHTML = `We went through ${s.papers} papers from leading journals, ${s.fulltext} studies of them in full. Of the ${s.studies} original studies, <b>${s.trials} randomised people to the AI tool or not</b> and reported results. Of ${s.risk.n} studies that predict diabetes or its complications and could be read in full, <b>${s.risk.calibration} checked whether the predicted risk matched what happened</b>. Only <button type="button" class="txt" id="lsfour" style="display:inline;min-height:0;padding:0;font:inherit;font-weight:700">${LS.p.filter(r => [...'Fecbs'].every(k => r[7].includes(k))).length} of the ${s.fulltext}</button> did all four checks below.`;
     $('lsmap').innerHTML = `<thead><tr><th>Topic</th>${Object.values(LF).map(f => `<th class="small">${f[1]}</th>`).join('')}</tr></thead><tbody>${T.map(k => `<tr><td>${LT[k]}<br><span class="small mute">${s.task[k].fulltext} read in full</span></td>${Object.entries(LF).map(([f, [c, l]]) => { const n = s.task[k][f], N = s.task[k].fulltext; return `<td><button type="button" data-t="${k}" data-f="${c}" style="--a:${Math.round(100 * n / N)}%" aria-label="${LT[k]}, ${l}: ${n} of ${N}">${n}</button></td>`; }).join('')}</tr>`).join('')}</tbody>`;
     $('lstask').innerHTML = '<option value="">All topics</option>' + Object.entries(LT).map(([k, v]) => `<option value="${k}">${v}</option>`).join('');
-    $('lsflag').innerHTML = '<option value="">Any study</option><option value="T">Randomised trials of the tool</option>' + Object.values(LF).map(f => `<option value="${f[0]}">${f[1]}</option>`).join('') + '<option value="f">False alarms per day or week</option><option value="R">Reviews</option>';
+    $('lsflag').innerHTML = '<option value="">Any study</option><option value="T">Randomised trials of the tool</option>' + Object.values(LF).map(f => `<option value="${f[0]}">${f[1]}</option>`).join('') + '<option value="ecbs">All four checks</option><option value="f">False alarms per day or week</option><option value="R">Reviews</option>';
     $('ask').innerHTML = `<thead><tr><th>Ask</th><th>How often studies say</th><th>The low warning in this app</th></tr></thead><tbody>${[
       ['Was it tested on people from other places?', `${s.full.external} of ${s.fulltext} (${pc(s.full.external, s.fulltext)})`, 'Yes. In 11 cohorts, each was predicted from the others. Then once more in four new data sets, with the tests registered in advance: the gain over a plain low alarm held.'],
       ['When it says 10%, does it happen 10% of the time?', `${s.risk.calibration} of ${s.risk.n} risk studies (${pc(s.risk.calibration, s.risk.n)})`, '<b>Not reliably.</b> On average yes in the first 11 cohorts, but in four new data sets lows came only 0.62 to 0.73 times as often as it said. Check your own under My clinic.'],
@@ -743,11 +771,53 @@ table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}th,t
     const d = s.dropped; $('lshow').textContent = `Europe PMC was searched on ${s.date} for artificial intelligence and diabetes in about 70 leading journals. Of ${s.found} papers found, ${s.papers} were kept: ${d['not about diabetes']} were not about diabetes, ${d['AI mentioned once only']} mentioned AI only once, ${d['off topic on reading the title']} were off topic on reading, and ${d['no abstract'] + d['notice, editorial or letter']} were notices, letters or had no abstract. ${s.reviews} of the kept papers are reviews. ${s.fulltext} original studies could be read in full.`;
     const re = () => { lsShown = 15; drawLs(); };
     $('lsmap').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; $('lstask').value = b.dataset.t; $('lsflag').value = b.dataset.f; $('lsq').value = ''; re(); $('lsn').scrollIntoView({ block: 'center' }); });
+    $('lsfour').addEventListener('click', () => { $('lstask').value = ''; $('lsflag').value = 'ecbs'; $('lsq').value = ''; re(); $('lsn').scrollIntoView({ block: 'center' }); });
     for (const i of ['lstask', 'lsflag']) $(i).addEventListener('change', re); $('lsq').addEventListener('input', re);
     $('lsmore').addEventListener('click', () => { lsShown += 30; drawLs(); });
     $('lscsv').addEventListener('click', () => save('ai-diabetes-studies.csv', 'text/csv', ['pmid,doi,title,first_author,journal,year,topic,read_in_full,codes', ...lsRows().map(r => [r[0], r[1], r[2], r[3], r[4], r[5], LT[r[6]], r[7].includes('F') ? 'yes' : 'no', r[7].replace('F', '')].map(v => { v = String(v ?? ''); if (/^[=+\-@]/.test(v)) v = "'" + v; return `"${v.replace(/"/g, '""')}"`; }).join(','))].join('\n')));
     drawLs();
   }
+
+  // ---- AI tools tested in patients (app/trials.js)
+  const CL = { better: 'Better', same: 'No worse', open: 'Not settled' };
+  function drawTrials() {
+    const L = window.TRIALS, n = k => L.filter(t => t.call === k).length;
+    $('trlead').innerHTML = `Of ${LS.s.studies} original studies, ${L.length} randomised people and reported results. On the main result, <b>${n('better')} did better</b> than the comparison, <b>${n('same')} were no worse than</b> doctors or coaches, and <b>${n('open')} do not settle it</b>. None had loss of sight, amputation, heart disease or death as its main result.`;
+    $('trtable').innerHTML = `<thead><tr><th>Tool and people</th><th>Main result, tool first</th><th>Our reading</th><th>Keep in mind</th></tr></thead><tbody>${L.map(t => { const p = LS.p.find(r => r[0] === t.pmid); return `<tr><td><b>${esc(t.tool)}</b><br><span class="small">${esc(t.who)}</span><br><a class="small" href="https://doi.org/${esc(p[1])}" target="_blank" rel="noopener">${esc(p[4])}, ${t.year}</a></td><td class="w">${tx(esc(t.got))}<br><span class="small mute">Compared with ${esc(t.vs)}</span></td><td><b class="nw">${CL[t.call]}</b></td><td class="w small">${esc(t.limit)}</td></tr>`; }).join('')}</tbody>`;
+  }
+  drawTrials();
+  // ---- check any risk model (app/audit.js)
+  let au = null, auJob = 0;
+  const AUL = { id: 'Person', p: 'Predicted risk', y: 'What happened', group: 'Group' };
+  function auOpen(text, name, demo) {
+    const t = AU.table(text); au = { t, name, demo }; const g = AU.guess(t.head);
+    $('audcols').hidden = false; $('audcols').innerHTML = Object.entries(AUL).map(([k, l]) => `<label class="small">${l}<br><select id="aud_${k}">${k === 'id' ? '<option value="-1">Every row is another person</option>' : k === 'group' ? '<option value="-1">None</option>' : '<option value="-1">Choose</option>'}${t.head.map((h, i) => `<option value="${i}"${i === g[k] ? ' selected' : ''}>${esc(h || `Column ${i + 1}`)}</option>`).join('')}</select></label>`).join('') + `<label class="small">Act when the risk is at least<br><select id="aud_pt">${[0.02, 0.05, 0.1, 0.15, 0.2, 0.3, 0.5].map(v => `<option value="${v}"${v === 0.1 ? ' selected' : ''}>${f0(100 * v)}%</option>`).join('')}</select></label>`;
+    auRun();
+  }
+  async function auRun() {
+    const j = ++auJob, m = Object.fromEntries(Object.keys(AUL).map(k => [k, +$(`aud_${k}`).value])), pt = +$('aud_pt').value; $('audout').innerHTML = ''; $('audsave').hidden = true; $('audst').textContent = 'Working…'; await new Promise(r => setTimeout(r, 30)); if (j !== auJob) return;
+    const d = AU.read(au.t, m); if (d.problem) { $('audst').textContent = `Not checked: ${au.name}. The reason: ${d.problem}.`; return; }
+    const c = AU.check(d.rows, pt), G = AU.byGroup(d.rows, pt), W = AU.WORD, two = x => x.toFixed(2), iv = x => `<b>${two(x.est)}</b> (${two(x.ci[0])} to ${two(x.ci[1])})`, off = G.filter(g => /High|Low/.test(g.right)), few = G.filter(g => g.right === 'TooFew'); au.c = c; au.G = G; au.info = { date: new Date().toLocaleDateString('en-CA'), left: d.left, noId: m.id < 0, group: au.t.head[m.group], demo: au.demo };
+    $('audst').textContent = `${au.name}: ${c.people.toLocaleString()} people, ${c.rows.toLocaleString()} rows, it happened in ${c.events.toLocaleString()}.${d.left ? ` ${d.left} rows could not be used.` : ''}${m.id < 0 ? ' No person column: if people appear more than once, the ranges below are too narrow.' : ''}`;
+    const title = c.leak ? 'Too good to be true? Check for leakage' : /High/.test(c.right) ? 'The risks run too high in these people' : /Low/.test(c.right) ? 'The risks run too low in these people' : c.right !== 'Yes' ? 'Not enough data to say the risks are right' : c.helps !== 'Yes' ? 'The risks look right, but the benefit is not shown' : off.length ? 'Right on average, but not for every group' : 'It passes these checks in these people';
+    const X = Math.min(1, (m => (m > 0.2 ? Math.ceil(10 * m - 1e-9) / 10 : Math.ceil(50 * m - 1e-9) / 50))(Math.max(...c.curve.flatMap(b => [b.risk, b.ci[1] || 0, b.seen])))), x = v => 46 + 300 * v / X, y = v => 262 - 246 * v / X, tick = [0, X / 2, X];
+    $('audout').innerHTML = `<h3 class="vd">${title}</h3>${c.few ? '<p class="note small">Fewer than 100 rows with the outcome, or without it. Treat everything below as unstable.</p>' : ''}
+      <table class="cards"><thead><tr><th>Question</th><th>Answer</th><th>Figures (95% range)</th></tr></thead><tbody>
+      <tr><td>When it says 10%, does it happen 10% of the time?</td><td class="w"><b>${W.right[c.right]}</b>${W.spread[c.spread] ? `<br><span class="small">${W.spread[c.spread]}</span>` : ''}</td><td class="w small">Observed over expected ${iv(c.oe)}, slope ${iv(c.slope)}</td></tr>
+      <tr><td>Does it tell people apart?</td><td class="w"><b>${c.auc.est >= 0.5 ? `It ranks the right one higher ${f0(100 * c.auc.est)} times in 100` : 'No: the ranking is reversed'}</b></td><td class="w small">AUROC ${iv(c.auc)}. A coin gives 0.50.</td></tr>
+      <tr><td>Does acting at ${f0(100 * pt)}% beat acting on everyone or no one?</td><td class="w"><b>${W.helps[c.helps]}</b></td><td class="w small">Net gain <b>${(1000 * c.gain.est).toFixed(0)}</b> per 1,000 rows (${(1000 * c.gain.ci[0]).toFixed(0)} to ${(1000 * c.gain.ci[1]).toFixed(0)})</td></tr>
+      <tr><td>Does it hold for every group?</td><td class="w"><b>${!G.length ? 'Not checked' : off.length ? `Off in ${off.length} of ${G.length}` : few.length ? 'Not known for every group' : 'No group clearly off'}</b></td><td class="w small">${!G.length ? 'Choose a group column above.' : off.length ? off.map(g => esc(g.name)).join(', ') : few.length ? `Too few to judge: ${few.map(g => esc(g.name)).join(', ')}` : `${G.length} groups`}</td></tr></tbody></table>
+      <div class="two" style="margin-top:24px"><div><h3>Predicted against what happened</h3><svg viewBox="0 0 360 300" style="width:100%;max-width:440px" role="img" aria-label="Predicted risk against how often it happened, in ${c.curve.length} steps">${tick.map(t => `<line x1="46" x2="346" y1="${y(t)}" y2="${y(t)}" stroke="var(--line)"/><text x="40" y="${y(t) + 4}" text-anchor="end">${f0(100 * t)}%</text><text x="${x(t)}" y="280" text-anchor="${t ? 'end' : 'start'}">${f0(100 * t)}%</text>`).join('')}<line x1="${x(0)}" y1="${y(0)}" x2="${x(X)}" y2="${y(X)}" stroke="var(--mute)" stroke-dasharray="5 4"/>${c.curve.map(b => `${Number.isFinite(b.ci[0]) ? `<line x1="${x(b.risk)}" x2="${x(b.risk)}" y1="${y(b.ci[0])}" y2="${y(b.ci[1])}" stroke="var(--act)" stroke-width="2"/>` : ''}<circle cx="${x(b.risk)}" cy="${y(b.seen)}" r="5" fill="var(--act)"/>`).join('')}<text x="196" y="297" text-anchor="middle">Predicted risk</text></svg><p class="small mute">Each dot is about a tenth of the rows. Dots below the dashed line: the risk was too high.</p></div>
+      <div>${G.length ? `<h3>By group</h3><table class="res"><thead><tr><th>Group</th><th>People</th><th>Observed / expected</th><th>Verdict</th></tr></thead><tbody>${G.map(g => `<tr><td>${esc(g.name)}</td><td>${g.people}</td><td>${g.oe ? iv(g.oe) : '–'}</td><td class="small">${W.right[g.right]}</td></tr>`).join('')}</tbody></table>` : ''}
+      <h3>At other cut-offs</h3><table class="res"><thead><tr><th>Act at</th><th>Rows flagged</th><th>Outcomes caught</th><th>Net gain per 1,000</th></tr></thead><tbody>${c.benefit.map(b => `<tr><td>${f0(100 * b.t)}%</td><td>${f0(100 * b.flagged)}%</td><td>${f0(100 * b.caught)}%</td><td>${(1000 * b.gain).toFixed(0)}</td></tr>`).join('')}</tbody></table></div></div>
+      <p class="note">This does not show whether these people were new to the model, or whether patients do better with it.</p>`;
+    $('audsave').hidden = false;
+  }
+  $('audfile').addEventListener('change', async e => { const f = e.target.files[0]; e.target.value = ''; if (!f) return; const b = await f.arrayBuffer(), h = new Uint8Array(b); if (h[0] === 80 && h[1] === 75) { auJob++; $('audout').innerHTML = ''; $('audcols').hidden = $('audsave').hidden = true; $('audst').textContent = `Not checked: ${f.name} is an Excel or zip file. Save it as CSV first.`; return; } auOpen(GS.decode(b), f.name, false); });
+  $('auddemo').addEventListener('click', () => auOpen(AU.demo(), 'Synthetic demo, invented people and an invented model', true));
+  $('audex').addEventListener('click', () => save('example-model-check-synthetic.csv', 'text/csv', AU.demo()));
+  $('audcols').addEventListener('change', auRun);
+  $('audsave').addEventListener('click', () => save(`model-check${au.demo ? '-synthetic' : ''}-${au.info.date}.md`, 'text/markdown', AU.report(au.c, au.G, au.info)));
 
   let job = 0; // the latest choice wins: a slow file that finishes after a newer choice is dropped
   function openRecord(d, name, back) { rs = d; dec = {}; M = null; label = name + lost(d); $('src').textContent = label; $('back').hidden = !back; }
@@ -789,7 +859,7 @@ table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}th,t
   function setUnit(u) {
     if ((u === 'mmol') !== mmol) { const keep = ['qnow', 'qprev'].map(id => [id, typed(id)]); mmol = !mmol; for (const [id, v] of keep) if (isFinite(v)) $(id).value = gs(v); }
     $('unit').value = $('qunit').value = u; for (const x of document.querySelectorAll('[data-g]')) x.textContent = gs(+x.dataset.g); for (const x of document.querySelectorAll('.un')) x.textContent = un();
-    if (M) render(); if (P.length) drawList(); quick();
+    if (M) render(); if (P.length) drawList(); quick(); drawTrials();
   }
   for (const id of ['unit', 'qunit']) $(id).addEventListener('change', e => setUnit(e.target.value));
   function setStrict(v) { strict = v; $('ptfor').value = $('listfor').value = +v; if (M) render(); if (P.length) drawList(); }

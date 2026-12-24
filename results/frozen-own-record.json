@@ -1,0 +1,20 @@
+{
+ "status": "frozen 24 December 2026 for docs/OWN_RECORD_CONFIRMATION.md; exploratory until that test is run; not used in the app",
+ "features": "two-number log-odds; h = ln((O + k) / (E + k)), O = earlier decision points followed by a low, E = those the two-number risk expected",
+ "twoNumber": {
+  "intercept": 2.387507915496826,
+  "coef": [
+   -9.438979148864746,
+   0.789357602596283,
+   -0.5626437067985535,
+   -0.07426530122756958
+  ]
+ },
+ "k": 10,
+ "a": 0.005644016768198569,
+ "b": 1.0008647627448048,
+ "c": 1.2522754461404724,
+ "needs": "7 days since the first reading and 288 earlier decision points",
+ "madeBy": "scripts/own.py",
+ "trainedOn": "13 Stage 1 type 1 cohorts, 1,710 people"
+}

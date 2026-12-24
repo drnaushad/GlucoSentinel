@@ -85,3 +85,10 @@ PubMed records retrieved 2026-12-23 via the PubMed MCP.
 - Diab 2026: leave-one-cohort-out over 5 type 1 cohorts, 412 people, glucose forecasts with intervals (abstract read only, doi:10.1016/j.diabres.2026.113672). Closest design to our main study.
 - Fang 2026: trained on one study, tested on 6 other datasets and 36 people prospectively; no calibration in the main text (doi:10.1016/j.isci.2026.115294).
 - Shao 2024: one outside dataset of 427 people; specificity only (doi:10.2196/56909).
+
+## Check a model (`app/audit.js`)
+- Net benefit (decision curve): Vickers & Elkin 2006, [10.1177/0272989X06295361](https://doi.org/10.1177/0272989X06295361).
+- At least 100 events and 100 non-events for an external test: Collins et al. 2016, [10.1002/sim.6787](https://doi.org/10.1002/sim.6787).
+- Report item numbers: TRIPOD+AI, Collins et al. 2024, [10.1136/bmj-2023-078378](https://doi.org/10.1136/bmj-2023-078378).
+- Observed/expected limits 0.80–1.25: our own analysis plan, a design choice. Refusal below 20 people or 10 events: a design choice.
+- Trials of AI tools (`app/trials.js`): read in PubMed; each row links its DOI in the app.

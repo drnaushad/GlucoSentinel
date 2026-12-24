@@ -160,6 +160,39 @@ What this led to in the app:
 - **Would they hold in the next clinic?** (My clinic) Each clinic saves its totals only, never readings. Three or more files give the average and the range to expect in a new clinic. Clinics with fewer than 20 long records are refused.
 - **Does it work for everyone?** (Quick check) Observed against expected lows by age, sex and ethnicity (`scripts/equity.py`, exploratory). Groups ran from 0.88 to 1.08. Only 22 of 1,710 people were Asian.
 
+### AI tools tested in patients, and a check for any model
+- **AI tested in patients** (Evidence view): the 11 randomised trials in the map, read one by one, with the comparison, main result and limits. On their main result 5 did better than the comparison, 3 were no worse than clinicians or coaches, 3 do not settle it. None had loss of sight, amputation, heart disease or death as its main result. One AI reader; not a complete list. Data: `app/trials.js`.
+- **All four checks** (other people, calibration, benefit, groups) were done by 2 of the 234 studies read in full.
+- **Check a model** (Evidence view, `app/audit.js`): any CSV with a person, a predicted risk and what happened. It gives observed/expected, calibration slope, AUROC, net benefit and results by group, with intervals that resample whole people, and a report with TRIPOD+AI item numbers. Read in the browser, never uploaded. Estimates agree with scikit-learn. It cannot tell whether the people were new to the model.
+
+### Can a clinic correct the risk figure itself? Not reliably (exploratory)
+Rules written before the run: [docs/CORRECTION_PLAN.md](docs/CORRECTION_PLAN.md). In each confirmation cohort the risk was shifted using the first 14 days of half of the people (8 to 14) and tested on later days of the others, 500 times.
+
+| Cohort | Observed/expected before | After (middle value) | Halves within 0.80–1.25 after |
+|---|---|---|---|
+| AZT1D | 0.61 | 0.98 | 77% |
+| T1D-UOM | 0.68 | 1.18 | 48% |
+| BrisT1D | 0.67 | 0.87 | 66% |
+| Meal Time | 0.76 | 1.13 | 76% |
+
+The rule asked for 80% in three of four cohorts; none reached it (48% to 77%). The app therefore offers no correction. `python3 -I scripts/correct.py data/confirm results/correction.json`
+
+### A risk that learns from the person's own past (exploratory, promising, not proven)
+Two people with the same two readings do not have the same risk. The *own-record* model adds one input: how often this person's earlier points were followed by a low, against how often the two-number
+risk expected it. Its four constants are learned from other people in other cohorts. Rules written before the run: [docs/OWN_RECORD_PLAN.md](docs/OWN_RECORD_PLAN.md); results: `results/own-record.json`.
+
+| After 7 days of record | Two numbers | Plus own record |
+|---|---|---|
+| Observed/expected in a new cohort, 11 Stage 1 cohorts, 95% prediction interval | 0.70–1.39 | 0.87–1.12 |
+| Observed/expected, AZT1D · T1D-UOM · BrisT1D · Meal Time | 0.60 · 0.67 · 0.68 · 0.74 | 0.87 · 1.00 · 0.89 · 1.02 |
+| Lows caught at the false alerts of an 80 mg/dL alarm, change in points, 11 cohorts | | +0.1 (−0.8 to 1.1) |
+| The same, four confirmation cohorts | | +1.4 (−3.3 to 6.2) |
+| Type 2 diabetes (Shanghai), observed/expected | 0.24 | 0.59, still wrong |
+
+**Two of the three pre-set conditions held; the third did not** (lower limit above −1 point in both sets; the four cohorts were too small), so the app does not use it. Control, added afterwards: with another
+patient's past the clinic average is repaired about as well, but individual risks get worse (`results/own-record-control.json`). All these cohorts had been opened before. A registered test in unopened cohorts is
+drafted in [docs/OWN_RECORD_CONFIRMATION.md](docs/OWN_RECORD_CONFIRMATION.md). Scripts: `scripts/own.py`, `scripts/own_control.py`.
+
 ## Clinic brief: which patterns are real enough to raise
 Lows and highs in each 6-hour part of the day, each with a status. **Confirmed**: ≥3 days and ≥90% probability of happening on
 ≥1 day in 5. **Review**: seen, not established. **Insufficient**: <5 assessable days, never reported as "no pattern". Below 14 days or 70%
