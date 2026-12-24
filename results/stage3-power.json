@@ -1,0 +1,29 @@
+{
+ "note": "share of all sets of 4 opened cohorts that would pass; most of these cohorts trained the model, so this is optimistic",
+ "all15": {
+  "sets": 1365,
+  "average": 0.999,
+  "people": 1.0,
+  "lows": 0.749,
+  "lowsAtTwoPoints": 0.503,
+  "all": 0.749
+ },
+ "atLeast100People": {
+  "cohorts": [
+   "CITY",
+   "DLCP3",
+   "PEDAP",
+   "RBG",
+   "RT-CGM",
+   "SENCE",
+   "SHD",
+   "WISDM"
+  ],
+  "sets": 70,
+  "average": 1.0,
+  "people": 1.0,
+  "lows": 1.0,
+  "lowsAtTwoPoints": 0.643,
+  "all": 1.0
+ }
+}

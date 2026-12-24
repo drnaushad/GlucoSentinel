@@ -190,8 +190,8 @@ risk expected it. Its four constants are learned from other people in other coho
 | Type 2 diabetes (Shanghai), observed/expected | 0.24 | 0.59, still wrong |
 
 **Two of the three pre-set conditions held; the third did not** (lower limit above −1 point in both sets; the four cohorts were too small), so the app does not use it. Control, added afterwards: with another
-patient's past the clinic average is repaired about as well, but individual risks get worse (`results/own-record-control.json`). All these cohorts had been opened before. A registered test in unopened cohorts is
-drafted in [docs/OWN_RECORD_CONFIRMATION.md](docs/OWN_RECORD_CONFIRMATION.md). Scripts: `scripts/own.py`, `scripts/own_control.py`.
+patient's past the clinic average is repaired about as well, but individual risks get worse (`results/own-record-control.json`). All these cohorts had been opened before. The plan for a registered test in four
+unopened studies (about 1,390 people) is ready to register: [docs/OWN_RECORD_CONFIRMATION.md](docs/OWN_RECORD_CONFIRMATION.md), script `scripts/stage3.py`. Scripts: `scripts/own.py`, `scripts/own_control.py`.
 
 ## Clinic brief: which patterns are real enough to raise
 Lows and highs in each 6-hour part of the day, each with a status. **Confirmed**: ≥3 days and ≥90% probability of happening on

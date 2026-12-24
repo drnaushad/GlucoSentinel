@@ -47,3 +47,9 @@ test('the own-record model is reported with the condition it failed, and is not 
   for (const s of ['set1', 'set2']) { const g = J[s].pooled.gain.meta; assert.ok(md.includes(`+${p(g.est)} (${p(g.ci[0])} to ${p(g.ci[1])})`)); }
   const F = JSON.parse(f('results/frozen-own-record.json')); assert.ok(f('docs/OWN_RECORD_CONFIRMATION.md').includes(sha('results/frozen-own-record.json'))); assert.deepEqual([F.k, F.a, F.b, F.c], [J.model.k, J.model.a, J.model.b, J.model.c]);
 });
+test('Stage 3 plan names the exact models and script, and has not been run', () => {
+  const sha = p => require('crypto').createHash('sha256').update(fs.readFileSync(path.join(__dirname, '..', p))).digest('hex'), plan = f('docs/OWN_RECORD_CONFIRMATION.md');
+  for (const p of ['results/frozen-own-record.json', 'results/frozen-own-record-outside.json', 'scripts/own.py']) assert.ok(plan.includes(sha(p)), p); assert.ok(f('docs/STAGE3_HASHES.md').includes(sha('scripts/stage3.py')));
+  const P = JSON.parse(f('results/stage3-power.json')); assert.ok(plan.includes(`test 3 in ${Math.round(100 * P.all15.lows)}%, all three in ${Math.round(100 * P.all15.all)}%`)); assert.equal(P.atLeast100People.all, 1);
+  assert.ok(!fs.existsSync(path.join(__dirname, '../results/stage3.json')) || /osf\.io/.test(f('results/stage3.json')));
+});

@@ -1,0 +1,24 @@
+{
+ "status": "frozen before registration; second model for people who may have joined several Jaeb trials",
+ "trainedOn": [
+  "D1NAMO",
+  "DDATSHR",
+  "HUPA-UCM",
+  "ShanghaiT1D",
+  "T1GDUJA"
+ ],
+ "people": 64,
+ "twoNumber": {
+  "intercept": 3.384563350742717,
+  "coef": [
+   -12.90906789861274,
+   1.1430286668406133,
+   -1.3950484096651077,
+   0.3989765268944289
+  ]
+ },
+ "k": 10,
+ "a": -0.029007267926815974,
+ "b": 0.9968991556894352,
+ "c": 1.4457713857728995
+}
