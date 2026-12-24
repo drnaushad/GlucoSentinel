@@ -4,7 +4,7 @@ Written 24 December 2026, after registration (osf.io/96wap) and before any of th
 tests, limits, models and data are unchanged. This update fills in details the plan left open and fixes the analysis script.
 
 ## Script
-scripts/confirm.py, SHA-256 466c7dabcb46c54dd6445f1f3c6c883eb608989f6fbae820d54a7c204b9e3914.
+scripts/confirm.py, SHA-256 2678f9ac918df13f856200f8e85e4b84efd44c1d059af62ec23af4e172bbbf05.
 It uses the registered transport.py, robust.py and frozen models unedited. It was tested on Stage 1 data only: Stage 1 people written in the four
 new file layouts gave the same data as in Stage 1, and 33 published Stage 1 estimates with their intervals were reproduced exactly.
 

@@ -9,7 +9,8 @@
   python3 -I scripts/confirm.py run      <dir> results/confirmation.json   once; refuses if the file exists
 
 All definitions, models and statistics come from transport.py and robust.py, which are registered and not edited."""
-import sys, os, re, json, glob, hashlib, zipfile, subprocess, urllib.request
+import sys, os, re, json, glob, hashlib, zipfile, subprocess, urllib.request, site
+if site.getusersitepackages() not in sys.path: sys.path.insert(next((n for n, p in enumerate(sys.path) if p.endswith('site-packages')), len(sys.path)), site.getusersitepackages())  # -I hides this user's packages; same order as without it
 import numpy as np
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); sys.path.insert(0, os.path.join(HERE, 'scripts'))
 import transport as T, robust as R
