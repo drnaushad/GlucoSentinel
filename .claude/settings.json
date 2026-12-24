@@ -12,5 +12,19 @@
       "mcp__notebooklm-mcp__notebook_get",
       "mcp__notebooklm-mcp__source_get_content"
     ]
+  },
+  "extraKnownMarketplaces": {
+    "healthcare": {
+      "source": {
+        "source": "github",
+        "repo": "anthropics/healthcare"
+      }
+    },
+    "life-sciences": {
+      "source": {
+        "source": "github",
+        "repo": "anthropics/life-sciences"
+      }
+    }
   }
 }

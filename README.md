@@ -53,7 +53,7 @@ Same data as the main study, so this is a check of the app, not a new validation
 
 ## Run
 ```bash
-node --test                              # 79 tests
+node --test                              # 86 tests
 node scripts/evaluate.js                 # synthetic 28-day evaluation (JSON)
 node scripts/evaluate.js my_cgm.csv --horizon 30 --alpha 0.1 --model ensemble --mondrian
 node scripts/evaluate.js --compare                 # all models, same split
@@ -104,8 +104,23 @@ value was opened: [docs/ANALYSIS_PLAN.md](docs/ANALYSIS_PLAN.md). Results: `resu
 | Type 1 → type 2 | Fails: observed/expected 0.38 |
 | Repair: how much local data? | 20 patients × 14 days brought ≥90% of draws within limits in 6 of 7 cohorts; in the closed-loop trial DCLP3 the figure was 84–88%. All 7 were already within limits before repair, and small samples (5 patients × 3 days) made them worse |
 
-Found afterwards, so **still to be confirmed** in four unopened cohorts. The plan is public: [osf.io/96wap](https://osf.io/96wap), [doi:10.17605/OSF.IO/96WAP](https://doi.org/10.17605/OSF.IO/96WAP)
-([docs/CONFIRMATION_PLAN.md](docs/CONFIRMATION_PLAN.md); details fixed before opening the data: [docs/CONFIRMATION_UPDATE.md](docs/CONFIRMATION_UPDATE.md); script `scripts/confirm.py`):
+### Registered confirmation in four new cohorts (24 December 2026, run once)
+90 people, 1,790 lows (AZT1D, T1D-UOM, BrisT1D, Meal Time). Models frozen beforehand. `results/confirmation.json`
+
+| Registered test | Result (95% CI) | Verdict |
+|---|---|---|
+| 1. One-line rule against an 80 mg/dL alarm | +13.6 points of lows caught (10.4–16.7), but false alerts +0.06 per 24 h (−0.05 to 0.17); the rule required no increase | **Not shown** |
+| 2. Two numbers against 80 mg/dL, equal false alerts | +14.8 points (12.1–17.6) | **Confirmed** |
+| 3a. Planned network no more than 5 points better than two numbers | +1.0 (−3.1 to 5.1); the limit was missed by 0.1 point in one of the two poolings | **Not shown** (98% chance of passing was expected) |
+| 3b. Larger network no more than 5 points better | +4.4 (2.4–6.5) | **Not shown**: the larger network is better |
+| 4. Are the risks right? (descriptive) | Observed/expected 0.62, 0.65, 0.70, 0.73 | **No**: too high in all four, none within 0.80–1.25 |
+
+Also: +12 points over an alarm at 75 mg/dL, +9 at 85, +7 at 90, +2 at 100; +20 for lows below 54 mg/dL; no clear gain at night or in notice of 30 min or more.
+The models were not changed after these results. Why the risks ran high is not known.
+
+### What Stage 1 found afterwards
+These led to the registered tests above. The plan is public: [osf.io/96wap](https://osf.io/96wap), [doi:10.17605/OSF.IO/96WAP](https://doi.org/10.17605/OSF.IO/96WAP)
+([docs/CONFIRMATION_PLAN.md](docs/CONFIRMATION_PLAN.md); details fixed before opening the data, and one logged reading fix: [docs/CONFIRMATION_UPDATE.md](docs/CONFIRMATION_UPDATE.md); script `scripts/confirm.py`):
 - Two numbers (glucose now, change over 15 min) do as well as the planned network: network minus two-number −0.5 points (−1.4 to 0.4).
 - One line of arithmetic, *now minus the last 15-min fall is below 70*, caught 79% of lows with 0.76 false alerts per 24 h; the 80 mg/dL alarm caught 70% with 0.92.
 - **The gain depends on the alarm** (two-number model, equal false alerts): +22 points over an alarm at 75 mg/dL, +16 at 80, +10 at 85, +5 at 90, +2 at 100, +7 over a straight-line alarm.
@@ -124,6 +139,26 @@ python3 -P scripts/robust.py fit data/diadata/work && python3 -P scripts/robust.
 python3 -P scripts/transport.py freeze data/diadata/work results/frozen-models.json
 python3 -P scripts/robust.py freeze data/diadata/work results/frozen-larger-gru.npz   # already frozen; refuses to overwrite
 ```
+
+## What 594 published AI studies check, and what they leave out
+`scripts/landscape.py` searched about 70 leading journals in Europe PMC (24 December 2026): 1,098 papers found, 594 kept, 506 of them original studies, 234 read in full.
+The Evidence view has the map, a searchable list with DOI links and six questions to ask of any AI tool. Data: `results/landscape.json`.
+
+| Reported in the study | Count |
+|---|---|
+| Tested on people from other places | 80 of 234 (34%) |
+| Predicted risk checked against what happened, in studies predicting diabetes or its complications | 26 of 96 (27%) |
+| Benefit weighed against harm or cost | 25 of 234 (11%) |
+| Accuracy by sex, age or ethnicity | 13 of 234 (6%) |
+| False alarms per day or week, in CGM forecasting studies (30 of 34 read only as abstracts) | 1 of 34 |
+| People randomised to the AI tool or not, with results | 11 of 506 (2%) |
+
+Exploratory. One AI reader coded the papers with word rules; every full-text "yes" for the first four rows was then read by eye. No second reader. Some misses remain, so true shares may be a little higher.
+Journals were chosen by name, not by impact factor. This app has not been tested in a randomised trial either.
+
+What this led to in the app:
+- **Would they hold in the next clinic?** (My clinic) Each clinic saves its totals only, never readings. Three or more files give the average and the range to expect in a new clinic. Clinics with fewer than 20 long records are refused.
+- **Does it work for everyone?** (Quick check) Observed against expected lows by age, sex and ethnicity (`scripts/equity.py`, exploratory). Groups ran from 0.88 to 1.08. Only 22 of 1,710 people were Asian.
 
 ## Clinic brief: which patterns are real enough to raise
 Lows and highs in each 6-hour part of the day, each with a status. **Confirmed**: ≥3 days and ≥90% probability of happening on
@@ -255,6 +290,8 @@ https://claude.ai/artifact/C5kyMjDBAbNEc2inqmgy5r
 - `.claude/skills/` — `cgm-metrics`, `evidence-scan`, `clinical-safety-review`.
 - `plugins/glucosentinel/` — shareable plugin: the three skills, agent `clinical-evidence-reviewer`,
   commands `/validate-model`, `/evidence`. Install: `/plugin marketplace add ./` then `/plugin install glucosentinel@limho`.
+- From Anthropic's `anthropics/skills` (commit 719bc4d, Apache 2.0, unmodified): `frontend-design` and `webapp-testing`. The second needs `pip install playwright`.
+- `anthropics/healthcare` and `anthropics/life-sciences` are registered as plugin sources but nothing from them is switched on. To add one: `/plugin install healthcare@healthcare` (FHIR, coding, trial protocols; it also connects outside servers, so read its page first).
 
 ## Synthetic benchmark (seed 11, 28 days, 30-min horizon, 90% interval)
 | Model | MAE | RMSE | Coverage | Adaptive coverage |
@@ -271,7 +308,7 @@ few events. Real data: the main study and the Shanghai validation above. See `do
 Gaps from `artificial-intelligence-in-diabetes_f8662e.pdf` and 2025–26 literature (sources in `docs/EVIDENCE.md`).
 | Gap | What GlucoSentinel does | Still open |
 |---|---|---|
-| Prediction models rarely validated externally or prospectively | 11 type 1 cohorts, each predicted by models trained on the others (1,702 people); Shanghai T1DM/T2DM (122 records); no-change baseline always shown | Confirmation in four unopened cohorts; a prospective study; OhioT1DM (DUA) |
+| Prediction models rarely validated externally or prospectively | 11 type 1 cohorts, each predicted by models trained on the others (1,702 people); Shanghai T1DM/T2DM (122 records); registered confirmation in four new cohorts (90 people); no-change baseline always shown | Risks were too high in the four confirmation cohorts; a prospective study; OhioT1DM (DUA) |
 | Black-box deep learning, low clinician trust | Ridge baseline next to the network; occlusion attributions; physiological rate cap | Clinician usability study |
 | Point forecasts with no uncertainty | Split-conformal intervals, coverage reported | — |
 | Average coverage hides failure in the hypo range (equity across glucose levels) | Per-band (Mondrian) calibration; coverage by band and night/day | Demographic subgroups need real cohorts |

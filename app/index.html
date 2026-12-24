@@ -83,7 +83,8 @@ input[type=text]:focus-visible{outline:3px solid var(--low);outline-offset:2px}
 .fr .t{position:relative;height:22px}.fr .t i{position:absolute;top:10px;height:2px;background:var(--ink)}.fr .t b{position:absolute;top:5px;width:12px;height:12px;margin-left:-6px;border:2px solid var(--ink);background:var(--bg)}.fr.on .t b{background:var(--ink)}
 .fr .t::before{content:'';position:absolute;left:var(--z);top:-5px;bottom:-5px;border-left:1px dashed var(--mute)}.fr.sum{border-top:3px solid var(--ink);padding-top:6px;margin-top:6px;font-weight:700}.fr.sum .t i{height:12px;top:5px}.fr.sum .t b{display:none}.fr.ax{min-height:0}.fr.ax .t{height:auto;display:flex;justify-content:space-between}.fr.ax .t::before{display:none}
 @media(max-width:640px){.fr{grid-template-columns:minmax(0,1fr) auto;gap:0 10px;padding:4px 0}.fr .t{grid-column:1/-1;grid-row:2}.fr.ax .t{grid-row:auto}}
-#gap td,#gap th{text-align:center;padding:4px}#gap td:first-child,#gap th:first-child{text-align:left}#gap button{width:100%;justify-content:center;border:0;background:color-mix(in srgb,var(--ok) var(--a),var(--soft))}#gap button.z{background:none;border:2px dashed var(--low)}
+#gap td,#gap th,#lsmap td,#lsmap th{text-align:center;padding:4px}#gap td:first-child,#gap th:first-child,#lsmap td:first-child,#lsmap th:first-child{text-align:left}#gap button,#lsmap button{width:100%;justify-content:center;border:0;background:color-mix(in srgb,var(--ok) var(--a),var(--soft))}#gap button.z{background:none;border:2px dashed var(--low)}
+#lsmap button[aria-pressed=true]{outline:3px solid var(--ink);outline-offset:-3px}#lsmap{min-width:560px}#lslist{list-style:none;padding:0;margin:0}#lslist li{padding:10px 0;border-top:1px solid var(--line)}#lslist p{margin:2px 0}#ask th:first-child{width:46%}
 @media print{.np,nav,footer details,#v-patient>*:not(#brief),#v-check>*:not(#card){display:none!important}#card .pocket,#list .mini i{print-color-adjust:exact;-webkit-print-color-adjust:exact}#list button{display:none}#list li{break-inside:avoid;padding:7px 0;grid-template-columns:34px minmax(0,1fr) minmax(0,1.7fr) minmax(0,1.2fr)}#list .why,#list .mini{grid-column:auto}:root{color-scheme:light}section{border:0}}
 svg text{fill:var(--mute);font:12px Archivo,system-ui,sans-serif}
 @media(prefers-reduced-motion:no-preference){.alert{transition:border-color .3s}}
@@ -149,7 +150,7 @@ svg text{fill:var(--mute);font:12px Archivo,system-ui,sans-serif}
     <p id="warnline"></p>
     <h3>Two alarms on this record</h3>
     <div class="scroll"><table><thead><tr><th>Alarm</th><th>Lows caught at least 15 min ahead</th><th>False alerts per 24 h</th></tr></thead><tbody id="warnrows"></tbody></table></div>
-    <p class="small np"><a href="#check">See the risk table behind this figure</a></p>
+    <p class="small"><b>The risk figure tends to run high.</b> In four newer data sets, lows came 0.62 to 0.73 times as often as it said. <span class="np"><a href="#check">See the risk table and the test results</a></span></p>
   </section>
 
   <section>
@@ -246,6 +247,12 @@ svg text{fill:var(--mute);font:12px Archivo,system-ui,sans-serif}
     <p class="small">Uses the same files. Compares the lows that happened with the lows the risk figures expected, in type 1 diabetes. It needs at least 20 patients with about 14 days each.</p>
     <div id="clinicout"></div>
   </section>
+  <section class="np">
+    <h2 id="manytitle">Would they hold in the next clinic?</h2>
+    <p class="small">Clinics can answer this together without sharing patients. Each one saves a summary of totals: how many patients, days and lows, and how many lows were expected. It holds no patient names, dates of readings or glucose values. Combine three or more here.</p>
+    <div class="bar"><input id="sumname" type="text" placeholder="Name of this clinic" aria-label="Name of this clinic" autocomplete="off"><button id="sumsave" type="button">Save summary</button><label class="file" for="sumfiles">Combine summaries<input type="file" id="sumfiles" accept=".json" multiple></label><span id="sumst" class="small" role="status"></span></div>
+    <div id="manyout"></div>
+  </section>
 </div>
 
 <div id="v-check" hidden>
@@ -259,12 +266,26 @@ svg text{fill:var(--mute);font:12px Archivo,system-ui,sans-serif}
     </form>
     <div id="qout" class="alert" aria-live="polite"><span class="small mute" id="qlab"></span><span class="big" id="qbig"></span><b id="qsay"></b><span class="small" id="qwhy"></span></div>
     <p class="small mute" id="qsrc"></p>
+    <p class="small"><b>This figure tends to run high.</b> In four newer data sets (90 people), lows came 0.62 to 0.73 times as often as it said. Use it as a prompt to check, not as an exact chance.</p>
   </section>
   <section class="np">
     <h2>How often a low followed</h2>
     <div class="scroll"><table id="warngrid"></table></div>
     <p class="small mute">Share of 15-minute checks followed by a reading below {70} {u} within 30 minutes, in 1,702 people with type 1 diabetes. Columns show the change over the last 15 minutes. The outlined cell matches the two readings above; it averages its whole band, so it can differ from the figure in the box. The box turns red at a risk of 10% or more, or when the same change again would end below {70}.</p>
-    <details class="np"><summary>How well this works, and where it does not</summary>
+    <details class="np" id="stage2" open><summary>Tested on four new data sets: what held and what did not</summary>
+      <p class="small">The tests and their limits were <a href="https://osf.io/96wap" target="_blank" rel="noopener">registered publicly</a> before the data were opened, and the analysis was run once. 90 people with type 1 diabetes, 1,790 lows. Averages with 95% confidence intervals, compared with an alarm at {80} {u}, which caught 65% of lows with 1.1 false alerts per 24 h.</p>
+      <div class="scroll"><table><thead><tr><th>Question</th><th>Result</th><th>Verdict</th></tr></thead><tbody>
+        <tr><td>Does the two-number risk catch more lows at the same number of false alerts?</td><td>15 points more (12 to 18)</td><td><b class="pass">Confirmed</b></td></tr>
+        <tr><td>Does the falling-glucose rule catch more lows without more false alerts?</td><td>14 points more lows (10 to 17), but false alerts were not lower: +0.06 per 24 h (−0.05 to 0.17)</td><td><b>Not shown</b></td></tr>
+        <tr><td>Is the planned neural network no more than 5 points better than two numbers?</td><td>1 point better (−3.1 to 5.1)</td><td><b>Not shown</b></td></tr>
+        <tr><td>Is the larger neural network no more than 5 points better?</td><td>4 points better (2.4 to 6.5)</td><td><b>Not shown</b>: the larger network is better</td></tr>
+        <tr><td>Are the risk figures right?</td><td>Lows came 0.62, 0.65, 0.70 and 0.73 times as often as expected</td><td><b class="fail">No: too high in all four</b></td></tr></tbody></table></div>
+      <ul class="small"><li><b>The gain depends on the alarm setting here too:</b> 12 points over an alarm at {75}, 9 over {85}, 7 over {90} and 2 over {100}.</li>
+        <li><b>Deep lows:</b> of lows that went below {54}, the two-number risk caught 20 points more than the {80} alarm (16 to 25).</li>
+        <li><b>No clear gain</b> at night, or in lows flagged 30 minutes ahead or more.</li>
+        <li>Nobody has tested whether patients do better with this warning.</li></ul>
+    </details>
+    <details class="np"><summary>How it did in the first 11 cohorts</summary>
       <p class="small">Each of 11 cohorts was predicted by models trained only on the others (1,702 people, 47,658 patient-days, 34,401 lows; DiaData, CC BY-NC 4.0). Averages with 95% confidence intervals.</p>
       <div class="scroll"><table><thead><tr><th>Alarm</th><th>Lows caught</th><th>False alerts per 24 h</th></tr></thead><tbody>
         <tr><td>Glucose below {80} now</td><td>70% (63–77)</td><td>0.92 (0.80–1.03)</td></tr>
@@ -272,13 +293,18 @@ svg text{fill:var(--mute);font:12px Archivo,system-ui,sans-serif}
         <tr><td>Two-number risk, at the false alerts of the {80} alarm</td><td>86%</td><td>same as the {80} alarm</td></tr>
         <tr><td>Neural network, at the false alerts of the {80} alarm</td><td>86%</td><td>same as the {80} alarm</td></tr>
         <tr><td>Larger neural network on 5-minute readings</td><td>90%</td><td>same as the {80} alarm</td></tr></tbody></table></div>
-      <ul class="small"><li><b>Found after looking at the data.</b> The planned test compared other models; the two-number version came later and still has to be confirmed on data nobody has opened.</li>
+      <ul class="small"><li><b>Found after looking at the data.</b> The planned test compared other models; the two-number version came later, so it was tested again on four new data sets (above).</li>
         <li><b>Type 2 diabetes:</b> the risk figures were about 3 times too high in 97 Shanghai patients. Do not read them for type 2.</li>
         <li><b>The gain depends on the alarm setting:</b> at equal false alerts, the two-number risk caught 22 points more lows than an alarm at {75}, 16 more than one at {80}, 5 more than one at {90} and 2 more than one at {100}.</li>
         <li><b>A larger neural network does slightly better:</b> with 5-minute readings it caught 3 points more lows than the two-number risk (1 to 5).</li>
         <li><b>Night:</b> between midnight and 6 am the falling-glucose alarm caught no more lows than the {80} alarm at the same number of false alerts.</li>
         <li><b>Notice is short:</b> only about 40% of lows were flagged 30 minutes ahead or more.</li>
-        <li><b>A new clinic can differ:</b> observed lows may be 0.73 to 1.38 times the expected number. Treatment matters: in the closed-loop trial this ratio fell from 0.97 in week 1 to 0.74 in week 6.</li></ul>
+        <li><b>A new clinic can differ:</b> from these cohorts we expected 0.73 to 1.38 times the predicted number of lows. The four new data sets came out at or below the bottom of that range. Treatment matters: in the closed-loop trial this ratio fell from 0.97 in week 1 to 0.74 in week 6.</li></ul>
+    </details>
+    <details class="np" id="equity"><summary>Does it work for everyone?</summary>
+      <p class="small">The two-number risk in people it was not trained on, type 1 diabetes. 1.00 means that lows came as often as expected. Above 1 is the unsafe side: more lows than expected. Lows caught and false alerts are for a warning at a risk of 10% or more.</p>
+      <div class="scroll"><table><thead><tr><th>Group</th><th>People</th><th>Observed / expected (95%)</th><th>Lows caught</th><th>False alerts per 24 h</th></tr></thead><tbody><tr><td>Age under 14</td><td>380</td><td>0.99 (0.95–1.02)</td><td>95%</td><td>2.0</td></tr><tr><td>Age 14–24</td><td>395</td><td>0.95 (0.91–0.99)</td><td>97%</td><td>1.5</td></tr><tr><td>Age 25–59</td><td>453</td><td>0.88 (0.85–0.91)</td><td>97%</td><td>1.8</td></tr><tr><td>Age 60 and over</td><td>473</td><td>1.01 (0.97–1.05)</td><td>97%</td><td>1.6</td></tr><tr><td>Female</td><td>867</td><td>0.96 (0.93–0.98)</td><td>97%</td><td>1.7</td></tr><tr><td>Male</td><td>834</td><td>0.95 (0.92–0.97)</td><td>96%</td><td>1.7</td></tr><tr><td>Asian</td><td>22</td><td>0.93 (0.83–1.02)</td><td>98%</td><td>1.4</td></tr><tr><td>Black</td><td>68</td><td>1.08 (0.99–1.18)</td><td>97%</td><td>1.7</td></tr><tr><td>Hispanic</td><td>117</td><td>1.04 (0.97–1.10)</td><td>97%</td><td>1.7</td></tr><tr><td>White, not Hispanic</td><td>1,394</td><td>0.94 (0.92–0.95)</td><td>96%</td><td>1.7</td></tr></tbody></table></div>
+      <ul class="small"><li><b>Every group stayed within the limits of 0.80 to 1.25.</b></li><li><b>Asian people were hardly tested:</b> only 22 of 1,710. Ethnicity is known for 1,601.</li><li>Not tested: pregnancy, kidney failure, hospital care, and people outside these trials and clinics. This check was added after the main results were known.</li></ul>
     </details>
   </section>
   <section id="card">
@@ -286,7 +312,7 @@ svg text{fill:var(--mute);font:12px Archivo,system-ui,sans-serif}
     <div class="pocket"><h3 class="vd">Is a low on its way?</h3>
       <ol><li>Read glucose now, and the value 15 minutes ago.</li><li>If it fell, take the same fall off again.</li><li>Below {70} {u}? Check with a fingerstick or your CGM.</li></ol>
       <p class="eg" id="qeg"></p>
-      <p class="small">Type 1 diabetes only. In past recordings this caught 79% of lows, with about 3 false alerts every 4 days, and it was no better than a plain {80} {u} alarm at night. Research version, still to be confirmed. It does not replace your CGM’s alarms.</p></div>
+      <p class="small">Type 1 diabetes only. In past recordings this caught about 8 in 10 lows, with 3 to 5 false alerts every 4 days. In a registered test it caught more lows than a plain {80} {u} alarm, but not with fewer false alerts, and it was no better at night. Research version. It does not replace your CGM’s alarms.</p></div>
     <div class="bar np"><button data-print="card" type="button">Print card</button></div>
   </section>
 </div>
@@ -330,6 +356,23 @@ svg text{fill:var(--mute);font:12px Archivo,system-ui,sans-serif}
       <p class="small">Only abstracts are read, so trials that report results without an interval, or only in the full text, are missed. Risk of bias is not assessed. This supports a systematic review; it does not replace one.</p>
     </details>
   </section>
+
+  <section id="landscape" class="np">
+    <h2>What AI studies in diabetes leave out</h2>
+    <p id="lslead"></p>
+    <div class="scroll"><table id="lsmap"></table></div>
+    <p class="mute small">Counts are studies whose full text could be read. Choose a number to list them.</p>
+    <div class="bar"><select id="lstask" aria-label="Topic"></select><select id="lsflag" aria-label="What the study reports"></select><input id="lsq" type="text" aria-label="Search title, journal or author" placeholder="Title, journal or author"></div>
+    <p class="small" id="lsn" role="status"></p>
+    <ul id="lslist"></ul>
+    <div class="bar"><button id="lsmore" type="button">Show more</button><button id="lscsv" type="button">Export this list</button></div>
+    <h3 class="vd" style="margin-top:24px">Six questions before you trust an AI tool</h3>
+    <div class="scroll"><table id="ask"></table></div>
+    <details><summary>How this was counted, and its limits</summary>
+      <p class="small" id="lshow"></p>
+      <p class="small">One AI reader coded the papers with word rules. In the full-text group, every “yes” in the table above was then read by eye, and likely misses were searched for. Some misses remain, so the true shares may be a little higher. No second person has checked the codes. Journals were chosen by name, so this describes leading journals, not all research. Papers read only as abstracts are left out of the shares, because abstracts rarely mention these checks.</p>
+    </details>
+  </section>
 </div>
 </main>
 
@@ -347,6 +390,7 @@ svg text{fill:var(--mute);font:12px Archivo,system-ui,sans-serif}
 <script src="evidence-library.js"></script>
 <script src="mining.js"></script>
 <script src="mining-library.js"></script>
+<script src="landscape.js"></script>
 <script>
 {
   document.querySelector('main').innerHTML = document.querySelector('main').innerHTML.replace(/\{(\d+)\}/g, '<span data-g="$1">$1</span>').replace(/\{u\}/g, '<span class="un">mg/dL</span>');
@@ -662,6 +706,39 @@ svg text{fill:var(--mute);font:12px Archivo,system-ui,sans-serif}
   $('mxcsv').addEventListener('click', () => save('mined-effects.csv', 'text/csv', MX.toCSV(X.rows)));
   $('mxjson').addEventListener('click', () => save('mined-effects.json', 'application/json', JSON.stringify({ exported: new Date().toISOString(), note: 'Research prototype. Abstract-level extraction; confirm against the full paper.', ...X, confirmed: MX.pool(X.rows, { confirmed: true }).map(({ rows, ...p }) => ({ ...p, pmids: rows.map(r => r.pmid) })) }, null, 1)));
   setQ(['cgm', 'hypo', 't1d']);
+  // ---- study map: what AI studies in diabetes report (app/landscape.js, generated)
+  const LS = window.LANDSCAPE, LT = { eye: 'Eye disease', complication: 'Heart, kidney, nerve and foot', onset: 'Finding or predicting diabetes', glucose: 'Glucose and lows', control: 'Insulin and self-care support', llm: 'Language models', other: 'Laboratory and methods' };
+  const LF = { external: ['e', 'Tested on other people or places'], calibration: ['c', 'Risk checked against what happened'], benefit: ['b', 'Benefit weighed against harm or cost'], subgroup: ['s', 'Accuracy by sex, age or ethnicity'] };
+  let lsShown = 15;
+  const lsRows = () => { const t = $('lstask').value, f = $('lsflag').value, q = $('lsq').value.trim().toLowerCase(); return LS.p.filter(r => (!t || r[6] === t) && (!f || (r[7].includes(f) && (!'ecbs'.includes(f) || r[7].includes('F')))) && (!q || `${r[2]} ${r[3]} ${r[4]} ${r[5]}`.toLowerCase().includes(q))); };
+  function drawLs() {
+    const R = lsRows(), tag = { T: 'randomised trial of the tool', R: 'review', e: 'tested elsewhere', c: 'risk checked', b: 'benefit weighed', s: 'accuracy by group', u: 'uncertainty shown', f: 'false alarms per day or week', o: 'code shared' };
+    $('lsn').textContent = `${R.length} paper${R.length === 1 ? '' : 's'}${R.length > lsShown ? `, newest ${lsShown} shown` : ''}`;
+    $('lslist').innerHTML = R.slice(0, lsShown).map(r => `<li><a href="https://doi.org/${esc(r[1])}" target="_blank" rel="noopener">${esc(r[2])}</a><p class="small mute">${esc(r[3])}, ${esc(r[4])}, ${r[5]}</p><p class="small">${[...r[7]].map(c => tag[c]).filter(Boolean).join(', ') || (r[7].includes('F') ? 'none of the checks found' : 'read as abstract only')}</p></li>`).join('');
+    $('lsmore').hidden = R.length <= lsShown;
+    document.querySelectorAll('#lsmap button').forEach(b => b.setAttribute('aria-pressed', b.dataset.t === $('lstask').value && b.dataset.f === $('lsflag').value));
+  }
+  if (LS) {
+    const s = LS.s, pc = (a, b) => `${Math.round(100 * a / b)}%`, T = Object.keys(LT).filter(k => s.task[k].fulltext >= 10);
+    $('lslead').innerHTML = `We went through ${s.papers} papers from leading journals, ${s.fulltext} studies of them in full. Of the ${s.studies} original studies, <b>${s.trials} randomised people to the AI tool or not</b> and reported results. Of ${s.risk.n} studies that predict diabetes or its complications and could be read in full, <b>${s.risk.calibration} checked whether the predicted risk matched what happened</b>.`;
+    $('lsmap').innerHTML = `<thead><tr><th>Topic</th>${Object.values(LF).map(f => `<th class="small">${f[1]}</th>`).join('')}</tr></thead><tbody>${T.map(k => `<tr><td>${LT[k]}<br><span class="small mute">${s.task[k].fulltext} read in full</span></td>${Object.entries(LF).map(([f, [c, l]]) => { const n = s.task[k][f], N = s.task[k].fulltext; return `<td><button type="button" data-t="${k}" data-f="${c}" style="--a:${Math.round(100 * n / N)}%" aria-label="${LT[k]}, ${l}: ${n} of ${N}">${n}</button></td>`; }).join('')}</tr>`).join('')}</tbody>`;
+    $('lstask').innerHTML = '<option value="">All topics</option>' + Object.entries(LT).map(([k, v]) => `<option value="${k}">${v}</option>`).join('');
+    $('lsflag').innerHTML = '<option value="">Any study</option><option value="T">Randomised trials of the tool</option>' + Object.values(LF).map(f => `<option value="${f[0]}">${f[1]}</option>`).join('') + '<option value="f">False alarms per day or week</option><option value="R">Reviews</option>';
+    $('ask').innerHTML = `<thead><tr><th>Ask</th><th>How often studies say</th><th>The low warning in this app</th></tr></thead><tbody>${[
+      ['Was it tested on people from other places?', `${s.full.external} of ${s.fulltext} (${pc(s.full.external, s.fulltext)})`, 'Yes. In 11 cohorts, each was predicted from the others. Then once more in four new data sets, with the tests registered in advance: the gain over a plain low alarm held.'],
+      ['When it says 10%, does it happen 10% of the time?', `${s.risk.calibration} of ${s.risk.n} risk studies (${pc(s.risk.calibration, s.risk.n)})`, '<b>Not reliably.</b> On average yes in the first 11 cohorts, but in four new data sets lows came only 0.62 to 0.73 times as often as it said. Check your own under My clinic.'],
+      ['How many false alarms will it give each day?', `${s.cgm.falsealarm} of ${s.cgm.n} glucose forecasts (abstracts, mostly)`, 'About 1.4 to 2.0 per 24 hours at a risk of 10%, in the first 11 cohorts.'],
+      ['Does it work equally well for every group?', `${s.full.subgroup} of ${s.fulltext} (${pc(s.full.subgroup, s.fulltext)})`, 'Checked by age, sex and ethnicity. Only 22 Asian people.'],
+      ['Is the benefit larger than the harm or cost?', `${s.full.benefit} of ${s.fulltext} (${pc(s.full.benefit, s.fulltext)})`, 'Compared with a plain threshold alarm at the same number of false alerts. Cost not studied.'],
+      ['Did patients do better in a randomised trial?', `${s.trials} of ${s.studies} (${pc(s.trials, s.studies)})`, '<b>No. Not tested in patients yet.</b>']].map(r => `<tr>${r.map(c => `<td>${c}</td>`).join('')}</tr>`).join('')}</tbody>`;
+    const d = s.dropped; $('lshow').textContent = `Europe PMC was searched on ${s.date} for artificial intelligence and diabetes in about 70 leading journals. Of ${s.found} papers found, ${s.papers} were kept: ${d['not about diabetes']} were not about diabetes, ${d['AI mentioned once only']} mentioned AI only once, ${d['off topic on reading the title']} were off topic on reading, and ${d['no abstract'] + d['notice, editorial or letter']} were notices, letters or had no abstract. ${s.reviews} of the kept papers are reviews. ${s.fulltext} original studies could be read in full.`;
+    const re = () => { lsShown = 15; drawLs(); };
+    $('lsmap').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; $('lstask').value = b.dataset.t; $('lsflag').value = b.dataset.f; $('lsq').value = ''; re(); $('lsn').scrollIntoView({ block: 'center' }); });
+    for (const i of ['lstask', 'lsflag']) $(i).addEventListener('change', re); $('lsq').addEventListener('input', re);
+    $('lsmore').addEventListener('click', () => { lsShown += 30; drawLs(); });
+    $('lscsv').addEventListener('click', () => save('ai-diabetes-studies.csv', 'text/csv', ['pmid,doi,title,first_author,journal,year,topic,read_in_full,codes', ...lsRows().map(r => [r[0], r[1], r[2], r[3], r[4], r[5], LT[r[6]], r[7].includes('F') ? 'yes' : 'no', r[7].replace('F', '')].map(v => { v = String(v ?? ''); if (/^[=+\-@]/.test(v)) v = "'" + v; return `"${v.replace(/"/g, '""')}"`; }).join(','))].join('\n')));
+    drawLs();
+  }
 
   let job = 0; // the latest choice wins: a slow file that finishes after a newer choice is dropped
   function openRecord(d, name, back) { rs = d; dec = {}; M = null; label = name + lost(d); $('src').textContent = label; $('back').hidden = !back; }
@@ -735,6 +812,18 @@ svg text{fill:var(--mute);font:12px Archivo,system-ui,sans-serif}
     const c = WN.clinic(S), two = x => x.toFixed(2), V = { TooFew: ['Too few patients to judge', `${c.long} of ${c.patients} records have about 14 days. At least 20 are needed.`], Holds: ['The risk figures hold here', 'Repeat this check after any change of treatment or sensor.'], Wrong: ['Do not use the risk figures here', `Lows happened ${two(c.oe)} times as often as expected.`], Unclear: ['Not clear yet', 'The range still crosses the limits of 0.80 to 1.25. Add patients or days.'] }[c.verdict];
     $('clinicout').innerHTML = `<h3 class="vd">${V[0]}</h3><p>${V[1]}</p>${c.verdict === 'TooFew' ? '' : `<p class="small">Observed lows divided by expected: <b>${two(c.oe)}</b> (95% interval ${two(c.ci[0])}–${two(c.ci[1])}) · ${c.patients} patients · ${f0(c.days)} days · ${c.events} lows</p>`}${c.events ? `<div class="scroll"><table><thead><tr><th>Alarm</th><th>Lows caught</th><th>False alerts per 24 h</th></tr></thead><tbody><tr><td>Glucose below ${gs(80)} now</td><td>${f0(100 * c.at80.caught)}%</td><td>${two(c.at80.false24)}</td></tr><tr><td>Below ${gs(70)} if the last 15-min fall repeats</td><td>${f0(100 * c.fall.caught)}%</td><td>${two(c.fall.false24)}</td></tr></tbody></table></div>` : ''}`;
   }
+  $('sumsave').addEventListener('click', () => {
+    const S = P.map(p => p.s).filter(x => x.points); try { if (!S.length || P.demo) throw new Error('choose your own patient files first'); const d = new Date(), x = WN.summary(WN.clinic(S), $('sumname').value, new Date(d - d.getTimezoneOffset() * MIN).toISOString().slice(0, 10)); save(`clinic-summary-${x.date}.json`, 'application/json', JSON.stringify(x, null, 1)); $('sumst').textContent = 'Saved. Open the file to see everything it holds.'; } catch (e) { $('sumst').textContent = `Not saved: ${e.message}.`; }
+  });
+  $('sumfiles').addEventListener('change', async e => {
+    const F = [...e.target.files], ok = [], bad = []; e.target.value = ''; if (!F.length) return; for (const f of F) try { ok.push(WN.readSummary(await f.text())); } catch (x) { bad.push(`${f.name} (${x.message})`); }
+    $('sumst').textContent = bad.length ? `Not used: ${bad.join('; ')}` : ''; drawMany(ok);
+  });
+  function drawMany(L) {
+    if (!L.length) { $('manyout').innerHTML = ''; return; } const m = WN.many(L, MX.meta), two = x => x.toFixed(2), ld = d => esc(new Date(d + 'T12:00').toLocaleDateString([], { month: 'short', day: 'numeric', year: 'numeric' }));
+    const V = { TooFew: ['Three clinics are needed', `${m.k} so far.`], Holds: ['The risk figures should hold in a similar clinic', 'The expected range for the next clinic lies within 0.80 to 1.25.'], Wrong: ['The risk figures are off across these clinics', 'Do not use them without correcting them first.'], Varies: ['Check each new clinic first', 'The expected range for the next clinic goes beyond 0.80 to 1.25.'] }[m.verdict];
+    $('manyout').innerHTML = `<h3 class="vd">${V[0]}</h3><p>${V[1]}</p>${m.verdict === 'TooFew' ? '' : `<p class="small">Observed lows divided by expected, ${m.k} clinics, ${m.patients.toLocaleString()} patients: average <b>${two(m.oe)}</b> (95% interval ${two(m.ci[0])}–${two(m.ci[1])}). Expected range for the next clinic: <b>${two(m.pi[0])}–${two(m.pi[1])}</b>.</p>`}<div class="scroll"><table><thead><tr><th>Clinic</th><th>Patients</th><th>Observed / expected (95%)</th><th>Since its first summary</th></tr></thead><tbody>${m.rows.map(x => `<tr><td>${esc(x.clinic)}<br><span class="small mute">${ld(x.date)}</span></td><td>${x.patients}</td><td${m.off.includes(x) ? ' class="fail"' : ''}>${two(x.oe)} (${two(x.lo)}–${two(x.hi)})</td><td class="small">${x.drift ? `${x.drift.clear ? '<b>Changed</b>' : 'No clear change'}, was ${two(x.drift.from)} on ${ld(x.drift.since)}` : 'One summary only'}</td></tr>`).join('')}</tbody></table></div>`;
+  }
   const read = async f => { const b = await f.arrayBuffer(), h = new Uint8Array(b); if (h[0] === 80 && h[1] === 75) return Object.assign([], { problem: 'it is an Excel or zip file; unpack it or save it as CSV first' }); const x = GS.decode(b); return x.trimStart().startsWith('<') ? GS.parseOhioXML(x) : GS.parseCSV(x); };
   $('clinicfiles').addEventListener('change', async e => {
     const F = [...e.target.files], n = ++batch, bad = [], L = []; e.target.value = ''; if (!F.length) return; P = []; drawList(); // the previous clinic goes first; a newer choice stops this one
@@ -746,6 +835,7 @@ svg text{fill:var(--mute);font:12px Archivo,system-ui,sans-serif}
   });
   function demoClinic() { // synthetic people: [scale around the mean, shift, days]
     batch++; P = [[1, 0, 14], [1.25, 10, 14], [0.7, 0, 14], [1.1, -22, 14], [1.3, 75, 14], [0.75, -8, 14], [1.2, 45, 14], [1.35, -8, 14], [0.9, 25, 14], [1.05, 5, 6], [0.8, 12, 14], [1.45, 95, 14], [0.8, 45, 28]].map(([k, d, n], i) => patient(`Demo ${String(i + 1).padStart(2, '0')}`, GS.simulate(n, 20 + i).map((r, j, a) => ({ t: r.t + (28 - n) * 864e5, g: Math.round(Math.max(40, Math.min(400, 150 + (r.g - 150) * k + (n > 14 && r.t - a[0].t < 14 * 864e5 ? 0 : d)))) }))));
+    P.demo = true; // invented people never go into a clinic summary
     $('clinicst').textContent = ''; $('listline').textContent = 'Synthetic demo clinic, 13 invented records. Choose your own files to replace it.'; drawList();
   }
   $('democlinic').addEventListener('click', demoClinic);

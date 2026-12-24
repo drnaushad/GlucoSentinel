@@ -41,9 +41,28 @@
   function clinic(S, B = 1000) {
     const sum = k => S.reduce((t, s) => t + (typeof k === 'function' ? k(s) : s[k]), 0), oe = L => L.reduce((t, s) => t + s.lows, 0) / L.reduce((t, s) => t + s.expected, 0);
     let x = 1; const rnd = () => (x = (Math.imul(x, 1664525) + 1013904223) >>> 0) / 4294967296, v = Array.from({ length: B }, () => oe(S.map(() => S[Math.floor(rnd() * S.length)]))).sort((a, b) => a - b), long = S.filter(s => s.days >= 9.8).length;
+    const lg = v.filter(x => x > 0).map(Math.log), mu = lg.reduce((t, x) => t + x, 0) / lg.length, se = Math.sqrt(lg.reduce((t, x) => t + (x - mu) ** 2, 0) / lg.length); // spread of log(O/E), for combining clinics
     const o = oe(S), ci = [v[Math.floor(0.025 * B)], v[Math.floor(0.975 * B)]], days = sum('days'), E = sum('events'), r = k => ({ caught: sum(s => s[k].caught) / E, false24: sum(s => s[k].false) / days });
-    return { patients: S.length, long, days, events: E, oe: o, ci, verdict: long < 20 ? 'TooFew' : ci[0] >= 0.8 && ci[1] <= 1.25 ? 'Holds' : ci[1] < 0.8 || ci[0] > 1.25 ? 'Wrong' : 'Unclear', at80: r('at80'), fall: r('fall') };
+    return { patients: S.length, long, days, events: E, oe: o, ci, se, lows: sum('lows'), expected: sum('expected'), verdict: long < 20 ? 'TooFew' : ci[0] >= 0.8 && ci[1] <= 1.25 ? 'Holds' : ci[1] < 0.8 || ci[0] > 1.25 ? 'Wrong' : 'Unclear', at80: r('at80'), fall: r('fall') };
   }
-  const api = { risk, next, now, cell, scan, clinic, slots, GRID };
+  /* Several clinics together without moving any patient data: each saves totals only, never names, dates of readings or glucose values. Under 20 long records nothing
+     is saved: too few to judge, and totals of a handful of people could point to one of them. */
+  const KIND = 'GlucoSentinel clinic summary', NUM = ['patients', 'days', 'events', 'lows', 'expected', 'oe', 'se'];
+  function summary(c, name, date) {
+    if (c.verdict === 'TooFew') throw new Error('at least 20 records of about 14 days are needed'); if (!name.trim()) throw new Error('give the clinic a name'); const r = (x, d) => +x.toFixed(d), arm = a => ({ caught: r(a.caught, 4), false24: r(a.false24, 4) });
+    return { kind: KIND, version: 1, clinic: name.trim(), date, patients: c.patients, days: r(c.days, 1), events: c.events, lows: c.lows, expected: r(c.expected, 2), oe: r(c.oe, 5), se: r(c.se, 5), at80: arm(c.at80), fall: arm(c.fall) };
+  }
+  function readSummary(text) {
+    let x; try { x = JSON.parse(text); } catch { throw new Error('it is not a clinic summary'); } if (x?.kind !== KIND || x.version !== 1) throw new Error('it is not a clinic summary');
+    if (!(typeof x.clinic === 'string' && x.clinic.trim() && /^\d{4}-\d\d-\d\d$/.test(x.date) && NUM.every(k => Number.isFinite(x[k]) && x[k] > 0) && x.patients >= 20 && x.lows <= x.days * DAY + 1 && Math.abs(x.oe - x.lows / x.expected) < 0.01 * x.oe)) throw new Error('its numbers do not fit together'); return x;
+  }
+  // One row per clinic (its newest summary); older ones show drift. meta = MX.meta (REML, Hartung-Knapp). The prediction range is for the next clinic; limits as in clinic().
+  function many(L, meta) {
+    const by = new Map(); for (const x of [...L].sort((a, b) => (a.date < b.date ? -1 : a.date > b.date ? 1 : 0))) { const k = x.clinic.trim().toLowerCase(), o = by.get(k); by.set(k, { ...x, first: o ? o.first : x, n: o ? o.n + 1 : 1 }); }
+    const R = [...by.values()].map(x => ({ ...x, lo: x.oe * Math.exp(-1.96 * x.se), hi: x.oe * Math.exp(1.96 * x.se), drift: x.n > 1 && x.first.date !== x.date ? { from: x.first.oe, since: x.first.date, clear: Math.abs(Math.log(x.oe / x.first.oe)) > 1.96 * Math.hypot(x.se, x.first.se) } : null })), out = { rows: R, k: R.length, patients: R.reduce((t, x) => t + x.patients, 0), off: R.filter(x => x.hi < 0.8 || x.lo > 1.25) };
+    if (R.length < 3) return { ...out, verdict: 'TooFew' }; const m = meta(R.map(x => Math.log(x.oe)), R.map(x => Math.max(1e-6, x.se ** 2))), e = Math.exp, pi = [e(m.piLo), e(m.piHi)], ci = [e(m.lo), e(m.hi)];
+    return { ...out, oe: e(m.est), ci, pi, verdict: pi[0] >= 0.8 && pi[1] <= 1.25 ? 'Holds' : ci[1] < 0.8 || ci[0] > 1.25 ? 'Wrong' : 'Varies' };
+  }
+  const api = { risk, next, now, cell, scan, clinic, summary, readSummary, many, slots, GRID };
   if (typeof module !== 'undefined') module.exports = api; else root.WN = api;
 })(typeof window !== 'undefined' ? window : globalThis);
