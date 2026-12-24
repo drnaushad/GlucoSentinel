@@ -152,7 +152,7 @@ table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}th,t
     <div class="two"><div>
     <h2 id="warntitle">Is a low coming in the next 30 minutes?</h2>
     <p id="warnline"></p>
-    <p class="note"><b>The risk figure tends to run high.</b> In four newer data sets, lows came 0.62 to 0.73 times as often as it said. <span class="np"><a href="#check">See the risk table and the test results</a></span></p>
+    <p class="note" id="warnnote"><b>The risk figure tends to run high.</b> In four newer data sets, lows came 0.62 to 0.73 times as often as it said. With a week of type 1 readings the app adjusts it to the person. <span class="np"><a href="#check">See the risk table and the test results</a></span></p>
     <p class="small mute" id="warnsrc"></p>
     </div><div>
     <h3 style="margin-top:4px">Two alarms on this record</h3>
@@ -292,7 +292,7 @@ table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}th,t
         <li><b>Deep lows:</b> of lows that went below {54}, the two-number risk caught 20 points more than the {80} alarm (16 to 25).</li>
         <li><b>No clear gain</b> at night, or in lows flagged 30 minutes ahead or more.</li>
         <li><b>Can a clinic correct the risks itself?</b> Not reliably. Afterwards we shifted them using 8 to 14 other people from the same data set. The average came right, but only 48% to 77% of tries landed within the limits, and we had asked for 80%. So the app offers no correction.</li>
-        <li><b>Does the person’s own past help?</b> Yes for the risk figure, no for catching more lows. Two people with the same two readings can have different risks. In a first look, adding how often each person’s earlier readings were followed by a low moved lows in these four data sets from 0.60–0.74 to 0.87–1.02 times as often as expected. We then <a href="https://osf.io/mkwnj" target="_blank" rel="noopener">registered a test</a> in four other studies before opening them (1,386 people with type 1 diabetes). Lows came 0.93–0.99 times as often as expected, against 0.78–0.89 without the person’s past. The risk was within half to double for 97% of people instead of 81%. At equal false alerts it caught about as many lows as before. It needs a week of readings. The app does not use it yet.</li>
+        <li><b>Does the person’s own past help?</b> Yes for the risk figure, no for catching more lows. Two people with the same two readings can have different risks. In a first look, adding how often each person’s earlier readings were followed by a low moved lows in these four data sets from 0.60–0.74 to 0.87–1.02 times as often as expected. We then <a href="https://osf.io/mkwnj" target="_blank" rel="noopener">registered a test</a> in four other studies before opening them (1,386 people with type 1 diabetes). Lows came 0.93–0.99 times as often as expected, against 0.78–0.89 without the person’s past. The risk was within half to double for 97% of people instead of 81%. At equal false alerts it caught about as many lows as before. In children the highest risks were still too high. With at least a week of readings, the app uses it for the risk figure on the patient page, not for alerts.</li>
         <li>Nobody has tested whether patients do better with this warning.</li></ul>
     </details>
   <details class="sec np"><summary><h2>How it did in the first 11 cohorts</h2><span>1,702 people</span></summary>
@@ -1056,6 +1056,13 @@ Rules:
     if (L.g < LOW) return { t: L.t, now: L.g, prev: q ? q.g : NaN, low: true, alert: true }; if (!q) return null; const g = clip(L.g), p = clip(q.g);
     return { t: L.t, now: L.g, prev: q.g, est, change: g - p, next: next(g, p), risk: risk(g, p), low: false, alert: next(g, p) < LOW, cell: cell(g, p) };
   }
+  /* The same risk with the person's own past added: lows that followed their earlier readings against lows expected. Constants: results/frozen-own-record.json, frozen and
+     confirmed in four studies (osf.io/mkwnj, results/stage3.json). As tested: a week of record, 288 earlier points, at most 42 days back. It changes the figure only, never an alert. */
+  const OWN = { k: 10, a: 0.005644016768198569, b: 1.0008647627448048, c: 1.2522754461404724 };
+  function own(rs, w) {
+    if (!w || w.low) return null; const R = rs.filter(r => r.g > 0 && r.t <= w.t && r.t > w.t - 42 * 864e5); if (!R.length || w.t - R[0].t < 7 * 864e5) return null; const s = scan(R); if (s.points < 288) return null;
+    return { risk: sig(OWN.a + OWN.b * Math.log(w.risk / (1 - w.risk)) + OWN.c * Math.log((s.lows + OWN.k) / (s.expected + OWN.k))), days: Math.floor((w.t - R[0].t) / 864e5), points: s.points, lows: s.lows, expected: s.expected };
+  }
   // A clinic's own records: are the risks right here? Range 0.80-1.25 and 20 patients x 14 days come from the analysis plan and its result.
   function clinic(S, B = 1000) {
     const sum = k => S.reduce((t, s) => t + (typeof k === 'function' ? k(s) : s[k]), 0), oe = L => L.reduce((t, s) => t + s.lows, 0) / L.reduce((t, s) => t + s.expected, 0);
@@ -1082,7 +1089,7 @@ Rules:
     if (R.length < 3) return { ...out, verdict: 'TooFew' }; const m = meta(R.map(x => Math.log(x.oe)), R.map(x => Math.max(1e-6, x.se ** 2))), e = Math.exp, pi = [e(m.piLo), e(m.piHi)], ci = [e(m.lo), e(m.hi)];
     return { ...out, oe: e(m.est), ci, pi, verdict: pi[0] >= 0.8 && pi[1] <= 1.25 ? 'Holds' : ci[1] < 0.8 || ci[0] > 1.25 ? 'Wrong' : 'Varies' };
   }
-  const api = { risk, next, now, cell, scan, clinic, summary, readSummary, many, slots, GRID };
+  const api = { risk, next, now, own, OWN, cell, scan, clinic, summary, readSummary, many, slots, GRID };
   if (typeof module !== 'undefined') module.exports = api; else root.WN = api;
 })(typeof window !== 'undefined' ? window : globalThis);
 </script>
@@ -1764,7 +1771,7 @@ intervention on the outcome. Prefer results or conclusions over background. If t
       const w = WN.now(rs), fall = !low && !busy && risky(w); al.classList.toggle('on', low || fall);
       $('yhat').textContent = '–'; $('range').textContent = '';
       $('verdict').textContent = low ? `Glucose is low now: ${gs(end.g)}` : busy ? 'Calculating the forecast…' : fall ? 'Low-glucose risk within 30 min' : err ? 'Forecast unavailable' : 'Not enough recent data';
-      $('why').textContent = low ? 'Check with a fingerstick or your CGM.' : busy ? '' : fall ? `${gs(w.prev)}, then ${gs(w.now)} ${un()} about 15 minutes later. Risk of a low in type 1 diabetes: ${f0(100 * w.risk)}%. Check with a fingerstick or your CGM before acting.` : err || 'The latest readings must be evenly spaced, with no gaps.';
+      $('why').textContent = low ? 'Check with a fingerstick or your CGM.' : busy ? '' : fall ? `${gs(w.prev)}, then ${gs(w.now)} ${un()} about 15 minutes later. From these two readings alone, the risk of a low in type 1 diabetes is ${f0(100 * w.risk)}%. Check with a fingerstick or your CGM before acting.` : err || 'The latest readings must be evenly spaced, with no gaps.';
     }
     drawChart(); drawAgp();
     $('payload').textContent = JSON.stringify(summary(), null, 1);
@@ -2046,7 +2053,7 @@ intervention on the outcome. Prefer results or conclusions over background. If t
     $('lsflag').innerHTML = '<option value="">Any study</option><option value="T">Randomised trials of the tool</option>' + Object.values(LF).map(f => `<option value="${f[0]}">${f[1]}</option>`).join('') + '<option value="ecbs">All four checks</option><option value="f">False alarms per day or week</option><option value="R">Reviews</option>';
     $('ask').innerHTML = `<thead><tr><th>Ask</th><th>How often studies say</th><th>The low warning in this app</th></tr></thead><tbody>${[
       ['Was it tested on people from other places?', `${s.full.external} of ${s.fulltext} (${pc(s.full.external, s.fulltext)})`, 'Yes. In 11 cohorts, each was predicted from the others. Then once more in four new data sets, with the tests registered in advance: the gain over a plain low alarm held.'],
-      ['When it says 10%, does it happen 10% of the time?', `${s.risk.calibration} of ${s.risk.n} risk studies (${pc(s.risk.calibration, s.risk.n)})`, '<b>Not reliably.</b> On average yes in the first 11 cohorts, but in four new data sets lows came only 0.62 to 0.73 times as often as it said. Check your own under My clinic.'],
+      ['When it says 10%, does it happen 10% of the time?', `${s.risk.calibration} of ${s.risk.n} risk studies (${pc(s.risk.calibration, s.risk.n)})`, '<b>Not reliably.</b> On average yes in the first 11 cohorts, but in four new data sets lows came only 0.62 to 0.73 times as often as it said. With a week of the person’s own readings added, four further data sets gave 0.93 to 0.99. Check your own under My clinic.'],
       ['How many false alarms will it give each day?', `${s.cgm.falsealarm} of ${s.cgm.n} glucose forecasts (abstracts, mostly)`, 'About 1.4 to 2.0 per 24 hours at a risk of 10%, in the first 11 cohorts.'],
       ['Does it work equally well for every group?', `${s.full.subgroup} of ${s.fulltext} (${pc(s.full.subgroup, s.fulltext)})`, 'Checked by age, sex and ethnicity. Only 22 Asian people.'],
       ['Is the benefit larger than the harm or cost?', `${s.full.benefit} of ${s.fulltext} (${pc(s.full.benefit, s.fulltext)})`, 'Compared with a plain threshold alarm at the same number of false alerts. Cost not studied.'],
@@ -2113,12 +2120,14 @@ intervention on the outcome. Prefer results or conclusions over background. If t
       + '<details class="np"><summary>Why small changes are not called</summary><p class="small">We dealt the weeks of 1,025 people with type 1 diabetes into two halves of the same month, so nothing had changed between them. Time in range still differed by 5 points or more in 53% of people, and by 10 or more in 20%. This check called a change in 2.8% of them for time in range and 0.8% for lows. It compares the last 14 days with the 14 before, whichever period is shown, and it does not say why something changed.</p></details>';
   }
   // ---------- low in the next 30 min: two numbers, two alarms, clinic check ----------
+  const warnNote = $('warnnote').innerHTML;
   function drawWarn() {
-    const w = WN.now(rs), s = WN.scan(V);
-    $('warntitle').textContent = !w ? 'Is a low coming in the next 30 minutes?' : w.low ? `Glucose is already below ${gs(70)}` : `Risk of a low in the next 30 minutes: ${w.risk < 0.01 ? 'under 1' : f0(100 * w.risk)}%`;
+    const w = WN.now(rs), s = WN.scan(V), o = WN.own(rs, w), pct = v => (v < 0.01 ? 'under 1' : f0(100 * v)) + '%';
+    $('warntitle').textContent = !w ? 'Is a low coming in the next 30 minutes?' : w.low ? `Glucose is already below ${gs(70)}` : `Risk of a low in the next 30 minutes: ${pct(o ? o.risk : w.risk)}`;
+    $('warnnote').innerHTML = !o ? warnNote : `<b>Adjusted to this person’s last ${o.days} days.</b> A low followed ${o.lows} of ${o.points.toLocaleString('en-US')} earlier readings; two readings alone expected ${f0(o.expected)}. Without this the figure would be ${pct(w.risk)}. This method was right on average in four studies of type 1 diabetes. It does not catch more lows, and alerts do not use it. <span class="np"><a href="#check">See the test results</a></span>`;
     $('warnline').textContent = !w ? 'Not available: a reading from 15 minutes before the last one is needed.' : w.low ? `Latest reading ${gs(w.now)} ${un()}. Check with a fingerstick or your CGM.`
       : `At the last reading: ${gs(w.now)} ${un()}, ${w.change < 0 ? `down ${gs(-w.change)}` : w.change > 0 ? `up ${gs(w.change)}` : 'unchanged'} in about 15 minutes. If that repeats, the next value is ${w.next < 39 ? `below ${gs(40)}` : gs(w.next)}. ${w.alert ? `That is below ${gs(70)}: check with a fingerstick or your CGM.` : `That stays at or above ${gs(70)}.`}`;
-    $('warnsrc').textContent = `For type 1 diabetes only. This figure uses two readings and what happened to 1,702 other people${fc ? '; the forecast at the top learns from this record, so the two can differ' : ''}.${w?.est ? ' The value 15 minutes earlier lies between two stored readings and is read off the line between them.' : ''}`;
+    $('warnsrc').textContent = `For type 1 diabetes only. This figure uses two readings${o ? ', this person’s own past' : ''} and what happened to ${o ? '1,710' : '1,702'} other people${fc ? '; the forecast at the top learns from this record, so the two can differ' : ''}.${w?.est ? ' The value 15 minutes earlier lies between two stored readings and is read off the line between them.' : ''}`;
     setQuick(w);
     const row = (n, r) => `<tr><td>${n}</td><td>${s.events ? `${r.caught} of ${s.events}` : 'no lows to judge'}</td><td>${s.days >= 1 ? (r.false / s.days).toFixed(2) : '–'}</td></tr>`;
     $('warnrows').innerHTML = row(`Glucose below ${gs(80)} now`, s.at80) + row(`Below ${gs(70)} if the last 15-min fall repeats`, s.fall);

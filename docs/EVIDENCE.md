@@ -74,6 +74,8 @@ PubMed records retrieved 2026-12-23 via the PubMed MCP.
 - Limits: 80 mg/dL alarm and straight-line rule stand in for commercial alarms, whose algorithms are proprietary; 15-min steps; CGM only (no insulin, meals, activity);
   people with visible sensors may have treated an approaching low, which turns a true warning into a "false" one; US-heavy, 82% White.
 - Robustness (`results/robustness.json`, chosen after the main results): other alarm settings, no shared participants, hidden sensors, outside the US, larger network on 5-minute data (3.1 points better than the two-number model, 1.3–5.0).
+- Own past (`results/stage3.json`, registered at osf.io/mkwnj): constants of `WN.own`, 7 days, 288 points and 42 days come from the frozen model and its plan. Data: MetaboNet 1.3 (doi:10.1177/19322968261441637), Loop, IOBP2, FLAIR and DCLP5, non-commercial research use.
+  That alerts do not use it is a design choice: only the risk figure was tested.
 
 ## Clinic list (PubMed, 23 December 2026)
 - Limits: Battelino 2019 (doi:10.2337/dci19-0028). Older/high-risk adults: <1% below 70, >50% in range, <10% above 250. Prolonged event: 2 h or more below 54.

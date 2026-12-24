@@ -177,7 +177,7 @@ Rules written before the run: [docs/CORRECTION_PLAN.md](docs/CORRECTION_PLAN.md)
 
 The rule asked for 80% in three of four cohorts; none reached it (48% to 77%). The app therefore offers no correction. `python3 -I scripts/correct.py data/confirm results/correction.json`
 
-### A risk that learns from the person's own past (confirmed in a registered test, not yet in the app)
+### A risk that learns from the person's own past (confirmed in a registered test)
 Two people with the same two readings do not have the same risk. The *own-record* model adds one input: how often this person's earlier points were followed by a low, against how often the two-number
 risk expected it. Its four constants are learned from other people in other cohorts. Rules written before the run: [docs/OWN_RECORD_PLAN.md](docs/OWN_RECORD_PLAN.md); results: `results/own-record.json`.
 
@@ -204,6 +204,8 @@ four studies run by the Jaeb Center, from MetaboNet 1.3: 1,386 people, 28,426 lo
 
 All three were also confirmed with the model learned only from 64 people outside the Jaeb Center, with 1 mg/dL added to Loop, and without Loop. What it does not show: the own record makes the risk figure right for more people, it does **not** catch
 more lows; the two-number risk was already within 0.80–1.25 in three of these four studies; in children (DCLP5) high risks are still too high and low ones too low (calibration slope 0.70); all four are US studies, mostly on closed loop; no patient benefit was tested.
+In the app (`own` in `app/warn.js`): only the risk figure on the patient page, only with 7 days and 288 earlier points, at most the last 42 days. Alerts do not use it, so a quiet past never removes a warning. The app gives the study code's figure to within 0.000002 (212 people from DCLP5 and FLAIR).
+
 Data: MetaboNet 1.3 ([doi:10.1177/19322968261441637](https://doi.org/10.1177/19322968261441637)), non-commercial research use only. The source of the data is the Jaeb Center for Health Research; the analyses, content and conclusions are the authors' own and were not reviewed or approved by the Jaeb Center or the study groups.
 
 ## Clinic brief: which patterns are real enough to raise

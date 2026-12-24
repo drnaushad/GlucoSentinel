@@ -27,3 +27,12 @@ test('the latest reading always decides: under-range values, a missing previous 
   const n = W.now(at([120, 118, 112, 104, 95], 5)); assert.equal(n.now, 95); assert.equal(n.prev, 118);
   const g = Array(40).fill(120); g.splice(20, 4, 100, 84, 38, 37); assert.equal(W.scan(at(g, 15)).events, 1); // 38 and 37 used to be a gap
 });
+test('own past: only after a week and 288 points, moves the figure the right way, never the alert', () => {
+  const day = f => { const r = rec([...Array.from({ length: 1000 }, (_, i) => f(i)), 110, 100, 90]), w = W.now(r); return [r, w, W.own(r, w)]; };
+  const [, w, hi] = day(i => (i % 40 < 36 ? 110 + (i % 5) : [95, 82, 66, 60][i % 40 - 36])), [r, w2, lo] = day(i => 90 + (i % 7)), z = p => Math.log(p / (1 - p)), F = read('results/frozen-own-record.json');
+  assert.equal(w.risk, w2.risk); assert.equal(w.alert, w2.alert); assert.ok(hi.lows > hi.expected && hi.risk > w.risk); assert.ok(lo.lows === 0 && lo.risk < w.risk);
+  for (const o of [hi, lo]) assert.ok(Math.abs(z(o.risk) - (F.a + F.b * z(w.risk) + F.c * Math.log((o.lows + F.k) / (o.expected + F.k)))) < 1e-9);
+  assert.equal(W.own(r.slice(-600), w2), null); assert.equal(W.own([...r.slice(0, 5), ...r.slice(-200)], w2), null); // six days; ten days with too few points
+  const l = rec([...r.map(x => x.g), 65]); assert.equal(W.own(l, W.now(l)), null); // already low: no figure
+  assert.equal(W.own([...r.map(x => ({ ...x, t: x.t - 60 * 864e5 })), ...r], w2).points, lo.points); // more than 42 days back is not used
+});

@@ -37,6 +37,13 @@
     if (L.g < LOW) return { t: L.t, now: L.g, prev: q ? q.g : NaN, low: true, alert: true }; if (!q) return null; const g = clip(L.g), p = clip(q.g);
     return { t: L.t, now: L.g, prev: q.g, est, change: g - p, next: next(g, p), risk: risk(g, p), low: false, alert: next(g, p) < LOW, cell: cell(g, p) };
   }
+  /* The same risk with the person's own past added: lows that followed their earlier readings against lows expected. Constants: results/frozen-own-record.json, frozen and
+     confirmed in four studies (osf.io/mkwnj, results/stage3.json). As tested: a week of record, 288 earlier points, at most 42 days back. It changes the figure only, never an alert. */
+  const OWN = { k: 10, a: 0.005644016768198569, b: 1.0008647627448048, c: 1.2522754461404724 };
+  function own(rs, w) {
+    if (!w || w.low) return null; const R = rs.filter(r => r.g > 0 && r.t <= w.t && r.t > w.t - 42 * 864e5); if (!R.length || w.t - R[0].t < 7 * 864e5) return null; const s = scan(R); if (s.points < 288) return null;
+    return { risk: sig(OWN.a + OWN.b * Math.log(w.risk / (1 - w.risk)) + OWN.c * Math.log((s.lows + OWN.k) / (s.expected + OWN.k))), days: Math.floor((w.t - R[0].t) / 864e5), points: s.points, lows: s.lows, expected: s.expected };
+  }
   // A clinic's own records: are the risks right here? Range 0.80-1.25 and 20 patients x 14 days come from the analysis plan and its result.
   function clinic(S, B = 1000) {
     const sum = k => S.reduce((t, s) => t + (typeof k === 'function' ? k(s) : s[k]), 0), oe = L => L.reduce((t, s) => t + s.lows, 0) / L.reduce((t, s) => t + s.expected, 0);
@@ -63,6 +70,6 @@
     if (R.length < 3) return { ...out, verdict: 'TooFew' }; const m = meta(R.map(x => Math.log(x.oe)), R.map(x => Math.max(1e-6, x.se ** 2))), e = Math.exp, pi = [e(m.piLo), e(m.piHi)], ci = [e(m.lo), e(m.hi)];
     return { ...out, oe: e(m.est), ci, pi, verdict: pi[0] >= 0.8 && pi[1] <= 1.25 ? 'Holds' : ci[1] < 0.8 || ci[0] > 1.25 ? 'Wrong' : 'Varies' };
   }
-  const api = { risk, next, now, cell, scan, clinic, summary, readSummary, many, slots, GRID };
+  const api = { risk, next, now, own, OWN, cell, scan, clinic, summary, readSummary, many, slots, GRID };
   if (typeof module !== 'undefined') module.exports = api; else root.WN = api;
 })(typeof window !== 'undefined' ? window : globalThis);
