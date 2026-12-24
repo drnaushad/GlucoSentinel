@@ -23,8 +23,8 @@ Only points whose 30 minutes had already passed count.
 | FLAIR, two closed-loop systems | 113 | FLAIR, parquet |
 | DCLP5, closed loop in children | 100 | DCLP5, parquet |
 
-The Jaeb Center's own site refused access on 24 December 2026. MetaboNet states that the Jaeb Center approved its use of these studies (doi:10.1177/19322968261441637). Its download page shows no separate terms for them. Both sources will be cited,
-with the statement that the Jaeb Center and the study groups did not review this analysis. No individual data will be shared. Checksums of the files are stored with the result. If a file cannot be obtained or its terms do not allow this use,
+The Jaeb Center's own site refused access on 24 December 2026. MetaboNet states that the Jaeb Center approved its use of these studies (doi:10.1177/19322968261441637). Its authors describe the licence as limited
+to non-commercial research and education, with the Jaeb studies also under the Jaeb Center's terms of use (arXiv:2606.18640). This is non-commercial research. Both sources will be cited, with the statement that the Jaeb Center and the study groups did not review this analysis. No individual data will be shared. Checksums of the files are stored with the result. If a file cannot be obtained or its terms do not allow this use,
 the test is run with the others; with fewer than three, no verdict is given.
 
 **Reading.** All people are used; MetaboNet's training and test split is ignored. Only person, time, glucose and study name are read. MetaboNet has already put the readings on a 5-minute grid; its public code keeps the first reading
