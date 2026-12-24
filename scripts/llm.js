@@ -1,12 +1,18 @@
 // Provider adapters (REST, no SDKs). Keys and model IDs come from environment variables only.
+// A reply that was cut off, refused or empty is an error: half a summary would look like a whole one, and an empty one would pass every check.
+function whole(text, stop, ok) {
+  if (stop && stop !== ok) throw new Error(/max|token/i.test(stop) ? 'The reply was cut off, so it is not shown' : `The model did not finish its reply (${stop})`);
+  if (!text.trim()) throw new Error('The model sent no text');
+  return text;
+}
 const PROVIDERS = {
   claude: {
     key: 'ANTHROPIC_API_KEY', model: process.env.ANTHROPIC_MODEL || 'claude-fable-5-2',
     async call(key, model, system, user) {
       const d = await post('https://api.anthropic.com/v1/messages',
         { 'x-api-key': key, 'anthropic-version': '2023-06-01' },
-        { model, max_tokens: 800, system, messages: [{ role: 'user', content: user }] });
-      return d.content.filter(c => c.type === 'text').map(c => c.text).join('');
+        { model, max_tokens: 16000, system, messages: [{ role: 'user', content: user }] });
+      return whole(d.content.filter(c => c.type === 'text').map(c => c.text).join(''), d.stop_reason, 'end_turn'); // the limit covers thinking and answer together
     }
   },
   openai: {
@@ -14,7 +20,7 @@ const PROVIDERS = {
     async call(key, model, system, user) {
       const d = await post('https://api.openai.com/v1/responses', { Authorization: `Bearer ${key}` },
         { model, instructions: system, input: user });
-      return d.output_text ?? d.output.flatMap(o => o.content || []).filter(c => c.type === 'output_text').map(c => c.text).join('');
+      return whole((d.output || []).flatMap(o => o.content || []).filter(c => c.type === 'output_text').map(c => c.text).join(''), d.status === 'completed' ? d.status : d.incomplete_details?.reason || d.status, 'completed');
     }
   },
   gemini: {
@@ -23,13 +29,13 @@ const PROVIDERS = {
       const d = await post(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`,
         { 'x-goog-api-key': key },
         { system_instruction: { parts: [{ text: system }] }, contents: [{ role: 'user', parts: [{ text: user }] }] });
-      return (d.candidates?.[0]?.content?.parts || []).map(p => p.text || '').join('');
+      return whole((d.candidates?.[0]?.content?.parts || []).map(p => p.text || '').join(''), d.candidates?.[0]?.finishReason || d.promptFeedback?.blockReason, 'STOP');
     }
   }
 };
 
 async function post(url, headers, body) {
-  const res = await fetch(url, { method: 'POST', headers: { 'content-type': 'application/json', ...headers }, body: JSON.stringify(body), signal: AbortSignal.timeout(90000) });
+  const res = await fetch(url, { method: 'POST', headers: { 'content-type': 'application/json', ...headers }, body: JSON.stringify(body), signal: AbortSignal.timeout(180000) });
   const d = await res.json().catch(() => ({}));
   if (!res.ok) throw new Error(`${res.status} ${d.error?.message || res.statusText}`);
   return d;

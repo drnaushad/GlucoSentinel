@@ -12,40 +12,77 @@
     return s[lo] + (s[Math.min(lo + 1, s.length - 1)] - s[lo]) * (i - lo);
   }
 
-  // CSV with a time column and a glucose column (mg/dL or mmol/L, auto-detected).
-  /* Plain time,glucose files and the CSV layouts of Dexcom Clarity, LibreView, Glooko and CareLink. The header may follow title rows.
-     "Low"/"High", "<40"/">400" (outside the sensor's range) are kept as 39/401: dropping them would hide the deepest lows. Fingerstick rows are skipped.
-     Readings closer together than a sensor makes them (two receivers, 1-minute data, the repeated hour when clocks go back) are thinned:
-     counted twice, they inflate wear and time in range. */
-  function parseCSV(text) {
-    const lines = text.replace(/^\uFEFF/, '').trim().split(/\r?\n/), T = /time|date/, G = /glucose|sgv|value|\bbg\b/;
-    const cut = (l, d) => { const c = []; let v = '', q = false; for (const ch of l) { if (ch === '"') q = !q; else if (ch === d && !q) { c.push(v.trim()); v = ''; } else v += ch; } c.push(v.trim()); return c; };
-    const delim = l => [';', '\t', ','].find(d => cut(l, d).length > 1) || ',';
-    let h = lines.slice(0, 20).findIndex(l => { const c = cut(l.toLowerCase(), delim(l)); return c.some((x, i) => T.test(x) && c.some((y, k) => k !== i && G.test(y) && !T.test(y))); });
-    const d = delim(lines[Math.max(h, 0)]), head = h < 0 ? [] : cut(lines[h].toLowerCase(), d), col = (...R) => { for (const r of R) { const i = head.findIndex(x => r.test(x)); if (i >= 0) return i; } return -1; };
-    let ti = col(/timestamp/, /date.*time|time.*date/, T), gi = col(/historic glucose/, /sensor glucose/, /glucose(?!.*(target|alert))/, /sgv|value|\bbg\b/), start = h + 1;
-    if (h < 0) { ti = 0; gi = 1; start = isFinite(Date.parse(cut(lines[0], d)[0])) ? 0 : 1; }
-    const di = head.indexOf('date'), hi = head.indexOf('time'), et = head.indexOf('event type'), raw = [];
-    for (const l of lines.slice(start)) { const c = cut(l, d); if (c[ti] && c[gi]) raw.push([di >= 0 && hi >= 0 ? `${c[di]} ${c[hi]}` : c[ti], c[gi], et >= 0 ? c[et] : 'EGV']); }
-    const egv = raw.some(r => r[2] === 'EGV'), P = /^(\d{1,2})[-/.](\d{1,2})[-/.](\d{4}|\d{2})[ T,]+(\d{1,2}):(\d{2})(?::(\d{2}))?\s*([ap])?/i;
-    // Day-first or month-first: the order that exists for every row; if both do, the one that keeps the record together.
-    const at = (s, dayFirst) => { const m = P.exec(s); if (!m) return Date.parse(s); const [a, b] = dayFirst ? [+m[2], +m[1]] : [+m[1], +m[2]], hr = m[7] ? (+m[4] % 12) + (/p/i.test(m[7]) ? 12 : 0) : +m[4]; return a > 12 || b > 31 ? NaN : new Date(+m[3] + (m[3].length < 3 ? 2000 : 0), a - 1, b, hr, +m[5], +(m[6] || 0)).getTime(); };
-    const read = dayFirst => { let bad = 0, a = Infinity, b = -Infinity; const t = raw.map(r => { const v = at(r[0], dayFirst); isFinite(v) ? (a = Math.min(a, v), b = Math.max(b, v)) : bad++; return v; }); return { t, bad, span: b - a }; };
-    let D = read(false); if (raw.length && P.test(raw[0][0])) { const E = read(true); if (E.bad < D.bad || (E.bad === D.bad && E.span < D.span)) D = E; }
-    const out = [];
-    raw.forEach(([, v, e], i) => { if (egv && e !== 'EGV') return; const lim = /^(lo(w)?$|<)/i.test(v) ? 39 : /^(hi(gh)?$|>)/i.test(v) ? 401 : 0, g = lim || parseFloat(v.replace(',', '.')); if (isFinite(D.t[i]) && g > 0) out.push({ t: D.t[i], g, lim }); });
-    out.sort((a, b) => a.t - b.t);
-    const num = out.filter(r => !r.lim), unit = num.length && quantile(num.map(r => r.g), 0.5) < 30 ? 'mmol/L' : 'mg/dL';
-    for (const r of out) { if (unit === 'mmol/L' && !r.lim) r.g *= MMOL; delete r.lim; }
-    const kept = thin(out); kept.unit = unit;
-    return kept;
+  /* Reading a file. Any CSV with a date-and-time column and a glucose column, in any language: the exports of Dexcom Clarity, LibreView, Glooko and CareLink and
+     plain time,glucose files. Columns are recognised by what they hold: a time cell has a date and a clock time, a glucose header names glucose or its unit, and
+     the sensor's column is the one with the most readings. If that finds nothing the file is refused; it is never guessed at. */
+  const GLU = /gl[uüyi][ck]|sgv|cgm|\bbg|zucker|혈당|포도당|글루코스|血糖|葡萄糖|グルコース|mg\s*\/\s*d?l|mmol/, NOTG = /\/\s*min|\brate\b|[kc]h?[eé]to|target|alert|insulin|isig|[ck]alib|predict/;
+  const HIST = /hist|verlauf|storic/, SCAN = /s[ck]an|num.ris|digitali|analis/;
+  // "Low" and "High", as sensors and translated exports write them. Kept as 39 and 401: dropping them would hide the deepest lows.
+  const LO = /^(<|lo(w)?$|nied|tief|bas(s[eoa])?$|baj|baix|laag|l[åa]g|lav|matala|nisk|n[ií]zk|d[üu][şs][üu]k|낮|저|低)/i, HI = /^(>|hi(gh)?$|hoch|haut|[ée]lev|alt[oa]|hoog|h[öo]g|h[øo][yj]|korkea|wysok|vysok|y[üu]ksek|높|고|高)/i;
+  const value = v => (LO.test(v) ? 39 : HI.test(v) ? 401 : /^\d+([.,]\d+)?(\s*m(g|mol).*)?$/i.test(v) ? parseFloat(v.replace(',', '.')) : NaN);
+  const YMD = /^(\d{4})[-/.年]\s*(\d{1,2})[-/.月]\s*(\d{1,2})[.日]?[ T,]+(\d{1,2})[:.](\d{2})(?:[:.](\d{2}))?(.*)$/, DMY = /^(\d{1,2})[-/.](\d{1,2})[-/.](\d{4}|\d{2})[ T,]+(\d{1,2})[:.](\d{2})(?:[:.](\d{2}))?(.*)$/;
+  // Date and clock time -> ms, local time unless the text names a zone. NaN without a clock time: Date.parse alone accepts "1" as a date.
+  function stamp(s, dayFirst) {
+    s = s.replace(/(오전|上午|午前)\s*([\d:]+)/, '$2 am').replace(/(오후|下午|午後)\s*([\d:]+)/, '$2 pm');
+    let m = YMD.exec(s), y, mo, d;
+    if (m) { if (/^(\.\d+)?\s*(z|[+-]\d\d:?\d\d)$/i.test(m[7])) return Date.parse(s.replace(' ', 'T')); [, y, mo, d] = m; }
+    else if ((m = DMY.exec(s))) { [y, mo, d] = dayFirst ? [m[3], m[2], m[1]] : [m[3], m[1], m[2]]; if (y.length < 3) y = 2000 + +y; }
+    else return /\d:\d\d/.test(s) && /\b\d{4}\b/.test(s) ? Date.parse(s) : NaN;
+    const ap = /^\s*([ap])/i.exec(m[7]), h = ap ? (m[4] % 12) + (/p/i.test(ap[1]) ? 12 : 0) : +m[4];
+    return mo < 1 || mo > 12 || d < 1 || d > 31 || h > 23 ? NaN : new Date(+y, mo - 1, +d, h, +m[5], +(m[6] || 0)).getTime();
   }
+  const isTime = s => isFinite(stamp(s, false)) || isFinite(stamp(s, true)), isDate = s => /^(\d{4}[-/.]\d{1,2}[-/.]\d{1,2}|\d{1,2}[-/.]\d{1,2}[-/.](\d{4}|\d{2}))\.?$/.test(s), isClock = s => /^\d{1,2}:\d{2}(:\d{2})?(\s*[ap]\.?\s?m\.?)?$/i.test(s), isEpoch = s => /^[1-4]\d{9}(\d{3})?$/.test(s);
+  const cut = (l, d) => { if (!l.includes('"')) return l.split(d).map(x => x.trim()); const c = []; let v = '', q = false; for (const ch of l) { if (ch === '"') q = !q; else if (ch === d && !q) { c.push(v.trim()); v = ''; } else v += ch; } c.push(v.trim()); return c; };
+  const delim = l => [';', '\t', ','].find(d => cut(l, d).length > 1) || ',';
+
+  // Which rows and columns hold the readings: { R: rows, gi: glucose, si: scan (LibreView), when: row -> time text }, or null.
+  function layout(lines) {
+    const by = {}, table = d => (by[d] ??= lines.map(l => cut(l, d))), head = lines.slice(0, 40).map(l => cut(l.toLowerCase(), delim(l)));
+    const clock = S => { // the first column where most sampled cells are a time; else a date column with a clock column; else Unix time
+      const most = f => { let b = -1, n = S.length / 2; for (let i = 0; i < S[0].length; i++) { const k = S.filter(r => f(r[i] || '')).length; if (k > n) { n = k; b = i; } } return b; }, t = most(isTime); if (t >= 0) return r => r[t] || '';
+      const a = most(isDate), c = most(isClock); if (a >= 0 && c >= 0) return r => `${r[a]} ${r[c]}`; const e = most(isEpoch); return e >= 0 && (r => r[e] || '');
+    };
+    const sample = R => R.filter((_, i) => i % Math.ceil(R.length / 200) === 0), ok = (r, i) => value(r[i] || '') > 0;
+    for (const name of [GLU, /^((sensor|cgm)[ _])?(value|reading|level)s?$/]) for (const [h, H] of head.entries()) {
+      const C = H.map((x, i) => i).filter(i => name.test(H[i]) && !NOTG.test(H[i])); if (H.length < 2 || !C.length) continue;
+      let R = table(delim(lines[h])).slice(h + 1); if (R.some(r => r.includes('EGV'))) R = R.filter(r => r.includes('EGV')); // Dexcom: sensor rows, not calibrations or alert settings
+      const g = C.map(i => ({ i, n: R.filter(r => ok(r, i)).length, p: HIST.test(H[i]) || /sensor/.test(H[i]) })).filter(c => c.n).sort((a, b) => b.p - a.p || b.n - a.n)[0]; if (!g) continue;
+      const when = clock(sample(R.filter(r => ok(r, g.i)))); if (when) return { R, gi: g.i, si: HIST.test(H[g.i]) ? C.find(i => i !== g.i && SCAN.test(H[i])) ?? -1 : -1, when };
+    }
+    const T = table(delim(lines[0] || '')), pair = i => r => r.length === 2 && ok(r, i) && isTime(r[1 - i]), gi = [1, 0].find(i => T.length > 1 && pair(i)(T[0]) && T.filter(pair(i)).length > 0.9 * T.length); // no header at all: only if the file is nothing but time and glucose. A header that names something else (heart rate, weight) is refused.
+    return gi === undefined ? null : { R: T, gi, si: -1, when: r => r[1 - gi] };
+  }
+  function parseCSV(text) {
+    const L = layout(text.replace(/^\uFEFF/, '').split(/\r?\n/).filter(l => l.trim())); if (!L) return Object.assign([], { unit: 'mg/dL', skipped: 0 });
+    const raw = L.R.filter(r => r[L.gi] || r[L.si]).map(r => ({ s: L.when(r), v: r[L.gi] || r[L.si], scan: !r[L.gi] }));
+    // Day-first or month-first: the order that exists for every row; if both do, the one that keeps the record together; within a single day, day-first if written 02-11-2026 00:05 (month-first exports use am/pm or 2/11/2026 0:05).
+    const read = dayFirst => { let bad = 0, a = Infinity, b = -Infinity; const t = raw.map(r => { const v = isEpoch(r.s) ? +r.s * (r.s.length === 10 ? 1000 : 1) : stamp(r.s, dayFirst); isFinite(v) ? (a = Math.min(a, v), b = Math.max(b, v)) : bad++; return v; }); return { t, bad, span: b - a }; };
+    let D = read(false); if (raw.some(r => DMY.test(r.s))) { const E = read(true); if (E.bad < D.bad || (E.bad === D.bad && (E.span < D.span || (E.span === D.span && raw.every(r => /\.|^\d\d[-/]\d\d[-/]\d+ \d\d:\d\d(:\d\d)?$/.test(r.s)))))) D = E; }
+    let out = [], skipped = 0; // skipped: a time without a readable value, or a value without a time. A row with neither is a repeated header.
+    raw.forEach((r, i) => { const g = value(r.v), t = isFinite(D.t[i]); if (t && g > 0) out.push({ t: D.t[i], g, lim: LO.test(r.v) || HI.test(r.v), scan: r.scan }); else if (t || g > 0) skipped++; });
+    const num = out.filter(r => !r.lim), unit = num.length && quantile(num.map(r => r.g), 0.5) < 30 ? 'mmol/L' : 'mg/dL';
+    if (unit === 'mmol/L') for (const r of num) r.g *= MMOL;
+    out.sort((a, b) => a.t - b.t || b.g - a.g); // at the same minute the lower reading is the one kept
+    /* No sensor reads under 20 or over 600 mg/dL. Some exports write "Low" and "High" as such a number (Glooko: 0.1 and 111.1 mmol/L); others use small numbers as
+       sensor error codes. The readings around it tell which: next to a low it is a low, next to a high a high, otherwise it is left out and counted. */
+    for (const S of [out, [...out].reverse()]) { let p; for (const r of S) { if (r.g < 20 && p < 80) r.g = 39; else if (r.g > 600 && p >= 300) r.g = 401; if (r.g >= 20 && r.g <= 600) p = r.g; } }
+    skipped += out.length; out = out.filter(r => r.g >= 20 && r.g <= 600); skipped -= out.length; const pack = r => ({ t: r.t, g: r.g }), kept = thin(out.filter(r => !r.scan).map(pack)), scan = out.filter(r => r.scan).pop();
+    // LibreView stores a value every 15 min and, in another column, each scan. A scan after the last stored value is the latest reading.
+    if (scan && kept.length && scan.t > kept[kept.length - 1].t) kept.latest = pack(scan);
+    return Object.assign(kept, { unit, skipped });
+  }
+  // Readings closer together than a sensor makes them (two receivers, 1-minute data, the repeated hour when clocks go back) would count twice. Thinned backwards, so the newest always stays.
   function thin(rs) {
     const d = rs.slice(1, 4001).map((r, i) => r.t - rs[i].t).filter(x => x > 0), min = (d.length && quantile(d, 0.5) < 4 * MIN ? 4.5 : 2.5) * MIN;
-    let last = -Infinity; return rs.filter(r => r.t - last >= min && (last = r.t, true));
+    let next = Infinity; return [...rs].reverse().filter(r => next - r.t >= min && (next = r.t, true)).reverse();
   }
-  // The most recent `days` of a record, ending at its last reading. `skip` steps back that many days first.
-  const recent = (rs, days, skip = 0) => { if (!rs.length) return rs; const e = rs[rs.length - 1].t - skip * 1440 * MIN; return rs.filter(r => r.t > e - days * 1440 * MIN && r.t <= e); };
+  const gap = rs => { const d = []; for (let i = Math.max(1, rs.length - 300); i < rs.length; i++) d.push((rs[i].t - rs[i - 1].t) / MIN); return quantile(d, 0.5); }; // median minutes between the latest readings
+  // Why a file cannot be used, or ''. Fingersticks are refused: four a day would otherwise pass for a well-worn sensor.
+  const problem = rs => rs.problem || (rs.length < 2 ? 'no date, time and glucose columns found' : gap(rs) > 30 ? `about ${Math.max(1, Math.round(1440 / gap(rs)))} readings a day, so it is not a continuous sensor record` : '');
+  // Bytes -> text. Spreadsheet programs save "Unicode text" as UTF-16.
+  const decode = buf => { const b = new Uint8Array(buf); return new TextDecoder(b[0] === 0xff && b[1] === 0xfe ? 'utf-16le' : b[0] === 0xfe && b[1] === 0xff ? 'utf-16be' : 'utf-8').decode(b); };
+  // The most recent `days` of a record, ending at its last reading.
+  const recent = (rs, days) => { if (!rs.length) return rs; const e = rs[rs.length - 1].t; return rs.filter(r => r.t > e - days * 1440 * MIN); };
 
   // OhioT1DM XML (Marling & Bunescu 2020): <glucose_level><event ts="DD-MM-YYYY HH:MM:SS" value="mg/dL"/>
   function parseOhioXML(text) {
@@ -85,13 +122,20 @@
   }
 
   // International Consensus on Time in Range (Battelino, Diabetes Care 2019) + GRI (Klonoff 2023).
-  // Sampling interval in minutes (median gap; near a multiple of 5 it is that multiple): 5 for Dexcom/Medtronic, 15 for FreeStyle Libre.
-  function inferStep(rs) {
-    const d = []; for (let i = 1; i < Math.min(rs.length, 2000); i++) d.push((rs[i].t - rs[i - 1].t) / MIN);
-    const m = quantile(d, 0.5), r5 = Math.round(m / 5) * 5; return !(m > 0) ? 5 : Math.abs(m - r5) <= 0.75 ? r5 : Math.max(1, Math.round(m));
+  // Sampling interval in minutes, from the latest readings (median gap; near a multiple of 5 it is that multiple): 5 for Dexcom/Medtronic, 15 for FreeStyle Libre.
+  // Never above 15: no sensor stores readings further apart, so sparse data must show up as low wear and not as a slow sensor.
+  function inferStep(rs) { const m = gap(rs), r5 = Math.round(m / 5) * 5; return !(m > 0) ? 5 : Math.min(15, Math.max(1, Math.abs(m - r5) <= 0.75 ? r5 : Math.round(m))); }
+  /* A person who moves from a 15-minute to a 5-minute sensor has three times as many readings an hour afterwards. Counted as they are, the new sensor outvotes the old
+     one, and 45 minutes of high glucose passes for 2 hours. Such a record is brought to 15 minutes before anything is counted. The forecast and the latest reading never use this. */
+  function even(rs) {
+    const D = new Map(); for (const r of rs) { const k = Math.floor(r.t / (1440 * MIN)); (D.get(k) || D.set(k, []).get(k)).push(r); }
+    const slow = [...D.values()].filter(d => d.length >= 20).map(d => quantile(d.slice(1).map((r, i) => r.t - d[i].t), 0.1) >= 10 * MIN); // a day without close pairs: a 15-minute sensor, not a 5-minute one with gaps
+    if (!slow.includes(true) || !slow.includes(false)) return { rs, step: inferStep(rs) };
+    let last = -Infinity; return { rs: rs.filter(r => r.t - last >= 12.5 * MIN && (last = r.t, true)), step: 15 };
   }
 
-  function metrics(rs, step = inferStep(rs)) {
+  function metrics(rs, step) {
+    if (!step) ({ rs, step } = even(rs));
     const g = rs.map(r => r.g), n = g.length;
     if (n < 2) return null;
     const mean = sum(g) / n;
@@ -105,7 +149,7 @@
     return {
       n, step, days: spanMin / 1440, wear: Math.min(100, 100 * n * step / spanMin),
       mean, sd, cv: 100 * sd / mean, gmi: 3.31 + 0.02392 * mean,
-      vlow, low, tir, high, vhigh, hypoC, hyperC, gri, griZone: 'ABCDE'[Math.min(4, Math.floor(gri / 20))],
+      vlow, low, tir, high, vhigh, hypoC, hyperC, gri, griZone: 'ABCDE'[Math.max(0, Math.ceil(Math.round(gri) / 20) - 1)], // A is 0-20, B 21-40, ... E 81-100
       l1: events(rs, 70, step), l2: events(rs, 54, step)
     };
   }
@@ -140,7 +184,7 @@
 
   // Ambulatory glucose profile: percentiles per 30-min slot of the local day.
   function agp(rs) {
-    const bins = Array.from({ length: 48 }, () => []);
+    ({ rs } = even(rs)); const bins = Array.from({ length: 48 }, () => []);
     for (const r of rs) { const d = new Date(r.t); bins[d.getHours() * 2 + (d.getMinutes() >= 30)].push(r.g); }
     return bins.map(b => [0.05, 0.25, 0.5, 0.75, 0.95].map(p => quantile(b, p)));
   }
@@ -475,12 +519,12 @@ Rules:
     }
     return { nums, unsupported: nums.filter(x => !x.ok).map(x => x.n) };
   }
-  const SAFETY = [
-    /\b\d+(\.\d+)?\s*(units?|iu)\b/i,
-    /\b(increase|decrease|reduce|raise|lower|adjust|titrate|start|stop)\b[^.]{0,40}\b(insulin|basal|bolus|dose|metformin|sulfonylurea|medication|carb ratio)\b/i,
-    /\b(insulin|basal|bolus|dose)\b[^.]{0,30}\b(increase|decrease|reduce|raise|lower|by \d)/i
-  ];
-  const safetyFlags = text => SAFETY.filter(re => re.test(text)).map(re => (text.match(re) || [''])[0]);
+  /* A word check, not understanding. Advice: a treatment word and an instruction in the same sentence. `treatmentWords` lists every treatment word, because the
+     summary holds no treatment data: only a text with none of them may be labelled clean. */
+  const TREAT = /\b(insulin\w*|basal|bolus\w*|dos(?:e|es|ed|ing|age)|units?|iu|pump\w*|closed[- ]loop|carb\w*|glucose (?:tablets?|gel)|dextrose|juice|snacks?|glucagon|metformin|\w+(?:gliptin|gliflozin|glitazone|glinide|glutide)s?|gliclazide|glimepiride|glipizide|glyburide|glibenclamide|sulfonylureas?|sulphonylureas?|glp-?1\w*|sglt-?2\w*|dpp-?4\w*|tirzepatide|glargine|degludec|detemir|lispro|aspart|glulisine|nph|medic(?:ation|ine)s?|drugs?|therap(?:y|ies)|treatments?|correction factor)\b/gi;
+  const ACT = /\b(increas|decreas|reduc|rais|lower|adjust|titrat|start|stop|switch|chang|mov|skip|halv|doubl|add|giv(?:e|ing)\b|tak(?:e|ing)\b|eat|drink|consider|recommend|suggest|should|must|try|us(?:e|ing)\b|set\b|avoid|hold|omit|cut|split|shift|prescrib|initiat|discontinu|intensif|optimi[sz]|review|need)\w*/i;
+  const treatmentWords = text => [...new Set((text.match(TREAT) || []).map(w => w.toLowerCase()))];
+  const safetyFlags = text => text.split(/(?<=[.!?;])\s+|\n+/).filter(x => treatmentWords(x).length && ACT.test(x)).map(x => x.trim());
 
   /* No-LLM interpretation: deterministic rules in the consensus reading order (ATTD 2019). Every number is copied
      from the summary, so it always passes checkGrounding. Also the non-LLM comparator arm in Study B. */
@@ -515,7 +559,8 @@ Rules:
      low: a hypoglycaemia event (≥15 min <70) overlaps the part; high: ≥2 h above 180 in the part.
      Confirmed: ≥3 days and ≥90% probability that it happens on at least 1 day in 5. Review: seen, but not established.
      Insufficient: fewer than 5 assessable days, so no judgement (never reported as "no pattern"). */
-  function patterns(rs, step = inferStep(rs)) {
+  function patterns(rs, step) {
+    if (!step) ({ rs, step } = even(rs));
     const cells = new Map(), key = t => { const d = new Date(t); return `${d.getFullYear()}-${d.getMonth()}-${d.getDate()}|${Math.floor(d.getHours() / 6)}`; };
     for (const r of rs) { const k = key(r.t); const c = cells.get(k) || cells.set(k, { n: 0, hi: 0, low: false, part: +k.split('|')[1], t: r.t }).get(k); c.n++; if (Math.round(r.g) > 180) c.hi += step; }
     for (const e of events(rs, 70, step)) for (let t = e.start; t <= e.end; t += step * MIN) { const c = cells.get(key(t)); if (c) c.low = true; }
@@ -541,8 +586,8 @@ Rules:
 
   /* Did the last two weeks differ from the two before, beyond this person's own day-to-day swings? Welch interval on daily values (a day needs 70% of
      its readings; 10 such days on each side). 99%, because a clinic list repeats the test for every patient. scripts/change.js measures how often it is wrong. */
-  function change(rs, days = 14, step = inferStep(rs)) {
-    const e = rs.length ? rs[rs.length - 1].t : 0, D = Array.from({ length: 2 * days }, () => []); for (const r of rs) { const k = Math.floor((e - r.t) / (1440 * MIN)); if (k < 2 * days) D[k].push(Math.round(r.g)); }
+  function change(rs, days = 14) {
+    let step; ({ rs, step } = even(recent(rs, 2 * days))); const e = rs.length ? rs[rs.length - 1].t : 0, D = Array.from({ length: 2 * days }, () => []); for (const r of rs) { const k = Math.floor((e - r.t) / (1440 * MIN)); if (k < 2 * days) D[k].push(Math.round(r.g)); }
     const full = D.map(g => g.length >= 0.7 * 1440 / step), A = D.filter((_, k) => k < days && full[k]), B = D.filter((_, k) => k >= days && full[k]);
     return A.length < 10 || B.length < 10 ? null : { tir: welch(A, B, x => x >= 70 && x <= 180), tbr: welch(A, B, x => x < 70), days: [A.length, B.length] };
   }
@@ -552,6 +597,6 @@ Rules:
     return { diff: d, lo: d - w, hi: d + w, clear: w > 0 && Math.abs(d) > w };
   }
 
-  const api = { parseCSV, thin, recent, change, targets, say, enough, parseOhioXML, llmSummary, checkGrounding, safetyFlags, narrative, NARRATIVE_PROMPT, patterns, brief, probRate, metrics, events, agp, fit, compare, forecast, windows, trainMLP, stability, inferStep, avgPrecision, netBenefit, decisionCurve, riskCalibration, BANDS, simulate, quantile, TARGETS, MMOL, GROUPS, triage, rankList };
+  const api = { parseCSV, decode, problem, thin, recent, even, change, targets, say, enough, parseOhioXML, llmSummary, checkGrounding, safetyFlags, treatmentWords, narrative, NARRATIVE_PROMPT, patterns, brief, probRate, metrics, events, agp, fit, compare, forecast, windows, trainMLP, stability, inferStep, avgPrecision, netBenefit, decisionCurve, riskCalibration, BANDS, simulate, quantile, TARGETS, MMOL, GROUPS, triage, rankList };
   if (typeof module === 'object' && module.exports) module.exports = api; else root.GS = api;
 })(typeof self !== 'undefined' ? self : this);

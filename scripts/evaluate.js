@@ -4,9 +4,10 @@ const fs = require('fs');
 const GS = require('../app/core.js');
 const a = process.argv.slice(2), opt = k => { const i = a.indexOf(k); return i >= 0 ? a[i + 1] : undefined; };
 const file = a.find((x, i) => !x.startsWith('--') && !(a[i - 1] || '').match(/^--(horizon|alpha|model|alert)$/));
-const rs = file ? GS.parseCSV(fs.readFileSync(file, 'utf8')) : GS.simulate(28, 11);
+const rs = file ? GS.parseCSV(GS.decode(fs.readFileSync(file))) : GS.simulate(28, 11);
 const r = x => (typeof x === 'number' ? +x.toFixed(3) : x);
 const round = o => Object.fromEntries(Object.entries(o).map(([k, v]) => [k, Array.isArray(v) ? v.map(e => (typeof e === 'object' ? round(e) : r(e))) : v && typeof v === 'object' ? round(v) : r(v)]));
+if (GS.problem(rs)) { console.error(`${file} cannot be used: ${GS.problem(rs)}`); process.exit(1); }
 const m = GS.metrics(rs), opts = { horizon: +(opt('--horizon') ?? 30), alpha: +(opt('--alpha') ?? 0.1), alert: (opt('--alert') ?? 'interval') === 'interval' ? 'interval' : +opt('--alert') };
 const out = {
   source: file || 'synthetic (seed 11, 28 days)', unit: rs.unit,

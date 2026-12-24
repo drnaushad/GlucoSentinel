@@ -30,10 +30,12 @@
     return { points, days: points / DAY, lows, expected, events: ev.length, at80: judge(g => g < 80), fall: judge((g, p) => next(g, p) < LOW) };
   }
   function now(rs) {
-    // Always the latest reading itself and the one nearest to 15 min before it, not the slot centres: those can be 5 min old.
-    const L = rs[rs.length - 1]; if (!L || !(L.g > 0)) return null; const want = L.t - 900000, q = rs.slice(-30).filter(r => r.g > 0 && r.t < L.t && Math.abs(r.t - want) <= 330000).sort((x, y) => Math.abs(x.t - want) - Math.abs(y.t - want))[0];
+    // Always the latest reading itself (a LibreView scan can be newer than the last stored value) and the one nearest to 15 min before it, not the slot centres: those can be 5 min old.
+    const L = rs.latest || rs[rs.length - 1]; if (!L || !(L.g > 0)) return null; const want = L.t - 900000, R = rs.slice(-30).filter(r => r.g > 0 && r.t < L.t); let q = R.filter(r => Math.abs(r.t - want) <= 330000).sort((x, y) => Math.abs(x.t - want) - Math.abs(y.t - want))[0];
+    // A scan 6 to 9 min after a stored value has no reading near 15 min before it, only one on each side: read the value off the line between them. Never across a gap.
+    const a = R.filter(r => r.t < want).pop(), b = R.find(r => r.t > want), est = !q && !!a && !!b && b.t - a.t <= 990000; if (est) q = { g: a.g + (b.g - a.g) * (want - a.t) / (b.t - a.t) };
     if (L.g < LOW) return { t: L.t, now: L.g, prev: q ? q.g : NaN, low: true, alert: true }; if (!q) return null; const g = clip(L.g), p = clip(q.g);
-    return { t: L.t, now: L.g, prev: q.g, change: g - p, next: next(g, p), risk: risk(g, p), low: false, alert: next(g, p) < LOW, cell: cell(g, p) };
+    return { t: L.t, now: L.g, prev: q.g, est, change: g - p, next: next(g, p), risk: risk(g, p), low: false, alert: next(g, p) < LOW, cell: cell(g, p) };
   }
   // A clinic's own records: are the risks right here? Range 0.80-1.25 and 20 patients x 14 days come from the analysis plan and its result.
   function clinic(S, B = 1000) {

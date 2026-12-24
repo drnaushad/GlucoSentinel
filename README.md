@@ -10,7 +10,7 @@ Research prototype, not a medical device.
 - **With live literature search or language models:** `node scripts/server.js`, then http://127.0.0.1:8000.
 
 Four views: **One patient** (forecast, clinic brief, report), **My clinic** (who to look at first), **Quick check** (two typed readings, pocket card), **Evidence**.
-Reads CSV laid out like Dexcom Clarity, LibreView, Glooko and CareLink. These were tested on samples written to the published layouts, not yet on real exports.
+Reads CSV exports of Dexcom Clarity, LibreView, Glooko and CareLink, and any file with a date-and-time column and a column named glucose. On 14 public sample files (English, German and Spanish; some real, some synthetic) the number of readings matches an independent count. Not yet tried on exports from a clinic. A file that is not a sensor record is refused, with the reason.
 
 ## My clinic: who to look at first
 Load one CGM file per patient. People past a consensus limit for lows come first, then highs, then records too short to judge. A short record is never shown as "on target".
@@ -47,13 +47,13 @@ Same data as the main study, so this is a check of the app, not a new validation
 - **Explainable** — occlusion attributions (exact for ridge, model-agnostic for the network).
 - **Interpretation with or without an LLM** — built-in rule-based summary (offline, deterministic, no data leaves
   the browser) or Claude, GPT, Gemini, or all three side by side — the LLM writes the narrative from an
-  aggregate summary; every number it states is checked against the computed metrics (unmatched ones highlighted) and
-  treatment advice is flagged. Keys stay in a local server, never in the browser.
+  aggregate summary; every number it states is checked against the computed metrics (unmatched ones highlighted),
+  possible treatment advice is quoted, and a reply that was cut off, refused or empty is an error. Keys stay in a local server, never in the browser.
 - **Private** — analysis runs in the browser; only the aggregate summary goes to an LLM, and only if you ask. Zero dependencies.
 
 ## Run
 ```bash
-node --test                       # 54 tests
+node --test                              # 76 tests
 node scripts/evaluate.js                 # synthetic 28-day evaluation (JSON)
 node scripts/evaluate.js my_cgm.csv --horizon 30 --alpha 0.1 --model ensemble --mondrian
 node scripts/evaluate.js --compare                 # all models, same split
@@ -78,6 +78,19 @@ Every item was reproduced before it was fixed and now has a test.
 - A local copy asked Google for a font. It now contacts nobody unless you search or ask a language model.
 
 The app sets out-of-range readings to 39 or 401; the study plan drops them. In RT-CGM, the only cohort where it matters, the gain is 12.4 points instead of 12.2 (`scripts/clip.py`).
+
+### Second review, same day: reading files and the latest value
+Found by reading 14 public sample exports and by trying to break each step. Each item was reproduced first and now has a test; the published result files (32,396 values) are unchanged.
+- **Exports in other languages were misread.** One German Clarity file gave a mean glucose of 2,026 mg/dL; German LibreView files gave 0 or 1 reading. Columns are now recognised by what they hold.
+- **Glooko writes "Low" and "High" as 0.1 and 111.1 mmol/L.** These were counted as 2 and 2,002 mg/dL, which moved GMI from 7.4% to 7.9% on one file. They now count as low and high; stray sensor codes are left out and the number is shown.
+- **Fingersticks four times a day passed as 84% sensor wear and "Targets met".** A file of heart rates or weights was read as glucose. Both are now refused, with the reason.
+- **A newer LibreView scan was ignored**, so the panel could say "No low predicted" while the scan was low or falling fast. A scan that is low, falling or after a gap now overrules the older forecast.
+- With 1-minute data or two receivers, the newest reading could be dropped. It is now always kept.
+- After a change from a 15-minute to a 5-minute sensor, the new sensor counted three times as much, and 45 minutes above 180 passed for 2 hours.
+- A GRI of exactly 20, 40, 60 or 80 was put one zone too high. An event was called level 2 on a single reading below 54.
+- "Eat a bedtime snack" was labelled "No treatment advice". A text is now called clean only if it holds no treatment word at all; sentences that look like advice are quoted.
+- A language model's reply was limited to 800 tokens including its thinking, so it could arrive cut in half or empty and still look finished.
+- If a slow file finished loading after a newer choice, it replaced it. Files that failed were not explained.
 
 ## Main study: do low-glucose warnings hold up in a new clinic? (open data only)
 No hospital data needed. **1,702 people with type 1 diabetes, 11 cohorts, 47,658 patient-days, 34,401 lows** (DiaData, CC BY-NC 4.0), plus 97
@@ -246,18 +259,18 @@ https://claude.ai/artifact/C5kyMjDBAbNEc2inqmgy5r
 | Model | MAE | RMSE | Coverage | Adaptive coverage |
 |---|---|---|---|---|
 | No change | 15.8 | – | – | – |
-| Ridge | 10.9 | 19.2 | 90.8% | 90.2% |
+| Ridge | 10.9 | 19.1 | 90.8% | 90.2% |
 | Neural network | 10.6 | 17.0 | 88.9% | 90.0% |
 | Ensemble | 10.1 | 17.4 | 90.6% | 90.0% |
 
 Synthetic data only: it shows the pipeline works, not clinical performance. Lows are rare, so sensitivity rests on
-few events. Real-data validation is the next milestone. See `docs/EVIDENCE.md`.
+few events. Real data: the main study and the Shanghai validation above. See `docs/EVIDENCE.md`.
 
 ## Gaps in the field and what this repo does about them
 Gaps from `artificial-intelligence-in-diabetes_f8662e.pdf` and 2025–26 literature (sources in `docs/EVIDENCE.md`).
 | Gap | What GlucoSentinel does | Still open |
 |---|---|---|
-| Prediction models rarely validated externally or prospectively | External validation on Shanghai T1DM/T2DM (122 records); patient-grouped CV; persistence baseline always shown | Multi-site, prospective (Ajou protocol); OhioT1DM (DUA) |
+| Prediction models rarely validated externally or prospectively | 11 type 1 cohorts, each predicted by models trained on the others (1,702 people); Shanghai T1DM/T2DM (122 records); no-change baseline always shown | Confirmation in four unopened cohorts; a prospective study; OhioT1DM (DUA) |
 | Black-box deep learning, low clinician trust | Ridge baseline next to the network; occlusion attributions; physiological rate cap | Clinician usability study |
 | Point forecasts with no uncertainty | Split-conformal intervals, coverage reported | — |
 | Average coverage hides failure in the hypo range (equity across glucose levels) | Per-band (Mondrian) calibration; coverage by band and night/day | Demographic subgroups need real cohorts |
