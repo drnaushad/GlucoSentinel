@@ -53,7 +53,7 @@ Same data as the main study, so this is a check of the app, not a new validation
 
 ## Run
 ```bash
-node --test                              # 76 tests
+node --test                              # 79 tests
 node scripts/evaluate.js                 # synthetic 28-day evaluation (JSON)
 node scripts/evaluate.js my_cgm.csv --horizon 30 --alpha 0.1 --model ensemble --mondrian
 node scripts/evaluate.js --compare                 # all models, same split
@@ -104,7 +104,8 @@ value was opened: [docs/ANALYSIS_PLAN.md](docs/ANALYSIS_PLAN.md). Results: `resu
 | Type 1 → type 2 | Fails: observed/expected 0.38 |
 | Repair: how much local data? | 20 patients × 14 days brought ≥90% of draws within limits in 6 of 7 cohorts; in the closed-loop trial DCLP3 the figure was 84–88%. All 7 were already within limits before repair, and small samples (5 patients × 3 days) made them worse |
 
-Found afterwards, so **still to be confirmed** ([docs/CONFIRMATION_PLAN.md](docs/CONFIRMATION_PLAN.md), four unopened cohorts):
+Found afterwards, so **still to be confirmed** in four unopened cohorts. The plan is public: [osf.io/96wap](https://osf.io/96wap), [doi:10.17605/OSF.IO/96WAP](https://doi.org/10.17605/OSF.IO/96WAP)
+([docs/CONFIRMATION_PLAN.md](docs/CONFIRMATION_PLAN.md); details fixed before opening the data: [docs/CONFIRMATION_UPDATE.md](docs/CONFIRMATION_UPDATE.md); script `scripts/confirm.py`):
 - Two numbers (glucose now, change over 15 min) do as well as the planned network: network minus two-number −0.5 points (−1.4 to 0.4).
 - One line of arithmetic, *now minus the last 15-min fall is below 70*, caught 79% of lows with 0.76 false alerts per 24 h; the 80 mg/dL alarm caught 70% with 0.92.
 - **The gain depends on the alarm** (two-number model, equal false alerts): +22 points over an alarm at 75 mg/dL, +16 at 80, +10 at 85, +5 at 90, +2 at 100, +7 over a straight-line alarm.

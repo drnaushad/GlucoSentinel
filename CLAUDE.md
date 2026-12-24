@@ -33,6 +33,7 @@ calibrated uncertainty and personalization is under-served relative to retinal i
 - Clinic-brief pattern recurrence: `node scripts/patterns.js data/shanghai --out results/patterns.json`
 - Transport study (main paper, DiaData): `python3 -P scripts/transport.py selftest|fit|score|explore|freeze`; `prep` reads downloads, so run it with `-I`. Steps in README
 - Robustness checks (exploratory, GPU, ~70 min): `scripts/robust.py prep|fit|score`. Never quote the +15/+16 gain without its comparator, the 80 mg/dL alarm: it is about +5 against 90. Never write that two readings "match deep learning": a larger 5-minute network is 3.1 points better (1.3–5.0)
+- Stage 2 confirmation: `scripts/confirm.py selftest|rehearse|power|fetch|check|run` (usage in the file)
 - Evidence: `node scripts/evidence.js --intervention cgm --outcome hypo --population t1d [--out f]` | `--bench` | `--library` | `--raters`
 - Mining: `node scripts/mine.js --intervention aid --outcome tir --population t1d [--out f]` | `--bench` | `--library`
 
@@ -66,7 +67,7 @@ calibrated uncertainty and personalization is under-served relative to retinal i
 - Glucose values in text go through `gs()` or `{70}`/`{u}` tokens so both units work. A local copy makes no network request on its own.
 - Clinic brief: missing data is "Insufficient", never "not seen". Questions only, no treatment suggestions.
 - The rule-based narrative (no LLM) stays available and is the default; LLMs are optional.
-- Main study: the plan above "Deviations" in `docs/ANALYSIS_PLAN.md` is hash-locked by a test. **Never open AZT1D, T1D-UOM, BrisT1D or the Meal Time Observational Study** before `docs/CONFIRMATION_PLAN.md` is publicly registered. `results/frozen-models.json` and `results/frozen-larger-gru.npz` are not refitted. Say "to be confirmed" for the two-number model and the one-line rule until then.
+- Main study: the plan above "Deviations" in `docs/ANALYSIS_PLAN.md` is hash-locked by a test. `docs/CONFIRMATION_PLAN.md` is public (osf.io/96wap) and hash-locked. **Never open AZT1D, T1D-UOM, BrisT1D or the Meal Time Observational Study** before `docs/CONFIRMATION_UPDATE.md` is on OSF too; then `scripts/confirm.py` fetch, check, run, once. A change to `confirm.py` after that is for reading files only and is logged in the update with its new hash. `results/frozen-models.json` and `results/frozen-larger-gru.npz` are not refitted. Say "to be confirmed" for the two-number model and the one-line rule until then.
 - Two-number risk figures are for type 1 diabetes only (about 3× too high in type 2).
 - Synthetic data is labelled synthetic wherever it appears. No real patient data in the repo.
 - LLMs write language only. Numbers come from `core.js`; `checkGrounding` and `safetyFlags` run on every output. Only a text with no treatment word (`treatmentWords`) is labelled clean. A reply that was cut off, refused or empty is an error, never shown. Send `llmSummary` (aggregate) only, never raw readings or identifiers. API keys live in env vars on the server, never in the browser or repo.

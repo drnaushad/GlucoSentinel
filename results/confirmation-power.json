@@ -1,0 +1,21 @@
+{
+ "draws": 1000,
+ "people": [
+  25,
+  17,
+  20,
+  28
+ ],
+ "confirmed": {
+  "rule": 0.141,
+  "two": 0.997,
+  "planned": 0.978,
+  "larger": 0.228
+ },
+ "bootstrapAlone": {
+  "rule": 0.816,
+  "two": 1.0,
+  "planned": 1.0,
+  "larger": 0.462
+ }
+}
