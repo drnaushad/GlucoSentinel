@@ -40,4 +40,12 @@ With four cohorts the Hartung-Knapp interval is wide, so tests 1 and 3b will pro
 The rules are not loosened. "Not confirmed" for these two tests will be reported as "not shown", not as evidence that the finding is false.
 
 ## Changes after this update
-None.
+1. **24 December 2026, reading code for AZT1D, before the analysis was run.** The data were downloaded after this update was public and only their
+   structure was checked (people, readings, spacing, unreadable cells, file names, columns, dates). No low-glucose count and no result was seen.
+   The script counted 26 people in AZT1D instead of 25. The archive also holds three leftover working tables in its folder "Visual Statistics"
+   (one filed under Subject 3 but named Subject 12, two copies filed under Subject 20 but named Subject 65). They would have mixed one person's
+   readings into another person's record and counted one person twice. The script now reads only the folder "CGM Records", which the dataset's
+   README names as the main data. AZT1D changes from 26 to 25 people and from 344,179 to 306,712 readings; the 37,467 readings removed are exactly
+   the rows of those three tables. The other three datasets are unchanged. One condition was added to one line of scripts/confirm.py. Its new SHA-256 is
+   6401aed6b0b9f980c1d1c43788b34a33d2013cb953afd120940f75662d96f522. With it, the 33 published Stage 1 estimates are again reproduced exactly.
+   Tests, limits and models are unchanged.

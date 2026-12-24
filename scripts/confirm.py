@@ -55,7 +55,7 @@ def read(cohort, path):
             b = os.path.basename(n)[:-4]
             if cohort == 'T1D-UOM' and re.fullmatch(r'UoMGlucose(\d+)', b): L.append((b[10:], pd.read_csv(z.open(n), dtype=str), 'bg_ts', 'value', MMOL))
             if cohort == 'BrisT1D' and re.fullmatch(r'P\d+', b) and 'processed_state' in n: L.append((b, pd.read_csv(z.open(n), dtype=str, usecols=['timestamp', 'bg']), 'timestamp', 'bg', MMOL))
-            if cohort == 'AZT1D':
+            if cohort == 'AZT1D' and '/CGM Records/' in n:
                 h = pd.read_csv(z.open(n), dtype=str, nrows=0).columns; v = [c for c in h if c.strip() == 'CGM'] or [c for c in h if 'CGM' in c]; who = re.findall(r'\d+', b) or re.findall(r'\d+', os.path.dirname(n))
                 if 'EventDateTime' in h and len(v) == 1: L.append((who[-1], pd.read_csv(z.open(n), dtype=str, usecols=['EventDateTime', v[0]]), 'EventDateTime', v[0], 1))
     for p, d, a, b, f in L: t, g, m = table(d, a, b, f); lost += m; out.setdefault(p, []).append((t, g))
