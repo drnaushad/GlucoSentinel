@@ -6,12 +6,12 @@ tests, limits, models and data are unchanged. This update fills in details the p
 ## Script
 scripts/confirm.py, SHA-256 2678f9ac918df13f856200f8e85e4b84efd44c1d059af62ec23af4e172bbbf05.
 It uses the registered transport.py, robust.py and frozen models unedited. It was tested on Stage 1 data only: Stage 1 people written in the four
-new file layouts gave the same data as in Stage 1, and 33 published Stage 1 estimates with their intervals were reproduced exactly.
+new file layouts gave the same data as in Stage 1 (for the two mmol/L layouts, up to rounding to 0.1 mmol/L), and 33 published Stage 1 estimates with their intervals were reproduced exactly.
 
 ## Details the plan left open
 1. **Pooled bootstrap.** People are resampled within each cohort (500 samples; seeds 1 to 4 in the order AZT1D, T1D-UOM, BrisT1D, Meal Time).
-   Cohort estimates are averaged with fixed weights: number of low events for lows caught, monitored time for false alerts. This is how
-   the registered robust.py pooled its three non-US cohorts. Intervals are the 2.5th and 97.5th percentiles.
+   Cohort estimates are averaged with fixed weights: number of low events for lows caught, as the registered robust.py did for its three
+   non-US cohorts, and monitored time for false alerts. Intervals are the 2.5th and 97.5th percentiles.
 2. **Verdicts.** Every condition of a test must hold in both poolings (REML with Hartung-Knapp, and the bootstrap).
 3. **Equal false alerts.** Interpolation along each model's curve, as for the planned Stage 1 outcome.
 4. **Which cohorts are pooled.** As in Stage 1: at least 10 people with 3 days of decision points, and at least 50 low events. A cohort below that is
