@@ -1,0 +1,15 @@
+{
+ "people": 3186,
+ "runs": {
+  "5 min": 24447020,
+  "15 min": 9513926
+ },
+ "acrossCohorts": 0,
+ "within": {
+  "DDATSHR": 1,
+  "HUPA-UCM": 2,
+  "RT-CGM": 9,
+  "T1D-UOM": 1,
+  "Loop": 1
+ }
+}

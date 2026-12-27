@@ -38,6 +38,8 @@ calibrated uncertainty and personalization is under-served relative to retinal i
 - Stage 2 confirmation: `scripts/confirm.py selftest|rehearse|power|fetch|check|run` (usage in the file)
 - Correction test (exploratory, failed its rule): `python3 -I scripts/correct.py data/confirm results/correction.json`
 - Own-record model: `python3 -I scripts/own.py selftest|run`, control `scripts/own_control.py`; registered test `scripts/stage3.py` (run once, never again)
+- Review checks (exploratory): `python3 -I scripts/review.py selftest|run|earlier`. Next to any gain over the 80 mg/dL alarm, say that it is only 1 to 3 points over a simple 20-minute predictive alert. With the own record about 1 person in 4 is still outside 0.80–1.25 and risks of 60% or more are too high
+- Benchmark (exploratory, all 19 type 1 cohorts): `python3 -I scripts/benchmark.py selftest|copies|fit|shuffle|score` (usage in the file; `fit` needs the GPU, about 1 h). Say: the two-number model equals a simple line with a 10-minute look-ahead (+0.2 points, 0.0–0.3), so never claim its warning is better than a well-set simple alert. Larger network x own record was best on warnings and risk, but was chosen after seeing the scores: no claim and no app change without a registered test on new data
 - Study map: `python3 -I scripts/landscape.py harvest|fulltext|code <dir>`. Results by group: `scripts/equity.py`
 - Evidence: `node scripts/evidence.js --intervention cgm --outcome hypo --population t1d [--out f]` | `--bench` | `--library` | `--raters`
 - Mining: `node scripts/mine.js --intervention aid --outcome tir --population t1d [--out f]` | `--bench` | `--library`

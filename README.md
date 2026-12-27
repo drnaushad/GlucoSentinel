@@ -206,6 +206,16 @@ All three were also confirmed with the model learned only from 64 people outside
 more lows; the two-number risk was already within 0.80–1.25 in three of these four studies; in children (DCLP5) high risks are still too high and low ones too low (calibration slope 0.70); all four are US studies, mostly on closed loop; no patient benefit was tested.
 In the app (`own` in `app/warn.js`): only the risk figure on the patient page, only with 7 days and 288 earlier points, at most the last 42 days. Alerts do not use it, so a quiet past never removes a warning. The app gives the study code's figure to within 0.000002 (212 people from DCLP5 and FLAIR).
 
+**Review checks (exploratory, after the registered result; [docs/REVIEW_CHECKS.md](docs/REVIEW_CHECKS.md)).** The two-number model catches only 1 to 3 points more lows than a simple alert that extends the last
+change by 20 minutes and warns below 70 mg/dL: +3.2 (2.2–4.1) in 11 cohorts, +1.5 (−2.5 to 5.5) in Stage 2, +1.0 (−1.2 to 3.3) in Stage 3. With the own record, 72% of people have a figure within 0.80–1.25
+(40% with two numbers), and risks of 60% or more are still too high (44–59% happen). A formula without fitting does as well. Results: `results/review.json`, `results/review-earlier.json`, script `scripts/review.py`.
+
+**Benchmark on all 19 type 1 cohorts (exploratory, 26 December 2026; [docs/BENCHMARK_PLAN.md](docs/BENCHMARK_PLAN.md), `scripts/benchmark.py`).** Ten warning methods on the same decision points, at the false alerts of the 80 mg/dL alarm.
+A simple line (last 15-minute change continued, look-ahead of 10 minutes chosen on the training cohorts) equals the two-number model: +0.2 points (0.0 to 0.3). So the two-number model has no useful advantage over a well-set simple alert.
+Models that read 4 h of 5-minute readings are better: larger network +4.2 points over the line in all 19 (2.9 to 5.5), +6.1 in the eight later cohorts (4.5 to 7.7). The own-record risk has the best observed/expected for its size (95% prediction interval 0.87 to 1.08, against 0.60 to 1.31 for two numbers).
+Larger network x own record, a formula without fitting, was best on both: +7.0 points over the line in the eight later cohorts (5.0 to 9.0), 78% of people within 0.80 to 1.25 (39% with two numbers). This combination was chosen after the scores were seen: it needs a registered test on new data.
+Integrity: no recording appears in two cohorts; 14 pairs of identifiers inside five cohorts share readings (results without the repeats: `results/benchmark-once.json`, same conclusions); 200 models trained on shuffled outcomes average an AUROC of 0.51.
+
 Data: MetaboNet 1.3 ([doi:10.1177/19322968261441637](https://doi.org/10.1177/19322968261441637)), non-commercial research use only. The source of the data is the Jaeb Center for Health Research; the analyses, content and conclusions are the authors' own and were not reviewed or approved by the Jaeb Center or the study groups.
 
 ## Clinic brief: which patterns are real enough to raise
