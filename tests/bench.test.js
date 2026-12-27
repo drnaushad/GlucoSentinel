@@ -4,7 +4,7 @@ const open = (text, over) => { const t = A.table(text), m = { ...B.guess(t.head)
 const lines = fn => { const L = D.split('\n'); return [L[0], ...L.slice(1).map((l, i) => { const q = l.split(','); return fn(q, i, L).join(','); })].join('\n'); };
 test('the app gives the results of the study code in all 19 cohorts', () => {
   const J = JSON.parse(f('results/bench-check.json')), S = JSON.parse(f('results/benchmark.json')), L = J.largestDifference; assert.deepEqual(Object.keys(J.cohorts).sort(), Object.keys(S.cohorts).sort());
-  assert.ok(L.caught < 0.003 && L.falseAlerts < 0.002 && L.oe < 0.002 && L.oeOwn < 0.002 && L.auroc < 0.001 && L.interval < 0.02);
+  assert.ok(L.caught < 0.003 && L.falseAlerts < 0.002 && L.oe < 0.002 && L.oeOwn < 0.002 && L.auroc < 0.001 && L.interval < 0.02 && L.early < 0.01);
   for (const [k, r] of Object.entries(J.cohorts)) { const s = S.cohorts[k].all; assert.equal(r.people[0], s.people); assert.ok(Math.abs(r.lows[0] / s.lows - 1) < 0.005); assert.equal(r.big.caught[1], +s.arms.big.caught80.est.toFixed(5)); }
 });
 test('lows, false alerts and points agree with the scan of the clinic check, written separately', () => {
@@ -14,7 +14,7 @@ test('lows, false alerts and points agree with the scan of the clinic check, wri
 });
 test('the trend alert against itself is no better, noise is worse, and a score that knows the future is flagged', () => {
   const same = B.test(open(lines((q, i, L) => { const p = L[i].split(','); return [q[0], q[1], q[2], p[0] === q[0] ? -(+q[2] + (10 / 15) * (q[2] - p[2])) : '']; }))); assert.ok(Math.abs(same.gain.est) < 1e-9); assert.equal(same.warn, 'Same'); assert.equal(same.risk, undefined);
-  const r = A.rng(5), noise = B.test(open(lines(q => [q[0], q[1], q[2], r().toFixed(4)]))); assert.equal(noise.warn, 'Worse');
+  const r = A.rng(5), noise = B.test(open(lines(q => [q[0], q[1], q[2], r().toFixed(4)]))); assert.equal(noise.warn, 'Worse'); assert.ok(noise.earlyGain.ci[1] < 0); assert.ok(Math.abs(same.earlyGain.est) < 0.1);
   const oracle = B.test(open(lines((q, i, L) => { const n = [L[i + 2], L[i + 3]].map(l => (l || '').split(',')).filter(p => p[0] === q[0]); return [q[0], q[1], q[2], n.some(p => +p[2] < 70) ? 0.99 : 0.01]; }))); assert.ok(oracle.leak); assert.equal(oracle.warn, 'Better');
 });
 test('risks that run high are found, and the own record moves them toward the truth using the past only', () => {
@@ -39,4 +39,13 @@ test('a file with several people is never read as one patient', () => {
   const mk = (h, id) => [h, ...Array.from({ length: 200 }, (_, i) => `${id(i)},2026-01-0${1 + Math.floor(i / 100)} ${String(Math.floor((i % 100) / 12)).padStart(2, '0')}:${String(((i % 100) % 12) * 5).padStart(2, '0')},120`)].join('\n');
   assert.match(GS.problem(GS.parseCSV(mk('patient_id,time,glucose', i => `p${i % 2}`))), /readings of 2 people/); assert.match(GS.problem(GS.parseCSV(mk('id,time,glucose', i => i % 3))), /3 people/);
   for (const [h, id] of [['ID,time,glucose', i => i], ['Patient ID,time,glucose', () => 7]]) { const r = GS.parseCSV(mk(h, id)); assert.equal(GS.problem(r), ''); assert.equal(r.length, 200); }
+});
+test('early notice: a scan written separately gives the same share, and the page quotes the result files', () => {
+  // one cut-off, plain loops: lows with an alert 30, 45 or 60 minutes before
+  const cut = -c.at.cut, by = {}; let hit = 0; for (const p of d.P) by[p.id] = p; for (const p of d.P) { const on = new Set(p.u.filter((_, j) => p.s.model[j] >= c.at.cut)); for (const e of p.ev) if ([2, 3, 4].some(k => on.has(e - k))) hit++; }
+  assert.ok(cut < 0 && Math.abs(hit / d.lows - c.earlyModel.est) < 0.03 && c.earlyModel.est <= c.model.est);
+  const E = JSON.parse(f('results/depth-early.json')), W = JSON.parse(f('results/depth.json')), h = f('app/index.html'), plan = require('crypto').createHash('sha256').update(fs.readFileSync(path.join(__dirname, '../docs/DEPTH_CHECKS.md'))).digest('hex'), n = x => (100 * x).toFixed(1), t = v => `${n(v.est)} points`, r = v => `(${n(v.ci[0])} to ${n(v.ci[1])})`;
+  assert.equal(E.plan, plan); assert.equal(W.plan, plan); const a = E.minus.notice30.ownBig.meta, b = E.stage4.minusEarly.notice30.ownBig; assert.ok(h.includes(`${n(a.est)} points more ${r(a).replace(')', '')}`) && h.includes(`${t(b)} ${r(b)}`));
+  assert.ok(h.includes(`flagged ${Math.round(100 * E.caught.notice30.ownBig.meta.est)}% of lows at least 30 minutes ahead, against ${Math.round(100 * E.caught.notice30.trendEarly.meta.est)}%`)); assert.ok(Object.values(E.byCohort).every(v => v.ownBig.est > 0)); assert.ok(E.minus.notice30.two.meta.ci[0] < 0);
+  const H = W.why.heldOut; assert.ok(h.includes(`${H.firstWeek.within} of 19 data sets within the limits, against ${H.none.within} without`));
 });

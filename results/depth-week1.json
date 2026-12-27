@@ -1,0 +1,116 @@
+{
+ "CITY": {
+  "stage": 1,
+  "people": 153,
+  "median": 0.031,
+  "mean": 0.049
+ },
+ "DDATSHR": {
+  "stage": 1,
+  "people": 16,
+  "median": 0.0347,
+  "mean": 0.0405
+ },
+ "DLCP3": {
+  "stage": 1,
+  "people": 169,
+  "median": 0.0265,
+  "mean": 0.0355
+ },
+ "HUPA-UCM": {
+  "stage": 1,
+  "people": 23,
+  "median": 0.0791,
+  "mean": 0.0938
+ },
+ "PEDAP": {
+  "stage": 1,
+  "people": 103,
+  "median": 0.0242,
+  "mean": 0.0309
+ },
+ "RBG": {
+  "stage": 1,
+  "people": 218,
+  "median": 0.0387,
+  "mean": 0.049
+ },
+ "RT-CGM": {
+  "stage": 1,
+  "people": 446,
+  "median": 0.0365,
+  "mean": 0.0583
+ },
+ "SENCE": {
+  "stage": 1,
+  "people": 142,
+  "median": 0.0418,
+  "mean": 0.0509
+ },
+ "SHD": {
+  "stage": 1,
+  "people": 186,
+  "median": 0.0583,
+  "mean": 0.0724
+ },
+ "ShanghaiT1D": {
+  "stage": 1,
+  "people": 13,
+  "median": 0.0298,
+  "mean": 0.0592
+ },
+ "WISDM": {
+  "stage": 1,
+  "people": 206,
+  "median": 0.0524,
+  "mean": 0.0662
+ },
+ "AZT1D": {
+  "stage": 2,
+  "people": 25,
+  "median": 0.0075,
+  "mean": 0.0155
+ },
+ "T1D-UOM": {
+  "stage": 2,
+  "people": 17,
+  "median": 0.0169,
+  "mean": 0.0218
+ },
+ "BrisT1D": {
+  "stage": 2,
+  "people": 20,
+  "median": 0.018,
+  "mean": 0.0235
+ },
+ "MealTime": {
+  "stage": 2,
+  "people": 28,
+  "median": 0.0204,
+  "mean": 0.0316
+ },
+ "Loop": {
+  "stage": 3,
+  "people": 826,
+  "median": 0.0254,
+  "mean": 0.0375
+ },
+ "IOBP2": {
+  "stage": 3,
+  "people": 303,
+  "median": 0.0158,
+  "mean": 0.0197
+ },
+ "FLAIR": {
+  "stage": 3,
+  "people": 112,
+  "median": 0.0213,
+  "mean": 0.0245
+ },
+ "DCLP5": {
+  "stage": 3,
+  "people": 99,
+  "median": 0.0105,
+  "mean": 0.0165
+ }
+}

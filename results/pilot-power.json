@@ -1,0 +1,38 @@
+{
+ "status": "planning, optimistic",
+ "people": 1341,
+ "lowsPerPerson": 12.1,
+ "n": {
+  "20": {
+   "early": 0.962,
+   "average": 0.972,
+   "both": 0.938,
+   "intervalWidth": 0.148
+  },
+  "30": {
+   "early": 0.998,
+   "average": 0.998,
+   "both": 0.996,
+   "intervalWidth": 0.124
+  },
+  "40": {
+   "early": 1.0,
+   "average": 1.0,
+   "both": 1.0,
+   "intervalWidth": 0.11
+  },
+  "60": {
+   "early": 1.0,
+   "average": 1.0,
+   "both": 1.0,
+   "intervalWidth": 0.09
+  },
+  "80": {
+   "early": 1.0,
+   "average": 1.0,
+   "both": 1.0,
+   "intervalWidth": 0.079
+  }
+ },
+ "effectHere": 0.1533
+}
