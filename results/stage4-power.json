@@ -1,0 +1,82 @@
+{
+ "note": "shares of simulated tests that pass; drawn from opened cohorts, on which this model was chosen, so optimistic",
+ "sims": 1000,
+ "designs": {
+  "all three sets": {
+   "warnings": 0.82,
+   "average": 0.991,
+   "people": 1.0,
+   "allThree": 0.814,
+   "gainAboveZero": 0.974,
+   "twoNumbersCalledBetter": 0.0,
+   "lows": 718.029,
+   "gain": 0.068,
+   "oe": 0.949,
+   "gainMiddle95": [
+    0.031,
+    0.116
+   ],
+   "oeMiddle95": [
+    0.868,
+    1.018
+   ]
+  },
+  "CTR3 and OhioT1DM": {
+   "warnings": 0.801,
+   "average": 0.989,
+   "people": 1.0,
+   "allThree": 0.794,
+   "gainAboveZero": 0.969,
+   "twoNumbersCalledBetter": 0.0,
+   "lows": 683.332,
+   "gain": 0.069,
+   "oe": 0.953,
+   "gainMiddle95": [
+    0.031,
+    0.119
+   ],
+   "oeMiddle95": [
+    0.867,
+    1.023
+   ]
+  },
+  "CTR3 only": {
+   "warnings": 0.697,
+   "average": 0.881,
+   "people": 0.996,
+   "allThree": 0.65,
+   "gainAboveZero": 0.849,
+   "twoNumbersCalledBetter": 0.0,
+   "lows": 477.57,
+   "gain": 0.067,
+   "oe": 0.944,
+   "gainMiddle95": [
+    0.017,
+    0.14
+   ],
+   "oeMiddle95": [
+    0.834,
+    1.036
+   ]
+  },
+  "four sets of 100 people": {
+   "warnings": 1.0,
+   "average": 1.0,
+   "people": 1.0,
+   "allThree": 1.0,
+   "gainAboveZero": 1.0,
+   "twoNumbersCalledBetter": 0.0,
+   "lows": 6372.946,
+   "gain": 0.083,
+   "oe": 0.959,
+   "gainMiddle95": [
+    0.074,
+    0.092
+   ],
+   "oeMiddle95": [
+    0.949,
+    0.969
+   ]
+  }
+ }
+}

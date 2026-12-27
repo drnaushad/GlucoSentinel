@@ -216,6 +216,8 @@ Models that read 4 h of 5-minute readings are better: larger network +4.2 points
 Larger network x own record, a formula without fitting, was best on both: +7.0 points over the line in the eight later cohorts (5.0 to 9.0), 78% of people within 0.80 to 1.25 (39% with two numbers). This combination was chosen after the scores were seen: it needs a registered test on new data.
 Integrity: no recording appears in two cohorts; 14 pairs of identifiers inside five cohorts share readings (results without the repeats: `results/benchmark-once.json`, same conclusions); 200 models trained on shuffled outcomes average an AUROC of 0.51.
 
+**Next test (Stage 4, draft, not registered or run; [docs/STAGE4_PLAN.md](docs/STAGE4_PLAN.md)).** The larger network with the person's own record, frozen, in three open sets not yet opened (52 people). In simulations 81% of such samples passed all three tests; this is optimistic, because the model was chosen on the same cohorts.
+
 Data: MetaboNet 1.3 ([doi:10.1177/19322968261441637](https://doi.org/10.1177/19322968261441637)), non-commercial research use only. The source of the data is the Jaeb Center for Health Research; the analyses, content and conclusions are the authors' own and were not reviewed or approved by the Jaeb Center or the study groups.
 
 ## Clinic brief: which patterns are real enough to raise
