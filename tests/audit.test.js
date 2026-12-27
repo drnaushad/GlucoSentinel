@@ -57,3 +57,12 @@ test('Stage 3: the plan names the exact models and script, and the app and READM
   for (const k of ['two', 'own']) assert.ok(md.includes(oe(k).join(' | '))); assert.ok(md.includes(C.map(c => pt(c.gain.est)).join(' | '))); assert.ok(md.includes(C.map(c => `${Math.round(100 * c.two.people.within2)}% → ${Math.round(100 * c.own.people.within2)}%`).join(' | '))); assert.ok(md.includes(`${n('people')} people, ${n('lows')} lows`));
   const g = J.main.lowsCaughtChange.meta, a = J.main.average.reml; assert.ok(md.includes(`${pt(g.est)} (${pt(g.ci[0])} to ${(100 * g.ci[1]).toFixed(1)})`)); assert.ok(md.includes(`${a.est.toFixed(2)} (${a.ci.map(x => x.toFixed(2)).join('–')})`));
 });
+test('Stage 4: the plan, script and models are the registered ones, and the README gives the result as it fell', () => {
+  const sha = p => require('crypto').createHash('sha256').update(fs.readFileSync(path.join(__dirname, '..', p))).digest('hex'), plan = f('docs/STAGE4_PLAN.md'), md = f('README.md'), J = JSON.parse(f('results/stage4.json')), m = J.main;
+  for (const p of ['scripts/stage4.py', 'scripts/benchmark.py', 'scripts/stage3.py', 'results/frozen-larger-gru.npz']) assert.ok(plan.includes(sha(p)), p);
+  assert.equal(J.plan, sha('docs/STAGE4_PLAN.md')); assert.equal(J.registration, 'https://osf.io/tbpy7'); assert.equal(J.verdict, 'not confirmed'); assert.deepEqual(m.verdicts, { warnings: false, average: true, people: true });
+  for (const w of Object.values(J.without)) assert.deepEqual(w.verdicts, m.verdicts);
+  const n = (x, k, d) => (x < 0 ? '−' : '') + Math.abs(k * x).toFixed(d), ci = (v, k, d) => `${n(v[0], k, d)} (${n(v[1], k, d)} to ${n(v[2], k, d)})`;
+  assert.ok(md.includes(`+${ci(m.gainOverLine, 100, 1)} | not passed`)); assert.ok(md.includes(`${ci(m.observedExpected, 1, 2)} | passed`)); assert.ok(md.includes(`${ci(m.spreadMinusTwo, 1, 2)} | passed`));
+  assert.ok(md.includes(`${m.people} people, ${m.lows.toLocaleString('en-US')} lows`)); assert.ok(md.includes(`${Math.round(100 * m.shareOfPeople.ownBig.within080to125)}% of people within 0.80–1.25, against ${Math.round(100 * m.shareOfPeople.two.within080to125)}%`));
+});

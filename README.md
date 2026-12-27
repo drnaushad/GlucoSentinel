@@ -213,12 +213,23 @@ change by 20 minutes and warns below 70 mg/dL: +3.2 (2.2–4.1) in 11 cohorts, +
 **Benchmark on all 19 type 1 cohorts (exploratory, 26 December 2026; [docs/BENCHMARK_PLAN.md](docs/BENCHMARK_PLAN.md), `scripts/benchmark.py`).** Ten warning methods on the same decision points, at the false alerts of the 80 mg/dL alarm.
 A simple line (last 15-minute change continued, look-ahead of 10 minutes chosen on the training cohorts) equals the two-number model: +0.2 points (0.0 to 0.3). So the two-number model has no useful advantage over a well-set simple alert.
 Models that read 4 h of 5-minute readings are better: larger network +4.2 points over the line in all 19 (2.9 to 5.5), +6.1 in the eight later cohorts (4.5 to 7.7). The own-record risk has the best observed/expected for its size (95% prediction interval 0.87 to 1.08, against 0.60 to 1.31 for two numbers).
-Larger network x own record, a formula without fitting, was best on both: +7.0 points over the line in the eight later cohorts (5.0 to 9.0), 78% of people within 0.80 to 1.25 (39% with two numbers). This combination was chosen after the scores were seen: it needs a registered test on new data.
+Larger network x own record, a formula without fitting, was best on both: +7.0 points over the line in the eight later cohorts (5.0 to 9.0), 78% of people within 0.80 to 1.25 (39% with two numbers). This combination was chosen after the scores were seen; its registered test (Stage 4, below) did not confirm it.
 Integrity: no recording appears in two cohorts; 14 pairs of identifiers inside five cohorts share readings (results without the repeats: `results/benchmark-once.json`, same conclusions); 200 models trained on shuffled outcomes average an AUROC of 0.51.
 
-**Next test (Stage 4, not run; [docs/STAGE4_PLAN.md](docs/STAGE4_PLAN.md)).** The larger network with the person's own record, frozen, in four open sets not yet opened (57 people). In simulations 84% of such samples passed all three tests; this is optimistic, because the model was chosen on the same cohorts.
+**Registered test (Stage 4), run once on 27 December 2026: not confirmed.** Plan public at [osf.io/tbpy7](https://osf.io/tbpy7) before any download ([docs/STAGE4_PLAN.md](docs/STAGE4_PLAN.md)). Frozen model: larger network x own record.
+Four open sets not opened before: CTR3 (30 people), OhioT1DM (12), SIESTA (5), PhysioCGM (10); 57 people, 1,358 lows, no one left out. "Confirmed" needed all three tests. Result: `results/stage4.json`, script `scripts/stage4.py`.
 
-Data: MetaboNet 1.3 ([doi:10.1177/19322968261441637](https://doi.org/10.1177/19322968261441637)), non-commercial research use only. The source of the data is the Jaeb Center for Health Research; the analyses, content and conclusions are the authors' own and were not reviewed or approved by the Jaeb Center or the study groups.
+| Test | Needed | Result (95% CI) | Verdict |
+|---|---|---|---|
+| Lows caught, model minus simple line with 10-minute look-ahead, at the false alerts of the 80 mg/dL alarm | at least 5 points | +3.4 (1.9 to 4.7) | not passed |
+| Observed/expected | whole interval within 0.80–1.25 | 0.97 (0.94 to 1.00) | passed |
+| Spread between people, model minus two numbers | below 0 | −0.17 (−0.25 to −0.08) | passed |
+
+The gain in warnings is real but smaller than the 5 points set in advance, and about half of what the benchmark suggested. No set changed a verdict when left out. The own record did not clearly add lows to the network alone (+0.6, −0.5 to 1.4); it improved the risk figure (84% of people within 0.80–1.25, against 54% with two numbers).
+The two-number model again equalled the line (0.0, −0.4 to 0.7). In SIESTA alone (33 lows) the model caught fewer lows than the line (−10.4, −15.7 to 6.7). By the plan, no overall claim is made and the app does not change. The simulated chance of passing, 84%, was too optimistic, as the plan warned.
+Nine of the ten PhysioCGM people had 76 to 90 days of readings, not up to 17 as the plan's table said; the registered limit of 42 days per person applied.
+
+Data: PhysioCGM ([doi:10.6084/m9.figshare.28136294](https://doi.org/10.6084/m9.figshare.28136294)), CC0. MetaboNet 1.3 ([doi:10.1177/19322968261441637](https://doi.org/10.1177/19322968261441637)), non-commercial research use only. The source of the data is the Jaeb Center for Health Research; the analyses, content and conclusions are the authors' own and were not reviewed or approved by the Jaeb Center or the study groups.
 
 ## Clinic brief: which patterns are real enough to raise
 Lows and highs in each 6-hour part of the day, each with a status. **Confirmed**: ≥3 days and ≥90% probability of happening on
