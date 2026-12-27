@@ -47,13 +47,16 @@
       const C = H.map((x, i) => i).filter(i => name.test(H[i]) && !NOTG.test(H[i])); if (H.length < 2 || !C.length) continue;
       let R = table(delim(lines[h])).slice(h + 1); if (R.some(r => r.includes('EGV'))) R = R.filter(r => r.includes('EGV')); // Dexcom: sensor rows, not calibrations or alert settings
       const g = C.map(i => ({ i, n: R.filter(r => ok(r, i)).length, p: HIST.test(H[i]) || /sensor/.test(H[i]) })).filter(c => c.n).sort((a, b) => b.p - a.p || b.n - a.n)[0]; if (!g) continue;
-      const when = clock(sample(R.filter(r => ok(r, g.i)))); if (when) return { R, gi: g.i, si: HIST.test(H[g.i]) ? C.find(i => i !== g.i && SCAN.test(H[i])) ?? -1 : -1, when };
+      const when = clock(sample(R.filter(r => ok(r, g.i)))); if (when) return { people: people(H, R.filter(r => ok(r, g.i))), R, gi: g.i, si: HIST.test(H[g.i]) ? C.find(i => i !== g.i && SCAN.test(H[i])) ?? -1 : -1, when };
     }
     const T = table(delim(lines[0] || '')), pair = i => r => r.length === 2 && ok(r, i) && isTime(r[1 - i]), gi = [1, 0].find(i => T.length > 1 && pair(i)(T[0]) && T.filter(pair(i)).length > 0.9 * T.length); // no header at all: only if the file is nothing but time and glucose. A header that names something else (heart rate, weight) is refused.
     return gi === undefined ? null : { R: T, gi, si: -1, when: r => r[1 - gi] };
   }
+  // Several people in one file must never become one record. A person column counts if two or more of its values have 12 readings or more; a plain "id" may number the rows instead.
+  function people(H, R) { let most = 1; H.forEach((h, i) => { if (!/^(patient|subject|person|participant)s?([ _.-]*(id|no|nr|number|code|name))?$|^(pt|p|usu)?[ _.-]?id$/.test(h)) return; const n = new Map(); for (const r of R) if (r[i]) n.set(r[i], (n.get(r[i]) || 0) + 1); most = Math.max(most, [...n.values()].filter(k => k >= 12).length); }); return most; }
   function parseCSV(text) {
     const L = layout(text.replace(/^\uFEFF/, '').split(/\r?\n/).filter(l => l.trim())); if (!L) return Object.assign([], { unit: 'mg/dL', skipped: 0 });
+    if (L.people > 1) return Object.assign([], { unit: 'mg/dL', skipped: 0, problem: `it holds readings of ${L.people} people. Save one file for each person` });
     const raw = L.R.filter(r => r[L.gi] || r[L.si]).map(r => ({ s: L.when(r), v: r[L.gi] || r[L.si], scan: !r[L.gi] }));
     // Day-first or month-first: the order that exists for every row; if both do, the one that keeps the record together; within a single day, day-first if written 02-11-2026 00:05 (month-first exports use am/pm or 2/11/2026 0:05).
     const read = dayFirst => { let bad = 0, a = Infinity, b = -Infinity; const t = raw.map(r => { const v = isEpoch(r.s) ? +r.s * (r.s.length === 10 ? 1000 : 1) : stamp(r.s, dayFirst); isFinite(v) ? (a = Math.min(a, v), b = Math.max(b, v)) : bad++; return v; }); return { t, bad, span: b - a }; };

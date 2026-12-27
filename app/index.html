@@ -38,7 +38,7 @@ input[type=file]{position:absolute;opacity:0;width:1px}
 input[type=text]{font-size:16px;min-height:44px;padding:0 12px;border:1.5px solid var(--edge);border-radius:8px;background:var(--bg);color:var(--ink);min-width:min(340px,100%)}
 .seg{display:inline-flex}.seg button{padding:0 12px;font-size:15px;border-radius:0}.seg button:first-child{border-radius:8px 0 0 8px}.seg button:last-child{border-radius:0 8px 8px 0}.seg button+button{margin-left:-1.5px}
 .seg button[aria-pressed=true],#evtabs button[aria-pressed=true]{background:var(--act);border-color:var(--act);color:var(--bg)}
-#rtabs{display:flex;gap:8px;overflow-x:auto;margin:16px 0 4px}#rtabs button{flex:none;border-radius:22px}#rtabs button[aria-pressed=true]{background:#fff;color:#152022;border-color:#fff}
+#rtabs{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 4px}#rtabs button{flex:none;border-radius:22px}#rtabs button[aria-pressed=true]{background:#fff;color:#152022;border-color:#fff}
 /* the answer */
 .hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:32px;align-items:center;margin-top:18px}
 .alert{display:flex;flex-direction:column;gap:8px}.say{font:800 clamp(32px,4.2vw,50px)/1.04 var(--f);text-wrap:balance}.big{font:800 clamp(50px,6vw,72px)/1 var(--f);font-variant-numeric:tabular-nums}
@@ -293,6 +293,8 @@ table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}th,t
         <li><b>No clear gain</b> at night, or in lows flagged 30 minutes ahead or more.</li>
         <li><b>Can a clinic correct the risks itself?</b> Not reliably. Afterwards we shifted them using 8 to 14 other people from the same data set. The average came right, but only 48% to 77% of tries landed within the limits, and we had asked for 80%. So the app offers no correction.</li>
         <li><b>Does the person’s own past help?</b> Yes for the risk figure, no for catching more lows. Two people with the same two readings can have different risks. In a first look, adding how often each person’s earlier readings were followed by a low moved lows in these four data sets from 0.60–0.74 to 0.87–1.02 times as often as expected. We then <a href="https://osf.io/mkwnj" target="_blank" rel="noopener">registered a test</a> in four other studies before opening them (1,386 people with type 1 diabetes). Lows came 0.93–0.99 times as often as expected, against 0.78–0.89 without the person’s past. The risk was within half to double for 97% of people instead of 81%. At equal false alerts it caught about as many lows as before. In children the highest risks were still too high. With at least a week of readings, the app uses it for the risk figure on the patient page, not for alerts.</li>
+        <li><b>Is it better than a simple trend alert?</b> No. In 19 data sets, an alert that continues the last change for 10 minutes caught as many lows (difference 0.2 points, 0.0 to 0.3). Most of the gain over the {80} alarm comes from following the trend.</li>
+        <li><b>Would a larger neural network do better?</b> A little. With the person’s own record it caught 3.4 points more lows than the trend alert (1.9 to 4.7) in a <a href="https://osf.io/tbpy7" target="_blank" rel="noopener">registered test</a> in 57 other people. We had asked for 5, so this was not confirmed, and the app does not use it.</li>
         <li>Nobody has tested whether patients do better with this warning.</li></ul>
     </details>
   <details class="sec np"><summary><h2>How it did in the first 11 cohorts</h2><span>1,702 people</span></summary>
@@ -321,7 +323,7 @@ table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}th,t
 <div id="v-research" hidden>
   <div class="band np">
     <h2>What does the research say?</h2>
-    <div id="rtabs" role="group" aria-label="Parts of the evidence page"><button type="button" data-r="evidence" aria-pressed="true">Trial by trial</button><button type="button" data-r="mine" aria-pressed="false">Combined results</button><button type="button" data-r="tested" aria-pressed="false">AI tested in patients</button><button type="button" data-r="landscape" aria-pressed="false">What AI studies leave out</button><button type="button" data-r="askbox" aria-pressed="false">Before you trust an AI tool</button><button type="button" data-r="auditbox" aria-pressed="false">Check a model</button></div>
+    <div id="rtabs" role="group" aria-label="Parts of the evidence page"><button type="button" data-r="evidence" aria-pressed="true">Trial by trial</button><button type="button" data-r="mine" aria-pressed="false">Combined results</button><button type="button" data-r="tested" aria-pressed="false">AI tested in patients</button><button type="button" data-r="landscape" aria-pressed="false">What AI studies leave out</button><button type="button" data-r="askbox" aria-pressed="false">Before you trust an AI tool</button><button type="button" data-r="auditbox" aria-pressed="false">Check a model</button><button type="button" data-r="benchbox" aria-pressed="false">Test a low warning</button></div>
     <div id="qbar"><div class="bar"><select id="evi" aria-label="Intervention"></select><select id="evo" aria-label="Outcome"></select><select id="evp" aria-label="Population"></select></div>
     <div class="bar" id="evcustom" hidden><label for="evterm" class="small">Intervention terms, separated by commas</label><input id="evterm" type="text" placeholder="metformin, glucophage"></div>
     <p class="small mute">Research results, not advice for one patient. Only the question is sent, never patient data.</p></div>
@@ -403,6 +405,26 @@ table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}th,t
       <li>The report follows the item numbers of <a href="https://doi.org/10.1136/bmj-2023-078378" target="_blank" rel="noopener">TRIPOD+AI</a>, the checklist for prediction models.</li>
       <li><b>If the risks are wrong, a quick local fix may not hold.</b> We tried one for our own low warning in four data sets, with 8 to 14 people to learn from. It was right on average, but landed within the limits in only 48% to 77% of tries, so we do not offer it.</li></ul></details>
   </section>
+  <section id="benchbox" class="np" hidden>
+    <h2>Is your low warning better than a simple alert?</h2>
+    <p>Most warnings look good next to a fixed {80} {u} alarm. The fair question is whether they beat an alert that only follows the trend. This test gives your model, the alarm and a trend alert the same number of false alerts, and counts the lows each one caught.</p>
+    <p>You need a CSV file with one row per reading: person, time (such as 2026-11-01 08:05), glucose, and the score your model gave at that moment. Leave the score empty where there is none.</p>
+    <p class="small mute">The file is read in this browser and never uploaded. The saved report holds totals only.</p>
+    <div class="bar"><label class="file pri" for="bnfile">Choose a CSV file<input type="file" id="bnfile" accept=".csv,.tsv,.txt"></label><button id="bndemo" type="button">Try it with invented data</button><button id="bnex" type="button" class="txt">Save the example file</button></div>
+    <p id="bnst" class="small" role="status"></p>
+    <div class="bar" id="bncols" hidden></div>
+    <div id="bnout"></div>
+    <div class="bar"><button id="bnsave" type="button" hidden>Save the report</button></div>
+    <details><summary>How it is worked out, and what it cannot tell you</summary><ul class="small">
+      <li><b>What to expect.</b> In our 19 data sets the trend alert caught 17.0 points more lows than the alarm. The best single model, a neural network reading four hours of 5-minute values, added 4.6 points to that (3.2 to 5.9, exploratory).</li>
+      <li><b>The trend alert</b> continues the last 15-minute change for 10 minutes. The 10 minutes came from our own data, not from your file.</li>
+      <li><b>A low</b> is two readings in a row, 15 minutes apart, below {70} {u}. It counts as caught if an alert came 15 to 60 minutes before it.</li>
+      <li><b>A false alert</b> has no reading below {70} from its start until 60 minutes after its last signal. Lows that people prevented count as false alerts.</li>
+      <li><b>The person’s own record.</b> From day 8, the risk is multiplied by (lows seen + 10) / (lows expected + 10) in that person’s earlier readings. If this helps your model, test it in new people before you use it.</li>
+      <li>Only the first 42 days of each person are used. At least 10 people and 50 lows are needed.</li>
+      <li><b>It cannot see</b> whether these people were new to the model, or whether a score used later readings. Either makes the result too good.</li>
+      <li>It agrees with our separate study code in all 19 data sets: lows caught within 0.3 points, observed over expected within 0.002.</li></ul></details>
+  </section>
 </div>
 </main>
 
@@ -423,6 +445,7 @@ table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}th,t
 <script src="landscape.js"></script>
 <script src="trials.js"></script>
 <script src="audit.js"></script>
+<script src="bench.js"></script>
 <script>
 {
   document.querySelector('main').innerHTML = document.querySelector('main').innerHTML.replace(/\{(\d+)\}/g, '<span data-g="$1">$1</span>').replace(/\{u\}/g, '<span class="un">mg/dL</span>');
@@ -766,7 +789,7 @@ table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}th,t
       ['When it says 10%, does it happen 10% of the time?', `${s.risk.calibration} of ${s.risk.n} risk studies (${pc(s.risk.calibration, s.risk.n)})`, '<b>Not reliably.</b> On average yes in the first 11 cohorts, but in four new data sets lows came only 0.62 to 0.73 times as often as it said. With a week of the person’s own readings added, four further data sets gave 0.93 to 0.99. Check your own under My clinic.'],
       ['How many false alarms will it give each day?', `${s.cgm.falsealarm} of ${s.cgm.n} glucose forecasts (abstracts, mostly)`, 'About 1.4 to 2.0 per 24 hours at a risk of 10%, in the first 11 cohorts.'],
       ['Does it work equally well for every group?', `${s.full.subgroup} of ${s.fulltext} (${pc(s.full.subgroup, s.fulltext)})`, 'Checked by age, sex and ethnicity. Only 22 Asian people.'],
-      ['Is the benefit larger than the harm or cost?', `${s.full.benefit} of ${s.fulltext} (${pc(s.full.benefit, s.fulltext)})`, 'Compared with a plain threshold alarm at the same number of false alerts. Cost not studied.'],
+      ['Is the benefit larger than the harm or cost?', `${s.full.benefit} of ${s.fulltext} (${pc(s.full.benefit, s.fulltext)})`, 'It catches more lows than a plain alarm at the same number of false alerts, but no more than a simple trend alert. Cost not studied.'],
       ['Did patients do better in a randomised trial?', `${s.trials} of ${s.studies} (${pc(s.trials, s.studies)})`, '<b>No. Not tested in patients yet.</b>']].map(r => `<tr>${r.map(c => `<td>${c}</td>`).join('')}</tr>`).join('')}</tbody>`;
     const d = s.dropped; $('lshow').textContent = `Europe PMC was searched on ${s.date} for artificial intelligence and diabetes in about 70 leading journals. Of ${s.found} papers found, ${s.papers} were kept: ${d['not about diabetes']} were not about diabetes, ${d['AI mentioned once only']} mentioned AI only once, ${d['off topic on reading the title']} were off topic on reading, and ${d['no abstract'] + d['notice, editorial or letter']} were notices, letters or had no abstract. ${s.reviews} of the kept papers are reviews. ${s.fulltext} original studies could be read in full.`;
     const re = () => { lsShown = 15; drawLs(); };
@@ -818,6 +841,35 @@ table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}th,t
   $('audex').addEventListener('click', () => save('example-model-check-synthetic.csv', 'text/csv', AU.demo()));
   $('audcols').addEventListener('change', auRun);
   $('audsave').addEventListener('click', () => save(`model-check${au.demo ? '-synthetic' : ''}-${au.info.date}.md`, 'text/markdown', AU.report(au.c, au.G, au.info)));
+
+  // ---- test a low warning against the alarm and a trend alert (app/bench.js)
+  let bn = null, bnJob = 0;
+  const BNL = { id: 'Person', t: 'Time', g: 'Glucose', s: 'Score of the model' }, bnClear = () => { $('bnout').innerHTML = ''; $('bnsave').hidden = true; };
+  function bnOpen(text, name, demo) {
+    const t = AU.table(text), g = BN.guess(t.head); bn = { t, name, demo }; $('bncols').hidden = false;
+    $('bncols').innerHTML = Object.entries(BNL).map(([k, l]) => `<label class="small">${l}<br><select id="bn_${k}"><option value="-1">Choose</option>${t.head.map((h, i) => `<option value="${i}"${i === g[k] ? ' selected' : ''}>${esc(h || `Column ${i + 1}`)}</option>`).join('')}</select></label>`).join(''); bnRun();
+  }
+  async function bnRun() {
+    const j = ++bnJob, m = Object.fromEntries(Object.keys(BNL).map(k => [k, +$(`bn_${k}`).value])); bnClear(); $('bnst').textContent = 'Working…'; await new Promise(r => setTimeout(r, 30)); if (j !== bnJob) return;
+    const d = BN.read(bn.t, m); if (d.problem) { $('bnst').textContent = `Not tested: ${bn.name}. The reason: ${d.problem}.`; return; }
+    const c = BN.test(d), n = x => x.toLocaleString('en'), p0 = x => `${f0(100 * x)}%`, p1 = x => `${x < 0 ? '−' : ''}${Math.abs(100 * x).toFixed(1)}`, r2 = x => `<b>${x.est.toFixed(2)}</b> (${x.ci[0].toFixed(2)} to ${x.ci[1].toFixed(2)})`, W = AU.WORD.right; bn.c = c; bn.info = { date: new Date().toLocaleDateString('en-CA'), left: d.left, blank: d.blank, unused: d.unused, demo: bn.demo };
+    $('bnst').textContent = `${bn.name}: ${n(c.people)} people, ${n(c.lows)} lows, ${n(Math.round(c.days))} days.${d.left ? ` ${n(d.left)} rows could not be read.` : ''}${d.blank ? ` ${n(d.blank)} times had no score and were left out for every method.` : ''}${d.mmol ? ' Glucose was read as mmol/L.' : ''}`;
+    const top = Math.max(1.5, Math.min(3, Math.ceil(2 * c.falseAlerts.est + 1) / 2)), C = c.curve.filter(q => q.x <= top), x = v => 46 + 300 * v / top, y = v => 262 - 246 * v, line = k => C.map((q, i) => `${i ? 'L' : 'M'}${x(q.x).toFixed(1)} ${y(q[k]).toFixed(1)}`).join(''), w = c.risk?.week;
+    $('bnout').innerHTML = `<h3 class="vd">${c.leak ? 'Too good to be true? Check that the score uses no later readings' : BN.TITLE[c.warn]}</h3>${c.few ? '<p class="note small">Fewer than 20 people or 100 lows. Treat everything below as unstable.</p>' : ''}
+      <div class="two"><div><table class="res"><thead><tr><th>At ${c.falseAlerts.est.toFixed(1)} false alerts per 24 h</th><th>Lows caught (95% range)</th></tr></thead><tbody>${[[`Alarm below ${gs(80)} ${un()}`, c.alarm], ['Trend alert', c.trend], ['This model', c.model]].map(([l, v]) => `<tr><td>${l}</td><td><b>${p0(v.est)}</b> (${p0(v.ci[0])} to ${p0(v.ci[1])})</td></tr>`).join('')}</tbody></table>
+      <p>Model minus trend alert: <b>${p1(c.gain.est)} points</b> (${p1(c.gain.ci[0])} to ${p1(c.gain.ci[1])}). Our study set 5 points as a useful gain.</p>
+      <p class="small">Half of the caught lows were flagged at least ${f0(c.at.minutes)} minutes ahead by the model, and at least ${f0(c.trendMinutes)} by the trend alert.</p></div>
+      <div><h3>Lows caught at each number of false alerts</h3><svg viewBox="0 0 360 300" style="width:100%;max-width:440px" role="img" aria-label="Lows caught against false alerts per 24 hours, for the model, the trend alert and the alarm">${[0, 0.5, 1].map(t => `<line x1="46" x2="346" y1="${y(t)}" y2="${y(t)}" stroke="var(--line)"/><text x="40" y="${y(t) + 4}" text-anchor="end">${f0(100 * t)}%</text>`).join('')}${[0, top / 2, top].map(t => `<text x="${x(t)}" y="280" text-anchor="${t ? (t === top ? 'end' : 'middle') : 'start'}">${+t.toFixed(2)}</text>`).join('')}<path d="${line('trend')}" fill="none" stroke="var(--mute)" stroke-width="2.5" stroke-dasharray="6 4"/><path d="${line('model')}" fill="none" stroke="var(--act)" stroke-width="2.5"/><circle cx="${x(Math.min(top, c.falseAlerts.est))}" cy="${y(c.alarm.est)}" r="5" fill="var(--ink)"/><text x="196" y="297" text-anchor="middle">False alerts per 24 h</text></svg><p class="small mute">Solid line: this model. Dashed line: trend alert. Dot: the ${gs(80)} ${un()} alarm.</p></div></div>
+      ${c.risk ? `<h3>Are the risk figures right?</h3><table class="cards"><thead><tr><th>Question</th><th>Answer</th><th>Figures (95% range)</th></tr></thead><tbody><tr><td>When it says 10%, does a low follow within 30 minutes 10% of the time?</td><td class="w"><b>${W[c.risk.right]}</b></td><td class="w small">Observed over expected ${r2(c.risk.oe)}</td></tr>
+      ${w ? `<tr><td>Would each person’s own record help?</td><td class="w"><b>${p0(w.shareAfter)} of people would have a right figure, instead of ${p0(w.shareBefore)}</b></td><td class="w small">From day 8, ${n(w.people)} people: ${r2(w.before)} as given, ${r2(w.after)} adjusted</td></tr>` : '<tr><td>Would each person’s own record help?</td><td class="w"><b>Not checked</b></td><td class="w small">Fewer than 10 people have a long enough record.</td></tr>'}</tbody></table>` : '<p class="small">The risk was not checked, because the score is not between 0 and 1.</p>'}
+      <p class="note">This does not show whether these people were new to the model, or whether anyone has fewer lows with it.</p>`; $('bnsave').hidden = false;
+  }
+  const bnDemo = () => BN.demo(GS, WN);
+  $('bnfile').addEventListener('change', async e => { const f = e.target.files[0]; e.target.value = ''; if (!f) return; const b = await f.arrayBuffer(), h = new Uint8Array(b); if (h[0] === 80 && h[1] === 75) { bnJob++; bnClear(); $('bncols').hidden = true; $('bnst').textContent = `Not tested: ${f.name} is an Excel or zip file. Save it as CSV first.`; return; } bnOpen(GS.decode(b), f.name, false); });
+  $('bndemo').addEventListener('click', () => bnOpen(bnDemo(), 'Synthetic demo, invented people and an invented model', true));
+  $('bnex').addEventListener('click', () => save('example-warning-test-synthetic.csv', 'text/csv', bnDemo()));
+  $('bncols').addEventListener('change', bnRun);
+  $('bnsave').addEventListener('click', () => save(`warning-test${bn.demo ? '-synthetic' : ''}-${bn.info.date}.md`, 'text/markdown', BN.report(bn.c, bn.info)));
 
   let job = 0; // the latest choice wins: a slow file that finishes after a newer choice is dropped
   function openRecord(d, name, back) { rs = d; dec = {}; M = null; label = name + lost(d); $('src').textContent = label; $('back').hidden = !back; }

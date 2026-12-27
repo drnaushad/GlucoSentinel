@@ -65,6 +65,6 @@
     const r = rng(seed), z = () => Math.sqrt(-2 * Math.log(1 - r())) * Math.cos(6.283185307 * r()), out = ['patient,predicted_risk,outcome,age_group'];
     for (let i = 0; i < 600; i++) { const g = ['Under 40', '40 to 64', '65 and over'][i % 3], u = z() * 0.9 - 1.9; for (let k = 0; k < 4; k++) { const t = u + 0.7 * z(); out.push(`demo${i + 1},${sig(t + (i % 3 === 2 ? 1 : 0.25)).toFixed(4)},${r() < sig(t) ? 1 : 0},${g}`); } } return out.join('\n');
   }
-  const api = { table, guess, read, recal, check, byGroup, report, demo, WORD, LO, HI };
+  const api = { rng, auc, table, guess, read, recal, check, byGroup, report, demo, WORD, LO, HI };
   if (typeof module !== 'undefined') module.exports = api; else root.AU = api;
 })(typeof window !== 'undefined' ? window : globalThis);
