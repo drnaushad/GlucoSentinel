@@ -2,61 +2,61 @@
  "note": "shares of simulated tests that pass; drawn from opened cohorts, on which this model was chosen, so optimistic",
  "sims": 1000,
  "designs": {
-  "all three sets": {
-   "warnings": 0.82,
-   "average": 0.991,
+  "all four sets": {
+   "warnings": 0.842,
+   "average": 0.998,
    "people": 1.0,
-   "allThree": 0.814,
-   "gainAboveZero": 0.974,
+   "allThree": 0.84,
+   "gainAboveZero": 0.981,
    "twoNumbersCalledBetter": 0.0,
-   "lows": 718.029,
-   "gain": 0.068,
-   "oe": 0.949,
+   "lows": 762.825,
+   "gain": 0.069,
+   "oe": 0.95,
    "gainMiddle95": [
     0.031,
-    0.116
+    0.113
    ],
    "oeMiddle95": [
-    0.868,
-    1.018
+    0.883,
+    1.013
    ]
   },
   "CTR3 and OhioT1DM": {
-   "warnings": 0.801,
-   "average": 0.989,
+   "warnings": 0.797,
+   "average": 0.987,
    "people": 1.0,
-   "allThree": 0.794,
+   "allThree": 0.789,
    "gainAboveZero": 0.969,
    "twoNumbersCalledBetter": 0.0,
-   "lows": 683.332,
-   "gain": 0.069,
-   "oe": 0.953,
+   "lows": 682.37,
+   "gain": 0.068,
+   "oe": 0.952,
    "gainMiddle95": [
-    0.031,
-    0.119
+    0.029,
+    0.118
    ],
    "oeMiddle95": [
-    0.867,
+    0.866,
     1.023
    ]
   },
   "CTR3 only": {
-   "warnings": 0.697,
-   "average": 0.881,
-   "people": 0.996,
-   "allThree": 0.65,
-   "gainAboveZero": 0.849,
+   "warnings": 0.699,
+   "average": 0.924,
+   "people": 0.995,
+   "allThree": 0.673,
+   "gainAboveZero": 0.853,
    "twoNumbersCalledBetter": 0.0,
-   "lows": 477.57,
-   "gain": 0.067,
-   "oe": 0.944,
+   "lows": 475.506,
+   "gain": 0.068,
+   "oe": 0.946,
    "gainMiddle95": [
-    0.017,
-    0.14
+    0.016,
+    0.144
    ],
    "oeMiddle95": [
     0.834,
-    1.036
+    1.037
    ]
   },
   "four sets of 100 people": {
@@ -66,16 +66,16 @@
    "allThree": 1.0,
    "gainAboveZero": 1.0,
    "twoNumbersCalledBetter": 0.0,
-   "lows": 6372.946,
+   "lows": 6372.062,
    "gain": 0.083,
    "oe": 0.959,
    "gainMiddle95": [
-    0.074,
+    0.075,
     0.092
    ],
    "oeMiddle95": [
     0.949,
-    0.969
+    0.97
    ]
   }
  }

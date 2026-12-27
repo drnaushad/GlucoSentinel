@@ -1,17 +1,17 @@
 #!/usr/bin/env python3
-"""Stage 4: one test of the larger network with the person's own record in three unopened sets (docs/STAGE4_PLAN.md).
+"""Stage 4: one test of the larger network with the person's own record in four unopened sets (docs/STAGE4_PLAN.md).
   python3 -I scripts/stage4.py selftest <empty dir>                                         invented files and invented readings
   python3 -I scripts/stage4.py rehearse <data/stage3> <data/confirm> <Stage 1 work> <empty dir> [<benchmark cache>]   opened data in the new layouts; not a result
   python3 -I scripts/stage4.py check    <dir>                                               structure only: people, readings, spacing; no lows, no results
   python3 -I scripts/stage4.py run      <dir> <Stage 1 work> <data/confirm> <data/stage3> <registration URL> results/stage4.json   once; refuses if the file exists
-<dir> holds CTR3 and OhioT1DM (parquet, metabo-net.org) and the ten c?s??_raw.zip of PhysioCGM. A set whose file is absent is left out and named.
+<dir> holds CTR3, OhioT1DM and SIESTA (parquet, metabo-net.org) and the ten c?s??_raw.zip of PhysioCGM. A set whose file is absent is left out and named.
 Definitions and statistics come from transport.py, robust.py, confirm.py, own.py, stage3.py and benchmark.py, not edited. Nothing is fitted."""
 import sys, os, re, io, json, glob, zipfile, subprocess, site
 if site.getusersitepackages() not in sys.path: sys.path.insert(next((n for n, p in enumerate(sys.path) if p.endswith('site-packages')), len(sys.path)), site.getusersitepackages())
 import numpy as np, pandas as pd
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); sys.path.insert(0, os.path.join(HERE, 'scripts'))
 import transport as T, robust as R, confirm as C, own as W, stage3 as S, benchmark as M
-PLAN = os.path.join(HERE, 'docs', 'STAGE4_PLAN.md'); STAGE3 = list(S.COHORTS); META = dict(CTR3='ctr3', OhioT1DM='ohio'); S.COHORTS.update(META); SETS = [*META, 'PhysioCGM']
+PLAN = os.path.join(HERE, 'docs', 'STAGE4_PLAN.md'); STAGE3 = list(S.COHORTS); META = dict(CTR3='ctr3', OhioT1DM='ohio', SIESTA='siesta'); S.COHORTS.update(META); SETS = [*META, 'PhysioCGM']
 ARMS, AHEAD, DRAWS, GAIN, NEED = ['lineTuned', 'two', 'own', 'big', 'ownBig'], 10, 2000, .05, 40
 EVENT, TIME, VALUE = 'Event Type', 'Timestamp (YYYY-MM-DDThh:mm:ss)', 'Glucose Value (mg/dL)'
 
@@ -145,7 +145,7 @@ def build(P): c, F, _ = C.build(P); return c, F
 
 
 def selftest(where):
-    assert not os.listdir(where), 'use an empty directory'; rng = np.random.default_rng(4); A = dict(CTR3=invent(30, 20, rng), OhioT1DM=invent(12, 20, rng), PhysioCGM=invent(10, 17, rng))
+    assert not os.listdir(where), 'use an empty directory'; rng = np.random.default_rng(4); A = dict(CTR3=invent(30, 20, rng), OhioT1DM=invent(12, 20, rng), SIESTA=invent(5, 28, rng), PhysioCGM=invent(10, 17, rng))
     A['PhysioCGM']['00'][1][3:6] = 401; A['PhysioCGM']['01'][1][9:12] = 39
     for k in META: S.write(where, k, {p: (t * 300, g) for p, (t, g) in A[k].items()})
     writePhysio(where, A['PhysioCGM']); D = {}
@@ -166,19 +166,19 @@ def selftest(where):
     r = np.random.default_rng(2); same = {k: dict(z, s_ownBig=z['s_big'], s_lineTuned=z['s_big'], s_two=z['s_big']) for k, z in Z.items()}; J = score(same, False); assert J['main']['gainOverLine'] == [0, 0, 0] and J['verdict'] == 'not confirmed'
     high = {k: dict(z, s_ownBig=np.minimum(2.2 * z['s_ownBig'], .99)) for k, z in Z.items()}; h = score(high, False)['main']; assert h['observedExpected'][0] < .8 and not h['verdicts']['average'], h['observedExpected']
     know = {k: dict(z, s_ownBig=np.clip(z['s_ownBig'] * np.where(z['y'], 3, .8), 1e-6, .99)) for k, z in Z.items()}; assert score(know, False)['main']['verdicts']['warnings'], 'a model that knows the outcome must pass test 1'
-    assert score({k: Z[k] for k in ('OhioT1DM', 'PhysioCGM')}, False)['verdict'].startswith('no verdict')
+    assert score({k: Z[k] for k in SETS if k != 'CTR3'}, False)['verdict'].startswith('no verdict')
     twin = {'CTR3': D['CTR3'], 'OhioT1DM': build(dict(list(A['OhioT1DM'].items())[:3] + [('zz', tuple(x[:3000] for x in A['CTR3']['07']))]))}; old = invent(3, 15, rng); old['02'] = tuple(x[500:2500] for x in A['CTR3']['11']); assert copies(twin, [runs(*build(old))]) == {'CTR3': [11], 'OhioT1DM': [3]}
     print('selftest passed: files read back exactly, no later reading used, formula, limits, copies')
 
 
 def rehearse(st3, conf, work, where, cache=None):
-    """IOBP2, FLAIR and BrisT1D people written as the three new sets: the same numbers must come out as without the files, and every person must be found as a copy."""
+    """IOBP2, FLAIR, AZT1D and BrisT1D people written as the four new sets: the same numbers must come out as without the files, and every person must be found as a copy."""
     assert not os.listdir(where), 'use an empty directory'; froz, own, rng, D, direct = C.models(), S.model(S.MODEL), np.random.default_rng(1), {}, {}
-    for k, frm, n, days in (('CTR3', 'IOBP2', 30, 60), ('OhioT1DM', 'FLAIR', 12, 56), ('PhysioCGM', 'BrisT1D', 10, 17)):
+    for k, frm, n, days in (('CTR3', 'IOBP2', 30, 60), ('OhioT1DM', 'FLAIR', 12, 56), ('SIESTA', 'AZT1D', 5, 28), ('PhysioCGM', 'BrisT1D', 10, 17)):
         P = S.read(frm, st3)[0] if frm in ('IOBP2', 'FLAIR') else C.read(frm, os.path.join(conf, C.SOURCE[frm][0]))[0]; full = build(P)
         if cache:  # the benchmark's own stored scores, for the whole cohort
             z, b = predict(*full, froz, own), np.load(os.path.join(cache, frm + '.npz')); assert np.array_equal(z['use'], b['use']); [np.testing.assert_allclose(z['s_' + m], b['s_' + m], atol=2e-5, rtol=1e-4) for m in ('two', 'big', 'own', 'lineTuned')]; print(frm, 'same scores as the benchmark')
-        ids = [p for p in sorted(P) if len(P[p][0]) and P[p][0].max() - P[p][0].min() > min(days, 40) * 288]; ids = [ids[j] for j in sorted(rng.choice(len(ids), n, replace=False))]; Q = {}
+        ids = [p for p in sorted(P) if len(P[p][0]) and P[p][0].max() - P[p][0].min() > min(days, 40) * 288 * (.8 if frm == 'AZT1D' else 1)]; ids = [ids[j] for j in sorted(rng.choice(len(ids), n, replace=False))]; Q = {}
         for p in ids: t, g = P[p]; j = t < t.min() + days * 288; t, g = t[j], np.round(g[j]); u, f = np.unique(t, return_index=True); Q[p] = (u, g[f])
         direct[k] = build(Q); writePhysio(where, Q) if k == 'PhysioCGM' else S.write(where, k, {p: (t * 300, g) for p, (t, g) in Q.items()}); D[k] = build(read(k, where)[0]); print(k, 'from', frm, len(Q), 'people', D[k][0]['nP'], 'kept', flush=True)
     a, b = (score({k: predict(*v, froz, own) for k, v in X.items()}, X is D) for X in (D, direct)); short = lambda J: {q: J['main'][q] for q in ('people', 'lows', 'gainOverLine', 'observedExpected', 'spreadMinusTwo')}; print('through the files', short(a)); print('directly         ', short(b)); assert short(a) == short(b)

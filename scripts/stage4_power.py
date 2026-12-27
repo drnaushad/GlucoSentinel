@@ -7,15 +7,15 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import stage4 as F, transport as T, benchmark as M
 import numpy as np
 FROM = ['AZT1D', 'T1D-UOM', 'BrisT1D', 'MealTime', 'Loop', 'IOBP2', 'FLAIR', 'DCLP5']
-SETS = dict(CTR3=(30, 35), OhioT1DM=(12, 35), PhysioCGM=(10, 10))  # people, scored days each (from day 8, at most 42 days in all)
+SETS = dict(CTR3=(30, 35), OhioT1DM=(12, 35), SIESTA=(5, 20), PhysioCGM=(10, 10))  # people, scored days each (from day 8, at most 42 days in all)
 
 
 def run(cache, out, n=1000):
     Z = {k: dict(np.load(os.path.join(cache, k + '.npz'))) for k in FROM}
     for z in Z.values(): z['s_ownBig'] = M.nofit(z, 'big')
-    Q = {m: M.grid(np.concatenate([z['s_' + m][z['use']][::20] for z in Z.values()]).astype(float)) for m in F.ARMS}; tab = {(k, d): F.table(z, Q, d) for k, z in Z.items() for d in (10, 35)}; rng = np.random.default_rng(1)
+    Q = {m: M.grid(np.concatenate([z['s_' + m][z['use']][::20] for z in Z.values()]).astype(float)) for m in F.ARMS}; tab = {(k, d): F.table(z, Q, d) for k, z in Z.items() for d in (10, 20, 35)}; rng = np.random.default_rng(1)
     J = dict(note='shares of simulated tests that pass; drawn from opened cohorts, on which this model was chosen, so optimistic', sims=n, designs={}); big = [k for k in FROM if len(tab[k, 35]['N']) >= 100]
-    for name, plan, pool in (('all three sets', list(SETS.values()), FROM), ('CTR3 and OhioT1DM', [SETS['CTR3'], SETS['OhioT1DM']], FROM), ('CTR3 only', [SETS['CTR3']], FROM), ('four sets of 100 people', [(100, 35)] * 4, big)):
+    for name, plan, pool in (('all four sets', list(SETS.values()), FROM), ('CTR3 and OhioT1DM', [SETS['CTR3'], SETS['OhioT1DM']], FROM), ('CTR3 only', [SETS['CTR3']], FROM), ('four sets of 100 people', [(100, 35)] * 4, big)):
         L = []
         for q in range(n):
             P = []
