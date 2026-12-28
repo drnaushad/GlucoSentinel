@@ -8,6 +8,7 @@ forecast **and an honest, calibrated interval**, next to the international-conse
 Research prototype, not a medical device.
 
 ## Open it
+- **In a browser:** https://drnaushad.github.io/GlucoSentinel/. Your files are read in your browser and never uploaded.
 - **No terminal:** double-click `GlucoSentinel.html`. One file, works offline on a computer. Rebuild it after any change with `node scripts/bundle.js`.
 - **With live literature search or language models:** `node scripts/server.js`, then http://127.0.0.1:8000.
 
