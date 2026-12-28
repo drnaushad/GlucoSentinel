@@ -36,3 +36,4 @@ test('the project website shows the numbers of the result files, with their limi
   for (const t of ['not confirmed', 'needs its own test in new people', 'not a medical device', 'We have not shown that it helps patients', 'did not catch more lows', 'not yet peer reviewed']) assert.ok(w.includes(t), t);
   assert.ok(!/<script/.test(w)); // no code, no tracking
 });
+test('the public page makes no request to the local server', () => { assert.equal(html.split("fetch('api/providers')").length, 2); assert.ok(html.includes(".test(location.hostname) ? fetch('api/providers') : Promise.reject())")); });
