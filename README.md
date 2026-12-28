@@ -401,6 +401,9 @@ Gaps from `artificial-intelligence-in-diabetes_f8662e.pdf` and 2025–26 literat
 | 5 | LLM narrative of the AGP, grounded in computed metrics only | Clinician time; metrics stay deterministic | built; rating study planned |
 | 6 | Retina + CGM multimodal complication risk | Retina is a systemic biomarker (CKD, CVD) | idea |
 
+## How to cite
+Alam, M. N. (2026). *GlucoSentinel* (version 1.0.0) [computer software]. Zenodo. https://doi.org/10.5281/zenodo.25708753
+
 ## Data and licences
 - No patient data is in this repository. Raw recordings stay in `data/`, which git ignores. `results/` holds aggregate results, model scores per record of the public Shanghai dataset (its public record number, no personal details), and trained models.
 - DiaData version 3, CC BY-NC 4.0, doi:10.5281/zenodo.17285631. The frozen models were trained on it, so treat them as non-commercial too.
