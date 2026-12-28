@@ -4,6 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>GlucoSentinel</title>
+<meta name="description" content="Open research app for continuous glucose monitoring: visit summary, clinic list, low-glucose risk and the evidence behind it. Not a medical device.">
+<meta name="theme-color" content="#113f45">
+<meta property="og:type" content="website"><meta property="og:url" content="https://drnaushad.github.io/GlucoSentinel/"><meta property="og:title" content="GlucoSentinel">
+<meta property="og:description" content="Read a glucose sensor record, test low-glucose warnings and see the research behind them. Open research prototype, not a medical device.">
+<meta property="og:image" content="https://drnaushad.github.io/GlucoSentinel/share.png"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%20512%20512%22%3E%3Crect%20width=%22512%22%20height=%22512%22%20rx=%22112%22%20fill=%22%23113f45%22/%3E%3Cpath%20d=%22M96%20196C150%20100%20216%20118%20254%20190S318%20292%20372%20292%22%20fill=%22none%22%20stroke=%22%23fff%22%20stroke-width=%2238%22%20stroke-linecap=%22round%22/%3E%3Ccircle%20cx=%22384%22%20cy=%22292%22%20r=%2240%22%20fill=%22%23fff%22/%3E%3Cpath%20d=%22M96%20384H416%22%20stroke=%22%23fff%22%20stroke-opacity=%22.6%22%20stroke-width=%2222%22%20stroke-linecap=%22round%22%20stroke-dasharray=%2244%2048%22/%3E%3C/svg%3E">
 <meta name="claude:search" content="A continuous glucose monitoring (CGM) tool with four views. One patient: load a CGM export for a low-glucose forecast, a printable visit summary, time in range and daily profile. My clinic: load many files to see who to look at first. Quick check: type two readings 15 minutes apart for the risk of a low, with a printable card. Evidence: trial results quoted word for word and combined after human review. Opens on synthetic demo data. Resembles an AGP report joined to a clinic worklist.">
 <style>
 :root{color-scheme:light dark;--calm:light-dark(#113f45,#154a50);--alarm:#ae0a22;--band:var(--calm);--f:"Atkinson Hyperlegible Next","Atkinson Hyperlegible",system-ui,sans-serif}
@@ -21,7 +27,7 @@ h1{font:800 24px/1 var(--f);margin:0}h2{font:750 27px/1.15 var(--f);margin:0 0 6
 .nw{white-space:nowrap}.pass{color:var(--ok);font-weight:700}.fail{color:var(--low);font-weight:700}.st{font-weight:700;white-space:nowrap}.po{display:none}
 /* header: the open tab is part of the band below it */
 header .proto{margin:0;padding:8px 0;max-width:none}
-.top{display:flex;gap:8px 28px;align-items:flex-end}.top h1{padding-bottom:14px}.top select{margin:0 0 8px auto}
+.top{display:flex;gap:8px 28px;align-items:flex-end}.top h1{padding-bottom:9px}.top select{margin:0 0 8px auto}
 nav{display:flex;gap:4px}nav a{font-weight:650;text-decoration:none;padding:0 18px;min-height:50px;display:flex;align-items:center;border-radius:10px 10px 0 0;white-space:nowrap}nav a:hover{background:var(--soft)}nav a[aria-current]{background:var(--band);color:#fff}
 .band{background:var(--band);color:#fff;margin-inline:calc(50% - 50vw);padding:22px max(20px,calc(50vw - 600px)) 34px;--ink:#fff;--mute:rgb(255 255 255/.84);--line:rgb(255 255 255/.3);--edge:rgb(255 255 255/.6);--act:#fff;--soft:rgb(255 255 255/.12)}
 .band h2{font-size:clamp(30px,4vw,42px);line-height:1.08}
@@ -53,7 +59,8 @@ section,.sec{padding:38px 0;border-top:1px solid var(--line)}.band+section,#v-re
 details{margin-top:14px}summary{cursor:pointer;font-weight:650;min-height:44px;display:flex;align-items:center;gap:10px;list-style:none}summary::-webkit-details-marker{display:none}
 summary::before{content:'';flex:none;width:9px;height:9px;border:solid currentColor;border-width:0 2.5px 2.5px 0;transform:rotate(-45deg);margin:0 4px 0 2px}details[open]>summary::before{transform:rotate(45deg)}
 .sec{margin:0;padding:18px 0}.sec>summary h2{font-size:21px;margin:0}.sec>summary span{font-weight:400;color:var(--mute);font-size:15px}.sec>summary span.fail{color:var(--low);font-weight:700}.sec[open]{padding-bottom:34px}
-footer.wrap{padding-top:14px;padding-bottom:44px}
+footer.wrap{padding-bottom:44px}footer.wrap::before{content:'';display:block;border-top:1px solid var(--line);margin-bottom:22px}.about{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:4px 40px;margin:18px 0 10px}.about h2{font-size:17px;margin:14px 0 4px}
+h1{display:flex;align-items:center;gap:10px}.logo{width:32px;height:32px;flex:none}
 /* figures */
 .stack{display:flex;gap:2px;height:46px;margin:12px 0 8px;border-radius:8px;overflow:hidden}.stack span{display:flex;align-items:center;justify-content:center;color:#fff;font:700 14px var(--f);overflow:hidden;white-space:nowrap}.stack span.dk{color:#1c1200}.stack span.ok{color:light-dark(#fff,#06140c)}
 .figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px 24px;margin-top:22px}.figs strong{display:block;font:750 30px/1.15 var(--f);font-variant-numeric:tabular-nums}
@@ -76,7 +83,7 @@ table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}th,t
 #lsmap button[aria-pressed=true]{outline:3px solid var(--ink);outline-offset:-3px}#lsmap{min-width:560px}#lslist{list-style:none;padding:0;margin:0}#lslist li{padding:12px 0;border-top:1px solid var(--line)}#lslist p{margin:2px 0}#ask th:first-child{width:36%}
 .llm{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px;margin-top:14px}pre{overflow-x:auto;background:var(--soft);padding:12px;border-radius:8px}.card pre{white-space:pre-wrap;background:none;padding:0;font:16px/1.5 var(--f)}mark{background:color-mix(in srgb,var(--low) 25%,transparent);color:inherit;outline:1px solid var(--low)}.tag{display:inline-block;font-weight:700;font-size:14px;padding:2px 9px;margin:4px 6px 4px 0;border:1.5px solid currentColor;border-radius:6px}
 @media(max-width:860px){.hero,.ckgrid{grid-template-columns:minmax(0,1fr);gap:20px}#chart{height:240px}}
-@media(max-width:760px){.top{flex-wrap:wrap;gap:0}.top h1{padding:10px 0}.top select{margin-bottom:0}nav{order:3;width:100%;gap:2px}nav a{flex:1 1 auto;justify-content:center;padding:0 5px;font-size:15px;letter-spacing:-.01em}.band{padding-bottom:26px}section{padding:28px 0}h2{font-size:24px}
+@media(max-width:760px){.top{flex-wrap:wrap;gap:0}.top h1{padding:10px 0}.top select{margin-bottom:6px}nav{order:3;width:100%;gap:2px}nav a{flex:1 1 auto;justify-content:center;padding:0 5px;font-size:15px;letter-spacing:-.01em}.band{padding-bottom:26px}section{padding:28px 0}h2{font-size:24px}
 #list li{grid-template-columns:26px minmax(0,1fr) auto}#list .why,#list .mini{grid-column:2/-1}#list button{grid-column:3;grid-row:1}}
 @media screen and (max-width:640px){body{font-size:16px}.row{grid-template-columns:14px minmax(0,1fr) 58px 62px}.row .g{display:none}.ev{grid-template-columns:minmax(0,1fr)}.band .bar .file,.band .bar button,.bar select{flex:1 1 auto;justify-content:center}.hd .bar,.hd h2{width:100%}#rtabs{display:grid;grid-template-columns:1fr 1fr}#rtabs button{justify-content:center;font-size:15px;padding:6px 10px}.sec>summary{flex-wrap:wrap}.sec>summary h2{flex:1}.sec>summary span{flex-basis:100%;padding-left:25px}
 .cards thead{display:none}.cards tr{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}.cards td{border:0;padding:0}.cards td:first-child,.cards td.w{flex-basis:100%}
@@ -84,14 +91,14 @@ table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}th,t
 @media screen and (max-width:380px){nav{display:grid;grid-template-columns:1fr 1fr;padding-bottom:8px}nav a{border-radius:10px;min-height:44px}} /* four names do not fit one row */
 @media print{@page{size:A4;margin:12mm}:root{color-scheme:light}body{font-size:12px}.np,nav,.top select,footer details,footer .mute,.bar,#v-patient>*:not(#sheet),#v-check>*:not(.ckgrid),.ckgrid>*:not(#card),#list button{display:none!important}.po{display:block}.wrap{max-width:none;padding:0}
 .band{background:none;color:#111;margin:0;padding:0;--ink:#111;--mute:#555;--line:#ddd}.band h2,h2{font-size:18px;margin-top:6px}.small,th,.row .g,.sec>summary span{font-size:11px}section{border:0;padding:8px 0}.two{grid-template-columns:1fr 1fr;gap:20px}#agp{height:auto}.figs{grid-template-columns:repeat(6,1fr);gap:8px;margin-top:8px}.figs strong{font-size:17px}.row{padding:3px 0;grid-template-columns:12px minmax(0,1fr) 44px 74px 50px}td,th{padding:5px 8px 5px 0}.stack{height:26px;margin:6px 0}.stack span{font-size:11px}.seg button{min-height:0;padding:3px 7px;font-size:11px}h1{padding:0!important;font-size:15px}
-.stack span,.row i,.mini i,.seg button,.pocket .eg{print-color-adjust:exact;-webkit-print-color-adjust:exact}tr,#list li{break-inside:avoid}#list li{padding:6px 0;grid-template-columns:24px minmax(0,1.3fr) minmax(0,1.8fr) minmax(0,.9fr)}#list .why,#list .mini{grid-column:auto;grid-row:auto}.notes{height:64px;border:1px solid #999;border-radius:6px;padding:4px 8px;margin-top:6px}footer.wrap{padding:6px 0;border:0}}
+.stack span,.row i,.mini i,.seg button,.pocket .eg{print-color-adjust:exact;-webkit-print-color-adjust:exact}tr,#list li{break-inside:avoid}#list li{padding:6px 0;grid-template-columns:24px minmax(0,1.3fr) minmax(0,1.8fr) minmax(0,.9fr)}#list .why,#list .mini{grid-column:auto;grid-row:auto}.notes{height:64px;border:1px solid #999;border-radius:6px;padding:4px 8px;margin-top:6px}footer.wrap{padding:6px 0}footer.wrap::before{display:none}}
 @media(prefers-reduced-motion:no-preference){.band,nav a{transition:background-color .25s}}
 </style>
 </head>
 <body>
 <header class="wrap">
   <p class="proto small mute np">Research prototype, not a medical device. Files are read in this browser and never uploaded.</p>
-  <div class="top"><h1>GlucoSentinel</h1>
+  <div class="top"><h1><svg class="logo np" viewBox="0 0 512 512" aria-hidden="true"><rect width="512" height="512" rx="112" fill="#113f45"/><path d="M96 196C150 100 216 118 254 190S318 292 372 292" fill="none" stroke="#fff" stroke-width="38" stroke-linecap="round"/><circle cx="384" cy="292" r="40" fill="#fff"/><path d="M96 384H416" stroke="#fff" stroke-opacity=".6" stroke-width="22" stroke-linecap="round" stroke-dasharray="44 48"/></svg>GlucoSentinel</h1>
   <nav aria-label="Views"><a href="#patient">One patient</a><a href="#clinic">My clinic</a><a href="#check">Quick check</a><a href="#research">Evidence</a></nav><select id="unit" class="np" aria-label="Glucose unit"><option value="mg">mg/dL</option><option value="mmol">mmol/L</option></select></div>
 </header>
 
@@ -434,6 +441,13 @@ table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}th,t
 <footer class="wrap small">
   <p><b>Research prototype, not a medical device.</b> Do not use it to make treatment decisions. Forecasts are not validated for clinical use. A low-glucose alert here does not replace a CGM's own alarms or a fingerstick check.</p>
   <p class="mute">Data stays in this browser: files are read locally and never uploaded. Demo data is synthetic, generated by a seeded simulator.</p>
+  <div class="about np">
+    <div><h2>About</h2><p>GlucoSentinel reads glucose sensor records, tests low-glucose warnings and shows the research behind them. Made by Mohammad Naushad Alam as open research.</p></div>
+    <div><h2>What the study found</h2><p>Warnings were tested in 23 data sets with 3,235 people. In the last registered test the best model caught 3.3 percentage points more lows than a simple trend alert. The plan asked for 5, so it was not confirmed. No benefit to patients has been shown.</p></div>
+    <div><h2>Check or cite</h2><p>Alam MN. GlucoSentinel, version 1.0.0. Zenodo, 2026. <a href="https://doi.org/10.5281/zenodo.25708753" target="_blank" rel="noopener">doi:10.5281/zenodo.25708753</a></p><p>Registered plans: <a href="https://osf.io/96wap" target="_blank" rel="noopener">test 1</a>, <a href="https://osf.io/mkwnj" target="_blank" rel="noopener">test 2</a>, <a href="https://osf.io/tbpy7" target="_blank" rel="noopener">test 3</a></p></div>
+    <div><h2>Code and problems</h2><p><a href="https://github.com/drnaushad/GlucoSentinel" target="_blank" rel="noopener">Source code</a> (MIT license; the trained models are for non-commercial use). <a href="https://github.com/drnaushad/GlucoSentinel/issues" target="_blank" rel="noopener">Report a problem</a>, but never post patient data there.</p></div>
+    <div id="install" hidden><h2>Use it as an app</h2><p>It then opens from your home screen, also without internet.</p><button id="installgo" type="button" hidden>Install the app</button><p id="installhow">Choose “Install” or “Add to Home Screen” in your browser’s menu. On an iPhone, it is in the Share menu.</p></div>
+  </div>
   <details><summary>File formats</summary><pre>time,glucose
 2026-11-01T00:00:00,142
 2026-11-01T00:05:00,139</pre><p>The report covers the last 14 days unless you choose another period. CSV exports of Dexcom Clarity, LibreView, Glooko and CareLink (checked in English, German and Spanish), or any file with a date-and-time column and a column named glucose. “Low” and “High” readings are kept as 39 and 401 mg/dL, and the number of cells that cannot be read is shown. mmol/L is detected and converted. Files with only a few readings a day are refused: they are fingersticks, not a sensor record. Regular readings (5-minute, or 15-minute as from FreeStyle Libre; the interval is detected) are needed for the forecaster: at least 300 forecast windows, about 1.5 days at 5 minutes or 4 days at 15 minutes. OhioT1DM <code>*-ws-*.xml</code> files are also read (glucose_level only).</p></details>
@@ -2401,6 +2415,15 @@ intervention on the outcome. Prefer results or conclusions over background. If t
   const ro = new ResizeObserver(() => { drawChart(); drawAgp(); drawMon(); });
   ro.observe($('chart')); ro.observe($('agp')); ro.observe($('mon'));
   demo();
+}
+// installable and offline on the public web link only: a local copy, or the page inside Claude, asks for nothing
+if (location.protocol === 'https:' && 'serviceWorker' in navigator && !window.claude) {
+  for (const [rel, href] of [['manifest', 'manifest.json'], ['apple-touch-icon', 'icon-192.png']]) document.head.append(Object.assign(document.createElement('link'), { rel, href }));
+  const box = document.getElementById('install'), go = document.getElementById('installgo'), how = document.getElementById('installhow'); let ask = null;
+  navigator.serviceWorker.register('sw.js').then(() => { box.hidden = matchMedia('(display-mode: standalone)').matches; }, () => {});
+  addEventListener('beforeinstallprompt', e => { e.preventDefault(); ask = e; go.hidden = false; how.hidden = true; });
+  addEventListener('appinstalled', () => { box.hidden = true; });
+  go.addEventListener('click', () => { ask?.prompt(); ask = null; go.hidden = true; how.hidden = false; });
 }
 </script>
 </body>

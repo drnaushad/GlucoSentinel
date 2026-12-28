@@ -9,6 +9,7 @@ Research prototype, not a medical device.
 
 ## Open it
 - **In a browser:** https://drnaushad.github.io/GlucoSentinel/. Your files are read in your browser and never uploaded.
+- **As an app on a phone or computer:** open that link and choose “Install” or “Add to Home Screen”. It then opens without internet too; with internet you always get the newest version.
 - **No terminal:** double-click `GlucoSentinel.html`. One file, works offline on a computer. Rebuild it after any change with `node scripts/bundle.js`.
 - **With live literature search or language models:** `node scripts/server.js`, then http://127.0.0.1:8000.
 

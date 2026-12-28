@@ -1,0 +1,16 @@
+{
+ "name": "GlucoSentinel",
+ "short_name": "GlucoSentinel",
+ "description": "Open research app for continuous glucose monitoring. Not a medical device.",
+ "id": "./",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#113f45",
+ "theme_color": "#113f45",
+ "icons": [
+  { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+  { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+  { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+ ]
+}
