@@ -9,6 +9,9 @@ Made by `node scripts/paper-check.js docs/PAPER_NUMBERS.md`; do not edit by hand
 | Cohorts | Stage 2 people, lows | 90; 1,790 | 90; 1,790 | confirmation.json |
 | Cohorts | Stage 3 people, lows | 1,386; 28,426 | 1,386; 28,426 | stage3.json |
 | Cohorts | Stage 4 people, lows | 57; 1,358 | 57; 1,358 | stage4.json |
+| Cohorts | Women, where sex is recorded | 52% of 2,670 | 52% of 2,670 | who.json |
+| Cohorts | Non-Hispanic White, where recorded | 86% of 2,997 | 86% of 2,997 | who.json |
+| Cohorts | Age range, 11 development cohorts | 2 to 86 | 2 to 86 | who.json |
 | Fixed alarm | Logistic regression over the 80 mg/dL alarm | 15.2 (13.0 to 17.4) | 15.2 (13.0 to 17.4) | transport.json |
 | Fixed alarm | Gradient boosting | 15.4 (12.7 to 18.1) | 15.4 (12.7 to 18.1) | transport.json |
 | Fixed alarm | Recurrent network | 15.9 (13.3 to 18.4) | 15.9 (13.3 to 18.4) | transport.json |

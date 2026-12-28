@@ -9,6 +9,7 @@ const tr = () => R('transport'), co = () => R('confirmation'), s3 = () => R('sta
 const line = m => bm()[m + '|lineTuned'].caught80.meta, inc = () => tr().pooledCohorts, people = (a, k) => rv().reduce((t, s) => t + Math.round(s[a][k] * s[a].people), 0) / rv().reduce((t, s) => t + s[a].people, 0);
 const week1 = new Set(['AZT1D', 'T1D-UOM', 'BrisT1D', 'MealTime']), wk = q => Object.entries(R('depth-week1')).filter(([k, v]) => q(k, v)).map(([, v]) => v.median);
 
+const known = k => { const L = Object.values(R('who').cohorts).map(c => c[k]).filter(Boolean), n = L.reduce((t, x) => t + x.known, 0); return `${pc(L.reduce((t, x) => t + x.n, 0) / n)} of ${N(n)}`; };
 // [section, what, text as printed in the paper, file, value]
 const rows = [
   ['Cohorts', 'People in all 23 cohorts', '3,235', 'transport, confirmation, stage3, stage4', () => N(inc().reduce((t, k) => t + tr().flow[k].kept, 0) + sum(co().cohorts, c => c.people) + sum(s3().cohorts, c => c.people) + s4().people)],
@@ -16,6 +17,9 @@ const rows = [
   ['Cohorts', 'Stage 2 people, lows', '90; 1,790', 'confirmation', () => `${sum(co().cohorts, c => c.people)}; ${N(sum(co().cohorts, c => c.lows))}`],
   ['Cohorts', 'Stage 3 people, lows', '1,386; 28,426', 'stage3', () => `${N(sum(s3().cohorts, c => c.people))}; ${N(sum(s3().cohorts, c => c.lows))}`],
   ['Cohorts', 'Stage 4 people, lows', '57; 1,358', 'stage4', () => `${s4().people}; ${N(s4().lows)}`],
+  ['Cohorts', 'Women, where sex is recorded', '52% of 2,670', 'who', () => known('female')],
+  ['Cohorts', 'Non-Hispanic White, where recorded', '86% of 2,997', 'who', () => known('whiteNonHispanic')],
+  ['Cohorts', 'Age range, 11 development cohorts', '2 to 86', 'who', () => { const L = Object.values(R('who').cohorts).filter(c => c.stage === 1).map(c => c.age.range); return `${Math.min(...L.map(x => x[0]))} to ${Math.max(...L.map(x => x[1]))}`; }],
   ['Fixed alarm', 'Logistic regression over the 80 mg/dL alarm', '15.2 (13.0 to 17.4)', 'transport', () => M(tr().gain.logistic)],
   ['Fixed alarm', 'Gradient boosting', '15.4 (12.7 to 18.1)', 'transport', () => M(tr().gain.boosting)],
   ['Fixed alarm', 'Recurrent network', '15.9 (13.3 to 18.4)', 'transport', () => M(tr().gain.gru)],
