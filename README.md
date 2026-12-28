@@ -1,5 +1,7 @@
 # GlucoSentinel
 
+[![tests](https://github.com/drnaushad/GlucoSentinel/actions/workflows/test.yml/badge.svg)](https://github.com/drnaushad/GlucoSentinel/actions/workflows/test.yml)
+
 Will glucose fall below 70 mg/dL in the next 30 minutes? GlucoSentinel answers with a per-patient
 forecast **and an honest, calibrated interval**, next to the international-consensus CGM report.
 
@@ -53,7 +55,7 @@ Same data as the main study, so this is a check of the app, not a new validation
 
 ## Run
 ```bash
-node --test                              # 86 tests
+node --test                              # also runs on GitHub at every push
 node scripts/evaluate.js                 # synthetic 28-day evaluation (JSON)
 node scripts/evaluate.js my_cgm.csv --horizon 30 --alpha 0.1 --model ensemble --mondrian
 node scripts/evaluate.js --compare                 # all models, same split
