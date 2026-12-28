@@ -63,6 +63,6 @@ test('Stage 4: the plan, script and models are the registered ones, and the READ
   assert.equal(J.plan, sha('docs/STAGE4_PLAN.md')); assert.equal(J.registration, 'https://osf.io/tbpy7'); assert.equal(J.verdict, 'not confirmed'); assert.deepEqual(m.verdicts, { warnings: false, average: true, people: true });
   for (const w of Object.values(J.without)) assert.deepEqual(w.verdicts, m.verdicts);
   const n = (x, k, d) => (x < 0 ? '−' : '') + Math.abs(k * x).toFixed(d), ci = (v, k, d) => `${n(v[0], k, d)} (${n(v[1], k, d)} to ${n(v[2], k, d)})`;
-  assert.ok(md.includes(`+${ci(m.gainOverLine, 100, 1)} | not passed`)); assert.ok(md.includes(`${ci(m.observedExpected, 1, 2)} | passed`)); assert.ok(md.includes(`${ci(m.spreadMinusTwo, 1, 2)} | passed`));
+  assert.ok(md.includes(`+${ci(JSON.parse(f('results/stage4-digits.json')).main.gainOverLine, 100, 1)} | not passed`)); assert.ok(md.includes(`${ci(m.observedExpected, 1, 2)} | passed`)); assert.ok(md.includes(`${ci(m.spreadMinusTwo, 1, 2)} | passed`));
   assert.ok(md.includes(`${m.people} people, ${m.lows.toLocaleString('en-US')} lows`)); assert.ok(md.includes(`${Math.round(100 * m.shareOfPeople.ownBig.within080to125)}% of people within 0.80–1.25, against ${Math.round(100 * m.shareOfPeople.two.within080to125)}%`));
 });

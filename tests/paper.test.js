@@ -1,0 +1,13 @@
+const test = require('node:test'), assert = require('node:assert'), fs = require('fs'), path = require('path');
+const { check } = require('../scripts/paper-check.js'), R = n => JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'results', n), 'utf8'));
+
+test('every number of the paper matches its result file, and the table is up to date', () => {
+  const L = check(), md = fs.readFileSync(path.join(__dirname, '..', 'docs', 'PAPER_NUMBERS.md'), 'utf8');
+  assert.deepEqual(L.filter(r => !r.ok), []);
+  for (const r of L) assert.ok(md.includes(`| ${r.what} | ${r.paper} | ${r.now} |`), r.what);
+});
+
+test('the unrounded Stage 4 results are the registered ones', () => {
+  const same = (a, b, at) => typeof a === 'number' ? assert.ok(Math.abs(a - b) <= 5.1e-5, at) : a && typeof a === 'object' ? (assert.deepEqual(Object.keys(a), Object.keys(b)), Object.keys(a).forEach(k => same(a[k], b[k], `${at}/${k}`))) : assert.equal(a, b, at);
+  same(R('stage4-digits.json').main, R('stage4.json').main, '');
+});

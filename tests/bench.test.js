@@ -32,7 +32,7 @@ test('the report holds totals only and says what the test cannot show', () => {
 });
 test('numbers quoted on the page come from the result files', () => {
   const h = f('app/index.html'), P = JSON.parse(f('results/benchmark.json')).pooled['all19|day8'].minus, S = JSON.parse(f('results/stage4.json')), n = x => Math.abs(100 * x).toFixed(1), v = k => { const q = P[k].caught80.meta; return [n(q.est), n(q.ci[0]), n(q.ci[1])]; };
-  const [b, b0, b1] = v('big|lineTuned'), [t, t0, t1] = v('two|lineTuned'), g = S.main.gainOverLine.map(x => (100 * x + 1e-9).toFixed(1)); assert.ok(h.includes(`caught ${v('alarm80|lineTuned')[0]} points more lows than the alarm`)); assert.ok(h.includes(`added ${b} points to that (${b0} to ${b1}, exploratory)`)); assert.ok(h.includes(`difference ${t} points, ${t0} to ${t1}`));
+  const [b, b0, b1] = v('big|lineTuned'), [t, t0, t1] = v('two|lineTuned'), g = JSON.parse(f('results/stage4-digits.json')).main.gainOverLine.map(n); assert.ok(h.includes(`caught ${v('alarm80|lineTuned')[0]} points more lows than the alarm`)); assert.ok(h.includes(`added ${b} points to that (${b0} to ${b1}, exploratory)`)); assert.ok(h.includes(`difference ${t} points, ${t0} to ${t1}`));
   assert.equal(S.main.verdicts.warnings, false); assert.ok(h.includes(`caught ${g[0]} points more lows than the trend alert (${g[1]} to ${g[2]})`) && h.includes('this was not confirmed, and the app does not use it'));
 });
 test('a file with several people is never read as one patient', () => {
