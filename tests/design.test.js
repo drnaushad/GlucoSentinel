@@ -25,3 +25,14 @@ test('the About text matches the results and the citation file', () => {
   assert.ok(about.includes(`doi.org/${cff.match(/^doi: (.+)$/m)[1]}`) && about.includes(`version ${cff.match(/^version: (.+)$/m)[1]}`));
   const n = Object.values(JSON.parse(root('results/who.json')).cohorts); assert.ok(about.includes(`${n.length} data sets with ${n.reduce((t, c) => t + c.people, 0).toLocaleString('en-US')} people`));
 });
+test('the project website shows the numbers of the result files, with their limits', () => {
+  const R = f => JSON.parse(fs.readFileSync(path.join(__dirname, '../results', f))), w = fs.readFileSync(path.join(__dirname, '../app/about.html'), 'utf8'), P = R('benchmark.json').pooled['all19|day8'], pc = x => Math.round(100 * x);
+  const arms = [...w.matchAll(/<b class="n">(\d+)<\/b>.*?<div class="dots"[^>]*>(.*?)<\/div>/g)].map(m => [+m[1], m[2].split('<i></i>').length - 1, m[2].split('<i class="m">').length - 1]);
+  assert.deepEqual(arms, ['alarm80', 'lineTuned', 'ownBig'].map(m => pc(P.level[m].caught80.meta.est)).map(n => [n, n, 100 - n])); assert.ok(w.includes(`${P.cohorts} groups of people and ${P.lows.toLocaleString('en-US')} lows`));
+  assert.deepEqual(P.minus['ownBig|lineTuned'].caught80.meta.pi.map(pc), [-1, 12]); assert.ok(w.includes('about −1 to 12'));
+  const E = R('depth-early.json').caught.notice30, C = Object.values(R('who.json').cohorts), S = C.map(c => c.whiteNonHispanic).filter(Boolean), sum = (L, k) => L.reduce((t, x) => t + x[k], 0);
+  assert.ok(w.includes(`flagged ${pc(E.ownBig.meta.est)} of 100 lows at least 30 minutes ahead, and a trend alert ${pc(E.trendEarly.meta.est)}`)); assert.ok(w.includes(`${sum(C, 'people').toLocaleString('en-US')} people`) && w.includes(`${pc(sum(S, 'n') / sum(S, 'known'))}% of people were non-Hispanic White`));
+  assert.ok(w.includes(`${(100 * R('stage4-digits.json').main.gainOverLine[0]).toFixed(1)} more lows`));
+  for (const t of ['not confirmed', 'needs its own test in new people', 'not a medical device', 'We have not shown that it helps patients', 'did not catch more lows', 'not yet peer reviewed']) assert.ok(w.includes(t), t);
+  assert.ok(!/<script/.test(w)); // no code, no tracking
+});
