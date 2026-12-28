@@ -2,6 +2,7 @@
   "name": "glucosentinel",
   "version": "0.1.0",
   "private": true,
+  "license": "MIT",
   "description": "CGM consensus metrics and conformal glucose forecasting (research prototype)",
   "scripts": { "test": "node --test", "evaluate": "node scripts/evaluate.js" },
   "engines": { "node": ">=20" }

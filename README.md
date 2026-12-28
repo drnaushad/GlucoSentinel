@@ -356,10 +356,6 @@ sensitivity for lows. Reference to beat: RMSE 18.64 @30 min, 31.07 @60 min (Zhu 
 The data needs a data use agreement: http://smarthealth.cs.ohio.edu/OhioT1DM-dataset.html
 CSV: a time column and a glucose column (mg/dL or mmol/L, auto-detected); 5- or 15-minute readings (interval detected).
 
-## Study protocol
-GlucoSentinel-1 protocol and ethics summary (draft v0.1, Claude Doc, exports to Word for IRB):
-https://claude.ai/artifact/C5kyMjDBAbNEc2inqmgy5r
-
 ## Claude Code setup
 - `CLAUDE.md` — project rules and clinical guardrails.
 - `.mcp.json` (not in the repository: it holds paths of one computer; copy `.mcp.example.json`) — BioMCP, PubMed, NotebookLM (notebook alias `diabetes-ai`).
@@ -409,4 +405,5 @@ Gaps from `artificial-intelligence-in-diabetes_f8662e.pdf` and 2025–26 literat
 - DiaData version 3, CC BY-NC 4.0, doi:10.5281/zenodo.17285631. The frozen models were trained on it, so treat them as non-commercial too.
 - ShanghaiT1DM/T2DM, CC BY 4.0, doi:10.6084/m9.figshare.20444397.
 - OhioT1DM needs a data use agreement and is never committed.
-- No licence has been chosen for the code yet. Until then all rights are reserved.
+- The code is under the MIT licence (`LICENSE`). MIT does not cover what was fitted on non-commercial data: the trained models (`results/frozen-*`) and their numbers in the app (`app/warn.js`) are for non-commercial use, as the data terms ask.
+- `.claude/skills/frontend-design` and `webapp-testing` are Anthropic's, under Apache 2.0 (`LICENSE.txt` in each).
