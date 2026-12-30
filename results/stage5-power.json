@@ -1,0 +1,71 @@
+{
+ "note": "opened cohorts, where the gain was first seen, so optimistic; each draw comes from one cohort, with replacement if it has fewer people",
+ "draws": 500,
+ "gainNeeded": 0.05,
+ "designs": {
+  "21 people, 5 weeks": {
+   "passes": 0.756,
+   "aboveZero": 0.776,
+   "gainMiddle95": [
+    0.035,
+    0.115,
+    0.223
+   ],
+   "lowsMiddle95": [
+    91.0,
+    270.0,
+    540.0
+   ],
+   "noVerdict": 0.05,
+   "twoReadingsPass": 0.01
+  },
+  "21 people, 5 weeks, later cohorts only": {
+   "passes": 0.97,
+   "aboveZero": 0.968,
+   "gainMiddle95": [
+    0.058,
+    0.128,
+    0.228
+   ],
+   "lowsMiddle95": [
+    187.0,
+    301.0,
+    577.0
+   ],
+   "noVerdict": 0.0,
+   "twoReadingsPass": 0.006
+  },
+  "15 people, 5 weeks": {
+   "passes": 0.69,
+   "aboveZero": 0.72,
+   "gainMiddle95": [
+    0.012,
+    0.121,
+    0.233
+   ],
+   "lowsMiddle95": [
+    60.0,
+    198.0,
+    430.0
+   ],
+   "noVerdict": 0.13,
+   "twoReadingsPass": 0.002
+  },
+  "21 people, 20 days": {
+   "passes": 0.664,
+   "aboveZero": 0.704,
+   "gainMiddle95": [
+    0.021,
+    0.11,
+    0.235
+   ],
+   "lowsMiddle95": [
+    86.0,
+    172.0,
+    322.0
+   ],
+   "noVerdict": 0.064,
+   "twoReadingsPass": 0.008
+  }
+ }
+}
