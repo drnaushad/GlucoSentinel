@@ -32,8 +32,9 @@ test('the project website shows the numbers of the result files, with their limi
   assert.deepEqual(P.minus['ownBig|lineTuned'].caught80.meta.pi.map(pc), [-1, 12]); assert.ok(w.includes('about −1 to 12'));
   const E = R('depth-early.json').caught.notice30, C = Object.values(R('who.json').cohorts), S = C.map(c => c.whiteNonHispanic).filter(Boolean), sum = (L, k) => L.reduce((t, x) => t + x[k], 0);
   assert.ok(w.includes(`flagged ${pc(E.ownBig.meta.est)} of 100 lows at least 30 minutes ahead, and a trend alert ${pc(E.trendEarly.meta.est)}`)); assert.ok(w.includes(`${sum(C, 'people').toLocaleString('en-US')} people`) && w.includes(`${pc(sum(S, 'n') / sum(S, 'known'))}% of people were non-Hispanic White`));
+  const V = R('stage5-checks.json').unrounded.flagged; assert.ok(w.includes(`in 21 new people. There it was ${pc(V.ownBig[0])} against ${pc(V.trendEarly[0])}, which met our rule only just`)); assert.equal(R('stage5.json').verdict, 'confirmed');
   assert.ok(w.includes(`${(100 * R('stage4-digits.json').main.gainOverLine[0]).toFixed(1)} more lows`));
-  for (const t of ['not confirmed', 'needs its own test in new people', 'not a medical device', 'We have not shown that it helps patients', 'did not catch more lows', 'not yet peer reviewed']) assert.ok(w.includes(t), t);
+  for (const t of ['not confirmed', 'not a medical device', 'We have not shown that it helps patients', 'did not catch more lows', 'not yet peer reviewed']) assert.ok(w.includes(t), t);
   assert.ok(!/<script/.test(w)); // no code, no tracking
 });
 test('the public page makes no request to the local server', () => { assert.equal(html.split("fetch('api/providers')").length, 2); assert.ok(html.includes(".test(location.hostname) ? fetch('api/providers') : Promise.reject())")); });

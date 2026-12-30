@@ -1,0 +1,505 @@
+{
+ "registration": "https://osf.io/ksf3q",
+ "plan": "df84c3f1ee827942b251ee5b3f61b7af9a7968337848a7e649a983638bfe32cf",
+ "layout": {
+  "time": "timestamp",
+  "glucose": "value",
+  "unit": "mg/dL",
+  "only": [
+   "type",
+   "glucose"
+  ],
+  "timeFormat": null,
+  "epoch": "s",
+  "note": "389,429 glucose rows against 269,182 readings in the paper: 118,727 rows repeat a reading of the same person at the same time, always with the same value. Without them 270,702 remain, 0.6% more than in the paper. One reading per 5-minute slot is used, so repeats change nothing. Found by counting only, before any low or score was calculated."
+ },
+ "commit": "26b2c80a24be9806dd08b9c8a82679c28c125a59",
+ "data": {
+  "files": {
+   "4vRTUcvcbHQpPXdOEzUwO95ZUBQ2": "600f9a04dd4633337b653231ab6d53f1b325e0793ec94bd68317cb27407924a6",
+   "7XAUTeD0x4aZeSPSCip7W7PEdza2": "b0b0ed5e327bfdcc8f37de20a0207cd5bb38131e567ddd269cf27d2d6ea8dd8b",
+   "BQygGOAwARf9TLNKOwOYVN8oclV2": "b8deaff6bb67f3ed87398d4556aa96590655a0f84c240dd084de5438b502b703",
+   "Fb0FUS6IUigKhT0jGs7QTmh9GE42": "ea594ec5a291d3b8a4ddd0ce4f0fc9546ae91719dde10224ddb2d087591d09fa",
+   "K1CAP1x6ERYdNUUeXkYjJrDPTqu1": "5f644081c483589f6ffe1f93dd8371a5d1648db17311a757a73d2aac09ed35be",
+   "QkHNqGnVqBSXbctWgcIY8FP9K0b2": "282985f621d3722b10653375e4ce2f86d018f93d3b02911fbe8047b433e44a96",
+   "VtmQJvSXtrR72vHUs1CkTVWYBqP2": "d9ff50776edae305d88f463d30b0dcbaa3e85682d5b6c57608bb1953591dd19e",
+   "aUQbdaxCpsb5j5EYbyAZdEH6e0Y2": "6e49e6ef79805ac88f62d66f6ca021275ec348cca93332fab6f5cf51ddb593bd",
+   "bkh4yV3fcTdgtmfVTbufI3eCYIX2": "1b5944c8104cdbf05ef50ea807b1aa635a2ea32e3f2c48e9d0ee50d3cf8b795b",
+   "dZTexGIgWbZnYaLAsjIYZxpACiz2": "e9ba77be63f527c407850d9226b6f134ba341707d49e88861553115ae781048a",
+   "fBcbK7FK4jUlo4vWFXespk68mGN2": "ce820e7f4f7355fc474620f660117ecb16ed3ce372a93a71fa33ea04280bd58b",
+   "fKCbahRHINPomD70ooThyTULiRk1": "e379c7499512dd17eee1087619c8af47b75acf5871194dd60a2672634a871af5",
+   "gLsSftJJDwMGmrzxVPhGjjxzdMH3": "de56e5238bb20e4733f90caf3ecb618feed37a500e1c8220afd219a621591019",
+   "lKFRcQEX8FhwDMKn6mF0Dxc8NmJ3": "ce93f7f4a9e9d54ee37bf7dd3fcf926f5613b8b2a1989df550fdf48b000b200c",
+   "mYYCMN12L6cX94LZk4vNRXp49k13": "37d4ee60ebe60c8d1314eebfd7295403fcb379edfeb2d1f40ca291c7a3d8ee00",
+   "nBOj2HSF9kOPXkorXgCA5zvOIOh2": "9852b1d56ad315bd1f3f43d7d4156eb2b3b201a4685c9057c41638e382049ba2",
+   "o4txnsKra3cGC7TAP3hEX2AKsIa2": "19e730cc37db4d8c7f379667503bcc892b1c9277dfe56ac1282444970d392952",
+   "pbbizX4rl2c7Em277EeahN4Yb1q2": "c8e52a7cca502faf4f1f911346fbad65d39eee1e3994fa94f31d6cfbfb0ddd66",
+   "tGoCZpEdhYU33xoJgpHAYR3tovf1": "e36e27f831a56a67392e40c39bfa903b55cc5d88f9183c31429408d2197889d2",
+   "uDcU3bqUXeWq5UkuEo6jMyd5PyR2": "50d81e2cc810c6e44910af5d60af031c4def31e1b4b54a6457aa5fb0f0d9e9b8",
+   "xamGb1GSnQStCK0e4CKF6ytwPMB2": "3d83c9c491aff8fade127e9ca319e21d4675c3d29e20e53f5f9c7bc862dfa3c3"
+  },
+  "rows": 389429,
+  "noGlucose": 0,
+  "badTime": 0,
+  "outOfRange": 0,
+  "filesWithoutGlucose": 0,
+  "people": 21,
+  "readings": 389429,
+  "kept": 21,
+  "leftOutAsCopies": 0
+ },
+ "verdict": "confirmed",
+ "passed": true,
+ "people": 21,
+ "lows": 367,
+ "days": 559,
+ "falseAlerts": 1.073,
+ "gain": [
+  0.0596,
+  0.0045,
+  0.1287
+ ],
+ "flagged": {
+  "ownBig": [
+   0.4261,
+   0.375,
+   0.5124
+  ],
+  "big": [
+   0.3903,
+   0.3325,
+   0.4743
+  ],
+  "two": [
+   0.3443,
+   0.2895,
+   0.4082
+  ],
+  "trendEarly": [
+   0.3665,
+   0.299,
+   0.4403
+  ]
+ },
+ "networkAlone": [
+  0.0238,
+  -0.0315,
+  0.0876
+ ],
+ "two": [
+  -0.0222,
+  -0.0568,
+  0.0197
+ ],
+ "describedOnly": {
+  "people": 21,
+  "lows": 367,
+  "days": 559,
+  "falseAlerts": 1.073,
+  "gainOverLine": [
+   0.0366,
+   -0.0119,
+   0.0939
+  ],
+  "observedExpected": [
+   1.0003,
+   0.9259,
+   1.0631
+  ],
+  "spreadMinusTwo": [
+   -0.2409,
+   -0.3287,
+   -0.1494
+  ],
+  "caught": {
+   "lineTuned": [
+    0.7735,
+    0.7151,
+    0.8263
+   ],
+   "two": [
+    0.7638,
+    0.709,
+    0.8217
+   ],
+   "own": [
+    0.7811,
+    0.7256,
+    0.839
+   ],
+   "big": [
+    0.7936,
+    0.7387,
+    0.8434
+   ],
+   "ownBig": [
+    0.81,
+    0.7622,
+    0.8614
+   ]
+  },
+  "caughtAtFalseAlertsPerDay": {
+   "lineTuned": {
+    "1": [
+     0.7488,
+     0.6736,
+     0.8413
+    ],
+    "2": [
+     0.9316,
+     0.8812,
+     0.9843
+    ],
+    "3": [
+     0.9918,
+     0.9754,
+     1.0
+    ]
+   },
+   "two": {
+    "1": [
+     0.7525,
+     0.6664,
+     0.8345
+    ],
+    "2": [
+     0.9261,
+     0.8819,
+     0.9827
+    ],
+    "3": [
+     0.9918,
+     0.9739,
+     1.0
+    ]
+   },
+   "own": {
+    "1": [
+     0.7619,
+     0.6543,
+     0.8588
+    ],
+    "2": [
+     0.9619,
+     0.8959,
+     0.9876
+    ],
+    "3": [
+     0.9954,
+     0.9763,
+     1.0
+    ]
+   },
+   "big": {
+    "1": [
+     0.771,
+     0.6946,
+     0.8528
+    ],
+    "2": [
+     0.9596,
+     0.9217,
+     0.9852
+    ],
+    "3": [
+     0.9927,
+     0.9799,
+     1.0
+    ]
+   },
+   "ownBig": {
+    "1": [
+     0.8018,
+     0.7071,
+     0.8883
+    ],
+    "2": [
+     0.9623,
+     0.9313,
+     0.9849
+    ],
+    "3": [
+     0.9951,
+     0.9831,
+     1.0
+    ]
+   }
+  },
+  "minus": {
+   "lineTuned": [
+    0.0366,
+    -0.0119,
+    0.0939
+   ],
+   "two": [
+    0.0463,
+    -0.0077,
+    0.1011
+   ],
+   "own": [
+    0.029,
+    -0.0217,
+    0.083
+   ],
+   "big": [
+    0.0165,
+    -0.0139,
+    0.0567
+   ]
+  },
+  "twoMinusLine": [
+   -0.0097,
+   -0.0226,
+   0.0077
+  ],
+  "oe": {
+   "two": [
+    0.8012,
+    0.6681,
+    0.9218
+   ],
+   "own": [
+    1.0007,
+    0.924,
+    1.0647
+   ],
+   "big": [
+    0.8675,
+    0.7527,
+    0.9648
+   ],
+   "ownBig": [
+    1.0003,
+    0.9259,
+    1.0631
+   ]
+  },
+  "spread": {
+   "people": 21,
+   "two": [
+    0.6693,
+    0.3738,
+    0.8776
+   ],
+   "own": [
+    0.546,
+    0.1975,
+    0.8349
+   ],
+   "big": [
+    0.5313,
+    0.3097,
+    0.668
+   ],
+   "ownBig": [
+    0.4284,
+    0.1839,
+    0.6203
+   ]
+  },
+  "spreadMinusNetwork": [
+   -0.1029,
+   -0.2237,
+   -0.0171
+  ],
+  "shareOfPeople": {
+   "two": {
+    "within080to125": 0.429,
+    "halfToDouble": 0.714
+   },
+   "own": {
+    "within080to125": 0.667,
+    "halfToDouble": 0.905
+   },
+   "big": {
+    "within080to125": 0.524,
+    "halfToDouble": 0.762
+   },
+   "ownBig": {
+    "within080to125": 0.714,
+    "halfToDouble": 0.905
+   }
+  },
+  "brierSkill": {
+   "two": [
+    0.1949,
+    0.1555,
+    0.2251
+   ],
+   "own": [
+    0.2034,
+    0.1798,
+    0.225
+   ],
+   "big": [
+    0.2411,
+    0.1986,
+    0.2731
+   ],
+   "ownBig": [
+    0.2448,
+    0.2176,
+    0.2694
+   ]
+  },
+  "perMethod": {
+   "lineTuned": {
+    "auroc": [
+     0.9457,
+     0.9306,
+     0.9583
+    ],
+    "averagePrecision": [
+     0.3326,
+     0.2911,
+     0.3727
+    ],
+    "medianWarningMinutes": 15.0
+   },
+   "two": {
+    "auroc": [
+     0.946,
+     0.9313,
+     0.9585
+    ],
+    "averagePrecision": [
+     0.3299,
+     0.2868,
+     0.3714
+    ],
+    "medianWarningMinutes": 15.0,
+    "slope": 1.058,
+    "netBenefitPer1000": {
+     "0.05": [
+      12.3061,
+      7.9605,
+      17.128
+     ],
+     "0.1": [
+      8.3796,
+      4.8612,
+      12.2136
+     ],
+     "0.2": [
+      5.1247,
+      2.6891,
+      7.6183
+     ],
+     "0.3": [
+      3.0855,
+      1.4632,
+      4.5794
+     ]
+    }
+   },
+   "own": {
+    "auroc": [
+     0.9482,
+     0.9331,
+     0.961
+    ],
+    "averagePrecision": [
+     0.3317,
+     0.2959,
+     0.3678
+    ],
+    "medianWarningMinutes": 30.0,
+    "slope": 1.034,
+    "netBenefitPer1000": {
+     "0.05": [
+      12.7121,
+      8.7184,
+      17.3783
+     ],
+     "0.1": [
+      9.448,
+      6.4966,
+      12.826
+     ],
+     "0.2": [
+      5.2738,
+      3.2567,
+      7.3496
+     ],
+     "0.3": [
+      2.5264,
+      1.3974,
+      3.8
+     ]
+    }
+   },
+   "big": {
+    "auroc": [
+     0.9597,
+     0.9497,
+     0.9685
+    ],
+    "averagePrecision": [
+     0.3945,
+     0.3487,
+     0.4382
+    ],
+    "medianWarningMinutes": 15.0,
+    "slope": 0.994,
+    "netBenefitPer1000": {
+     "0.05": [
+      13.9911,
+      9.4158,
+      19.2012
+     ],
+     "0.1": [
+      10.5889,
+      6.8041,
+      14.6987
+     ],
+     "0.2": [
+      6.1915,
+      3.5739,
+      8.721
+     ],
+     "0.3": [
+      3.5833,
+      1.8568,
+      5.3583
+     ]
+    }
+   },
+   "ownBig": {
+    "auroc": [
+     0.9606,
+     0.9499,
+     0.9693
+    ],
+    "averagePrecision": [
+     0.3855,
+     0.3416,
+     0.4272
+    ],
+    "medianWarningMinutes": 30.0,
+    "slope": 0.998,
+    "netBenefitPer1000": {
+     "0.05": [
+      14.0509,
+      9.5443,
+      19.2937
+     ],
+     "0.1": [
+      10.8312,
+      7.2097,
+      14.7702
+     ],
+     "0.2": [
+      6.5176,
+      4.3165,
+      8.8387
+     ],
+     "0.3": [
+      3.7111,
+      2.3114,
+      5.2721
+     ]
+    }
+   }
+  }
+ }
+}
