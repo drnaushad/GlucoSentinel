@@ -1,0 +1,9 @@
+{
+ "time": "timestamp",
+ "glucose": "value",
+ "unit": "mg/dL",
+ "only": ["type", "glucose"],
+ "timeFormat": null,
+ "epoch": "s",
+ "note": "389,429 glucose rows against 269,182 readings in the paper: 118,727 rows repeat a reading of the same person at the same time, always with the same value. Without them 270,702 remain, 0.6% more than in the paper. One reading per 5-minute slot is used, so repeats change nothing. Found by counting only, before any low or score was calculated."
+}

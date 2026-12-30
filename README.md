@@ -227,7 +227,7 @@ Integrity: no recording appears in two cohorts; 14 pairs of identifiers inside f
 **Registered test (Stage 4), run once on 27 December 2026: not confirmed.** Plan public at [osf.io/tbpy7](https://osf.io/tbpy7) before any download ([docs/STAGE4_PLAN.md](docs/STAGE4_PLAN.md)). Frozen model: larger network x own record.
 Four open sets not opened before: CTR3 (30 people), OhioT1DM (12), SIESTA (5), PhysioCGM (10); 57 people, 1,358 lows, no one left out. "Confirmed" needed all three tests. Result: `results/stage4.json`, script `scripts/stage4.py`. The file keeps 4 decimals; `results/stage4-digits.json` has the same results unrounded (the gain is 3.346 points, printed as 3.4 before 28 December 2026 by rounding twice). `node scripts/paper-check.js` recomputes every main number of the paper: [docs/PAPER_NUMBERS.md](docs/PAPER_NUMBERS.md). `scripts/who.py` describes the people of each cohort (age, sex, ethnic group, insulin delivery, glucose) as totals only: `results/who.json`.
 
-**Next test (Stage 5), draft, not registered, not run.** Early notice in one data set nobody here has opened (OU-DATASET, 21 people on injections): [docs/STAGE5_PLAN.md](docs/STAGE5_PLAN.md), `scripts/stage5.py selftest|power`, `results/stage5-power.json`.
+**Next test (Stage 5), registered on 30 December 2026 ([osf.io/ksf3q](https://osf.io/ksf3q)), not yet run.** Early notice in one data set nobody here has opened (OU-DATASET, 21 people on injections): [docs/STAGE5_PLAN.md](docs/STAGE5_PLAN.md), `scripts/stage5.py selftest|power`, `results/stage5-power.json`.
 
 | Test | Needed | Result (95% CI) | Verdict |
 |---|---|---|---|
