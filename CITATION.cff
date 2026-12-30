@@ -4,16 +4,16 @@ type: software
 title: "GlucoSentinel: open CGM analytics and low-glucose warning research"
 abstract: >-
   Browser app and analysis code for continuous glucose monitoring: consensus metrics, forecasts with
-  calibrated intervals, and tests of low-glucose warnings in 23 public cohorts, with the registered
-  plans (osf.io/96wap, osf.io/mkwnj, osf.io/tbpy7) and aggregate results. Research prototype, not a
-  medical device. The code is under the MIT license; the trained models are for non-commercial use,
+  calibrated intervals, and tests of low-glucose warnings in 24 public cohorts, with the registered
+  plans (osf.io/96wap, osf.io/mkwnj, osf.io/tbpy7, osf.io/ksf3q) and aggregate results. Research
+  prototype, not a medical device. The code is under the MIT license; the trained models are for non-commercial use,
   as the terms of the training data require. No patient recordings are included.
 authors:
   - family-names: Alam
     given-names: Mohammad Naushad
-version: 1.0.0
-doi: 10.5281/zenodo.25708753
-date-released: 2026-12-28
+version: 1.1.0
+doi: 10.5281/zenodo.25782554
+date-released: 2026-12-30
 license: MIT
 repository-code: https://github.com/drnaushad/GlucoSentinel
 url: https://drnaushad.github.io/GlucoSentinel/

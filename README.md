@@ -406,7 +406,7 @@ Gaps from `artificial-intelligence-in-diabetes_f8662e.pdf` and 2025–26 literat
 | 6 | Retina + CGM multimodal complication risk | Retina is a systemic biomarker (CKD, CVD) | idea |
 
 ## How to cite
-Alam, M. N. (2026). *GlucoSentinel* (version 1.0.0) [computer software]. Zenodo. https://doi.org/10.5281/zenodo.25708753
+Alam, M. N. (2026). *GlucoSentinel* (version 1.1.0) [computer software]. Zenodo. https://doi.org/10.5281/zenodo.25782554
 
 ## Data and licences
 - No patient data is in this repository. Raw recordings stay in `data/`, which git ignores. `results/` holds aggregate results, model scores per record of the public Shanghai dataset (its public record number, no personal details), and trained models.

@@ -23,6 +23,7 @@ test('the About text matches the results and the citation file', () => {
   const root = f => fs.readFileSync(path.join(__dirname, '..', f), 'utf8'), about = between('<div class="about np">', '<details>'), cff = root('CITATION.cff'), g = JSON.parse(root('results/stage4-digits.json')).main.gainOverLine[0];
   assert.ok(about.includes(`${(100 * g).toFixed(1)} percentage points more lows`) && about.includes('not confirmed') && about.includes('No benefit to patients has been shown'));
   assert.ok(about.includes(`doi.org/${cff.match(/^doi: (.+)$/m)[1]}`) && about.includes(`version ${cff.match(/^version: (.+)$/m)[1]}`));
+  for (const [id] of cff.replace(/\n +/g, ' ').matchAll(/osf\.io\/\w+/g)) for (const t of [about, root('app/about.html')]) assert.ok(t.includes(`https://${id}"`), id);
   const n = Object.values(JSON.parse(root('results/who.json')).cohorts); assert.ok(about.includes(`${n.length} data sets with ${n.reduce((t, c) => t + c.people, 0).toLocaleString('en-US')} people`));
 });
 test('the project website shows the numbers of the result files, with their limits', () => {
