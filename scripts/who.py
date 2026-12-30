@@ -2,10 +2,10 @@
 Same people as in the analysis; medians are over people. What the files do not say is null, never guessed.
   python3 -I scripts/who.py selftest
   python3 -I scripts/who.py table results/who.json
-  python3 -I scripts/who.py run data/diadata/work data/confirm data/stage3 data/stage4 results/who.json"""
+  python3 -I scripts/who.py run data/diadata/work data/confirm data/stage3 data/stage4 data/stage5 results/who.json"""
 import sys, os, io, glob, json, zipfile, collections
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); sys.path.insert(0, os.path.join(HERE, 'scripts'))
-import stage4 as Q, numpy as np, pandas as pd, pyarrow.parquet as pq
+import stage4 as Q, stage5 as V, numpy as np, pandas as pd, pyarrow.parquet as pq
 T, C, S = Q.T, Q.C, Q.S
 STAGE1 = ['CITY', 'DDATSHR', 'DLCP3', 'HUPA-UCM', 'PEDAP', 'RBG', 'RT-CGM', 'SENCE', 'SHD', 'ShanghaiT1D', 'WISDM']
 WANT = ['age', 'gender', 'ethnicity', 'cgm_device', 'insulin_delivery_modality']
@@ -43,7 +43,7 @@ def about(f, ids):
     have = [c for c in WANT + ['insulin_delivery_device'] if c in pq.ParquetFile(f).schema_arrow.names]; A = pq.read_table(f, columns=['id', *have]).to_pandas(); A['id'] = A['id'].astype(str); return A.groupby('id').first().reindex(ids).astype(object).to_dict('records')
 
 
-def run(work, conf, st3, st4, out):
+def run(work, conf, st3, st4, st5, out):
     J = {}; C1 = T.load(work)
     for k in STAGE1:
         c = C1[k]; J[k] = row(1, glucose(c['G'], c['P'], c['nP']), [dict(age=x['age'], gender=x['sex'], ethnicity='hispanic' if x['eth'] == 'Hispanic or Latino' else x['race']) for x in c['info']])
@@ -58,7 +58,8 @@ def run(work, conf, st3, st4, out):
     for k in Q.SETS:
         parts = Q.read(k, st4)[0]; c, F = Q.build(parts); z = Q.predict(c, F, froz, own); n = int(z['P'].max()) + 1; ok = np.bincount(z['P'][z['i'][z['use']]], minlength=n) >= T.DAY; ids = kept(parts); assert len(ids) == n
         who = None if k == 'PhysioCGM' else about([x for x in glob.glob(os.path.join(st4, '*.parquet')) if Q.META[k] in os.path.basename(x).lower()][0], ids); J[k] = row(4, glucose(c['G'], c['P'], n)[ok], who and [w for w, a in zip(who, ok) if a])
-    json.dump(dict(status='descriptive', cohorts=J), open(out, 'w'), indent=1); print({s: sum(r['people'] for r in J.values() if r['stage'] == s) for s in (1, 2, 3, 4)}); [print(k, json.dumps(r)) for k, r in J.items()]
+    parts = V.read(st5, json.load(open(os.path.join(HERE, 'results', 'stage5-layout.json'))))[0]; c, F = Q.build(parts); z = Q.predict(c, F, froz, own); J['OU-DATASET'] = row(5, glucose(c['G'], c['P'], c['nP'])[np.bincount(z['P'][z['i'][z['use']]], minlength=c['nP']) >= T.DAY])
+    json.dump(dict(status='descriptive', cohorts=J), open(out, 'w'), indent=1); print({s: sum(r['people'] for r in J.values() if r['stage'] == s) for s in (1, 2, 3, 4, 5)}); [print(k, json.dumps(r)) for k, r in J.items()]
 
 
 TRIAL = dict(CITY='Jan 2018 to Nov 2019, US', DLCP3='Jun 2018 to Apr 2019, US', PEDAP='Apr 2021 to Jul 2022, US', RBG='Mar 2015 to Oct 2016, US', SENCE='Jan 2017 to Jun 2019, US', WISDM='Sep 2017 to Sep 2019, US', Loop='Jan 2019 to Apr 2020, US', IOBP2='Mar 2020 to Jan 2022, US',
@@ -70,7 +71,7 @@ NAME = dict(DLCP3='DCLP3', RBG='REPLACE-BG', ShanghaiT1D='Shanghai (type 1)', Me
 def table(f):
     """The rows as markdown, for the supplement."""
     J = json.load(open(f))['cohorts']; pc = lambda x, n: 'not given' if not x else f"{100 * x['n'] / x['known']:.0f}%" + ('' if x['known'] == n else f" of {x['known']}"); L = ['| Cohort | Study period and countries | People | Age, median (range) | Women | Non-Hispanic White | Insulin delivery | Time below 70 mg/dL | Mean glucose, mg/dL |', '| --- ' * 9 + '|']
-    for st in (1, 2, 3, 4):
+    for st in (1, 2, 3, 4, 5):
         L.append(f'| **Stage {st}** |' + '  |' * 8)
         for k, r in J.items():
             if r['stage'] != st: continue
@@ -85,4 +86,4 @@ def selftest():
     assert white(None) is None and white('Unknown/not reported') is None and row(1, g)['age'] is None and sex('Non-binary') == 'X' and sex(None) is None and sex('nan') is None; print('selftest passed')
 
 
-if __name__ == '__main__': selftest() if sys.argv[1] == 'selftest' else table(sys.argv[2]) if sys.argv[1] == 'table' else run(*sys.argv[2:7])
+if __name__ == '__main__': selftest() if sys.argv[1] == 'selftest' else table(sys.argv[2]) if sys.argv[1] == 'table' else run(*sys.argv[2:8])

@@ -1124,6 +1124,40 @@
     31.4,
     34.8
    ]
+  },
+  "OU-DATASET": {
+   "stage": 5,
+   "people": 21,
+   "days": [
+    38.0,
+    32.0,
+    40.0
+   ],
+   "age": null,
+   "female": null,
+   "whiteNonHispanic": null,
+   "delivery": null,
+   "sensor": null,
+   "below70": [
+    2.27,
+    1.03,
+    4.47
+   ],
+   "below54": [
+    0.48,
+    0.08,
+    0.65
+   ],
+   "mean": [
+    154.0,
+    140.0,
+    175.0
+   ],
+   "cv": [
+    33.2,
+    31.5,
+    35.8
+   ]
   }
  }
 }

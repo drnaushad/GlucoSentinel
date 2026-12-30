@@ -5,18 +5,19 @@ const f = (x, d) => { const s = x.toFixed(d); return (Number(s) === 0 ? s.replac
 const pt = x => f(100 * x, 1), pc = x => f(100 * x, 0) + '%', oe = x => f(x, 2), N = x => x.toLocaleString('en-US');
 const ci = (e, c, g = pt) => `${g(e)} (${g(c[0])} to ${g(c[1])})`, M = (m, g) => ci(m.est, m.ci, g), A = (a, g) => ci(a[0], a.slice(1), g), PI = m => `${pt(m.pi[0])} to ${pt(m.pi[1])}`, neg = m => ({ est: -m.est, ci: [-m.ci[1], -m.ci[0]] });
 const sum = (o, g) => Object.values(o).reduce((t, x) => t + g(x), 0), range = (L, g) => { const s = [...L].sort((a, b) => a - b); return `${g(s[0])} to ${g(s.at(-1))}`; };
-const tr = () => R('transport'), co = () => R('confirmation'), s3 = () => R('stage3').main, s4 = () => R('stage4-digits').main, bm = () => R('benchmark').pooled['all19|day8'].minus, de = () => R('depth-early'), dp = () => R('depth'), rv = () => Object.values(R('review').studies);
+const tr = () => R('transport'), co = () => R('confirmation'), s3 = () => R('stage3').main, s4 = () => R('stage4-digits').main, s5 = () => R('stage5'), u5 = () => R('stage5-checks').unrounded, k5 = () => R('stage5-checks').withoutEachPerson, bm = () => R('benchmark').pooled['all19|day8'].minus, de = () => R('depth-early'), dp = () => R('depth'), rv = () => Object.values(R('review').studies);
 const line = m => bm()[m + '|lineTuned'].caught80.meta, inc = () => tr().pooledCohorts, people = (a, k) => rv().reduce((t, s) => t + Math.round(s[a][k] * s[a].people), 0) / rv().reduce((t, s) => t + s[a].people, 0);
 const week1 = new Set(['AZT1D', 'T1D-UOM', 'BrisT1D', 'MealTime']), wk = q => Object.entries(R('depth-week1')).filter(([k, v]) => q(k, v)).map(([, v]) => v.median);
 
 const known = k => { const L = Object.values(R('who').cohorts).map(c => c[k]).filter(Boolean), n = L.reduce((t, x) => t + x.known, 0); return `${pc(L.reduce((t, x) => t + x.n, 0) / n)} of ${N(n)}`; };
 // [section, what, text as printed in the paper, file, value]
 const rows = [
-  ['Cohorts', 'People in all 23 cohorts', '3,235', 'transport, confirmation, stage3, stage4', () => N(inc().reduce((t, k) => t + tr().flow[k].kept, 0) + sum(co().cohorts, c => c.people) + sum(s3().cohorts, c => c.people) + s4().people)],
+  ['Cohorts', 'People in all 24 cohorts', '3,256', 'transport, confirmation, stage3, stage4, stage5', () => N(inc().reduce((t, k) => t + tr().flow[k].kept, 0) + sum(co().cohorts, c => c.people) + sum(s3().cohorts, c => c.people) + s4().people + s5().people)],
   ['Cohorts', 'Stage 1 people, lows', '1,702; 34,401', 'transport', () => `${N(inc().reduce((t, k) => t + tr().flow[k].kept, 0))}; ${N(inc().reduce((t, k) => t + tr().cohorts[k].events, 0))}`],
   ['Cohorts', 'Stage 2 people, lows', '90; 1,790', 'confirmation', () => `${sum(co().cohorts, c => c.people)}; ${N(sum(co().cohorts, c => c.lows))}`],
   ['Cohorts', 'Stage 3 people, lows', '1,386; 28,426', 'stage3', () => `${N(sum(s3().cohorts, c => c.people))}; ${N(sum(s3().cohorts, c => c.lows))}`],
   ['Cohorts', 'Stage 4 people, lows', '57; 1,358', 'stage4', () => `${s4().people}; ${N(s4().lows)}`],
+  ['Cohorts', 'Stage 5 people, lows', '21; 367', 'stage5', () => `${s5().people}; ${s5().lows}`],
   ['Cohorts', 'Women, where sex is recorded', '52% of 2,670', 'who', () => known('female')],
   ['Cohorts', 'Non-Hispanic White, where recorded', '86% of 2,997', 'who', () => known('whiteNonHispanic')],
   ['Cohorts', 'Age range, 11 development cohorts', '2 to 86', 'who', () => { const L = Object.values(R('who').cohorts).filter(c => c.stage === 1).map(c => c.age.range); return `${Math.min(...L.map(x => x[0]))} to ${Math.max(...L.map(x => x[1]))}`; }],
@@ -51,6 +52,12 @@ const rows = [
   ['Registered test 2', 'People within 0.80 to 1.25, before and after', '40%, 73%', 'review', () => `${pc(people('two', 'within125'))}, ${pc(people('own', 'within125'))}`],
   ['Registered test 2', 'Lows seen when the risk said 60% or more', '44% to 59%', 'review', () => range(rv().map(s => s.own.bands.at(-1).observed), pc)],
   ['Registered test 2', 'Lows that could not be judged', '28%', 'review', () => pc(1 - rv().reduce((t, s) => t + s.lows.afterWeek1, 0) / rv().reduce((t, s) => t + s.lows.all, 0))],
+  ['Registered test 4', 'Gain in lows flagged at least 30 minutes ahead (5 needed: confirmed)', '6.0 (0.4 to 12.9)', 'stage5-checks', () => A(u5().gain)],
+  ['Registered test 4', 'Flagged that early: network with own record, trend alert', '43%, 37%', 'stage5-checks', () => `${pc(u5().flagged.ownBig[0])}, ${pc(u5().flagged.trendEarly[0])}`],
+  ['Registered test 4', 'Network without the own record', '2.4 (−3.2 to 8.8)', 'stage5-checks', () => A(u5().networkAlone)],
+  ['Registered test 4', 'Two readings', '−2.2 (−5.7 to 2.0)', 'stage5-checks', () => A(u5().two)],
+  ['Registered test 4', 'Observed/expected: network with own record, two readings', '1.00 (0.93 to 1.06); 0.80 (0.67 to 0.92)', 'stage5', () => ['ownBig', 'two'].map(k => A(s5().describedOnly.oe[k], oe)).join('; ')],
+  ['Registered test 4', 'Gain with one person left out; versions that would pass', '4.9 to 8.1; 10 of 21', 'stage5-checks', () => `${range(k5().map(v => v[0]), pt)}; ${k5().filter(v => v[0] >= .05 && v[1] > 0).length} of ${k5().length}`],
   ['Early notice', 'Flagged at least 30 minutes ahead: trend alert, network', '34%, 47%', 'depth-early', () => `${pc(de().caught.notice30.trendEarly.meta.est)}, ${pc(de().caught.notice30.ownBig.meta.est)}`],
   ['Early notice', 'Gain, 19 cohorts', '12.5 (11.4 to 13.6)', 'depth-early', () => M(de().minus.notice30.ownBig.meta)],
   ['Early notice', 'Same, expected in a new cohort (95%)', '9.1 to 15.9', 'depth-early', () => PI(de().minus.notice30.ownBig.meta)],
@@ -71,6 +78,7 @@ const rows = [
   ['Controls', 'Model scored on shuffled outcomes, AUROC', '0.50 (0.49 to 0.52)', 'benchmark-shuffle', () => { const s = R('benchmark-shuffle').testedOnShuffled; return ci(s.mean, s.middle95, oe); }],
   ['Controls', 'Models trained on shuffled outcomes, AUROC', '0.51 (0.05 to 0.95)', 'benchmark-shuffle', () => { const s = R('benchmark-shuffle').trainedOnShuffled; return ci(s.mean, s.middle95, oe); }],
   ['Controls', 'Repeated pairs inside cohorts, cohorts, copies between cohorts', '14, 5, 0', 'benchmark-copies', () => { const c = R('benchmark-copies'); return `${sum(c.within, x => x)}, ${Object.keys(c.within).length}, ${c.acrossCohorts}`; }],
+  ['Controls', 'Chance of passing planned for registered test 4', '76%', 'stage5-power', () => pc(R('stage5-power').designs['21 people, 5 weeks'].passes)],
   ['Controls', 'Chance of passing planned for registered test 3', '84%', 'stage4-power', () => pc(R('stage4-power').designs['all four sets'].allThree)],
 ];
 const check = () => rows.map(([section, what, paper, file, get]) => { let now; try { now = get(); } catch (e) { now = 'ERROR ' + e.message; } return { section, what, paper, file, now, ok: now === paper }; });

@@ -14,7 +14,7 @@ test('the unrounded Stage 4 results are the registered ones', () => {
 
 test('the description of the people covers exactly the people analysed', () => {
   const W = R('who.json').cohorts, of = s => Object.values(W).filter(c => c.stage === s).reduce((t, c) => t + c.people, 0), sum = o => Object.values(o).reduce((t, c) => t + c.people, 0);
-  assert.equal(Object.keys(W).length, 23); assert.equal(of(1), 1702); assert.equal(of(2), sum(R('confirmation.json').cohorts)); assert.equal(of(3), sum(R('stage3.json').main.cohorts)); assert.equal(of(4), R('stage4.json').main.people);
+  assert.equal(Object.keys(W).length, 24); assert.equal(of(1), 1702); assert.equal(of(2), sum(R('confirmation.json').cohorts)); assert.equal(of(3), sum(R('stage3.json').main.cohorts)); assert.equal(of(4), R('stage4.json').main.people); assert.equal(of(5), R('stage5.json').people);
   for (const [k, c] of Object.entries({ ...R('confirmation.json').cohorts, ...R('stage3.json').main.cohorts })) assert.equal(W[k].people, c.people, k);
   for (const c of Object.values(W)) for (const x of [c.female, c.whiteNonHispanic]) assert.ok(x === null || (x.known > 0 && x.known <= c.people && x.n <= x.known));
 });

@@ -4,11 +4,12 @@ Made by `node scripts/paper-check.js docs/PAPER_NUMBERS.md`; do not edit by hand
 
 | Part | Number | In the paper | Recomputed | Source in `results/` |
 | --- | --- | --- | --- | --- |
-| Cohorts | People in all 23 cohorts | 3,235 | 3,235 | transport.json, confirmation.json, stage3.json, stage4.json |
+| Cohorts | People in all 24 cohorts | 3,256 | 3,256 | transport.json, confirmation.json, stage3.json, stage4.json, stage5.json |
 | Cohorts | Stage 1 people, lows | 1,702; 34,401 | 1,702; 34,401 | transport.json |
 | Cohorts | Stage 2 people, lows | 90; 1,790 | 90; 1,790 | confirmation.json |
 | Cohorts | Stage 3 people, lows | 1,386; 28,426 | 1,386; 28,426 | stage3.json |
 | Cohorts | Stage 4 people, lows | 57; 1,358 | 57; 1,358 | stage4.json |
+| Cohorts | Stage 5 people, lows | 21; 367 | 21; 367 | stage5.json |
 | Cohorts | Women, where sex is recorded | 52% of 2,670 | 52% of 2,670 | who.json |
 | Cohorts | Non-Hispanic White, where recorded | 86% of 2,997 | 86% of 2,997 | who.json |
 | Cohorts | Age range, 11 development cohorts | 2 to 86 | 2 to 86 | who.json |
@@ -43,6 +44,12 @@ Made by `node scripts/paper-check.js docs/PAPER_NUMBERS.md`; do not edit by hand
 | Registered test 2 | People within 0.80 to 1.25, before and after | 40%, 73% | 40%, 73% | review.json |
 | Registered test 2 | Lows seen when the risk said 60% or more | 44% to 59% | 44% to 59% | review.json |
 | Registered test 2 | Lows that could not be judged | 28% | 28% | review.json |
+| Registered test 4 | Gain in lows flagged at least 30 minutes ahead (5 needed: confirmed) | 6.0 (0.4 to 12.9) | 6.0 (0.4 to 12.9) | stage5-checks.json |
+| Registered test 4 | Flagged that early: network with own record, trend alert | 43%, 37% | 43%, 37% | stage5-checks.json |
+| Registered test 4 | Network without the own record | 2.4 (−3.2 to 8.8) | 2.4 (−3.2 to 8.8) | stage5-checks.json |
+| Registered test 4 | Two readings | −2.2 (−5.7 to 2.0) | −2.2 (−5.7 to 2.0) | stage5-checks.json |
+| Registered test 4 | Observed/expected: network with own record, two readings | 1.00 (0.93 to 1.06); 0.80 (0.67 to 0.92) | 1.00 (0.93 to 1.06); 0.80 (0.67 to 0.92) | stage5.json |
+| Registered test 4 | Gain with one person left out; versions that would pass | 4.9 to 8.1; 10 of 21 | 4.9 to 8.1; 10 of 21 | stage5-checks.json |
 | Early notice | Flagged at least 30 minutes ahead: trend alert, network | 34%, 47% | 34%, 47% | depth-early.json |
 | Early notice | Gain, 19 cohorts | 12.5 (11.4 to 13.6) | 12.5 (11.4 to 13.6) | depth-early.json |
 | Early notice | Same, expected in a new cohort (95%) | 9.1 to 15.9 | 9.1 to 15.9 | depth-early.json |
@@ -63,4 +70,5 @@ Made by `node scripts/paper-check.js docs/PAPER_NUMBERS.md`; do not edit by hand
 | Controls | Model scored on shuffled outcomes, AUROC | 0.50 (0.49 to 0.52) | 0.50 (0.49 to 0.52) | benchmark-shuffle.json |
 | Controls | Models trained on shuffled outcomes, AUROC | 0.51 (0.05 to 0.95) | 0.51 (0.05 to 0.95) | benchmark-shuffle.json |
 | Controls | Repeated pairs inside cohorts, cohorts, copies between cohorts | 14, 5, 0 | 14, 5, 0 | benchmark-copies.json |
+| Controls | Chance of passing planned for registered test 4 | 76% | 76% | stage5-power.json |
 | Controls | Chance of passing planned for registered test 3 | 84% | 84% | stage4-power.json |
