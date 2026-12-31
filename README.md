@@ -8,9 +8,9 @@ forecast **and an honest, calibrated interval**, next to the international-conse
 Research prototype, not a medical device.
 
 ## Open it
-- **Project website** (what we found, for whom, and the limits): https://drnaushad.github.io/GlucoSentinel/about.html
+- **Project website** (what we found, for whom, and the limits): https://drnaushad.github.io/GlucoSentinel/about
 - **In a browser:** https://drnaushad.github.io/GlucoSentinel/. Your files are read in your browser and never uploaded.
-- **As an app on a phone or computer:** open that link and choose “Install” or “Add to Home Screen”. It then opens without internet too; with internet you always get the newest version.
+- **As an app on a phone or computer:** open that link and press “Install” at the top, or on an iPhone “Add to Home Screen” in the Share menu. On a computer it can then open CSV files directly (“Open with”). It then opens without internet too; with internet you always get the newest version.
 - **No terminal:** double-click `GlucoSentinel.html`. One file, works offline on a computer. Rebuild it after any change with `node scripts/bundle.js`.
 - **With live literature search or language models:** `node scripts/server.js`, then http://127.0.0.1:8000.
 

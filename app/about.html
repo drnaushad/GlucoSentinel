@@ -6,8 +6,8 @@
 <title>GlucoSentinel: does a low-glucose alert need AI?</title>
 <meta name="description" content="Low-glucose warnings tested on recordings from 3,256 people with type 1 diabetes. What we found, what it cannot do, and a free app that keeps your files on your device. Research, not a medical device.">
 <meta name="theme-color" content="#113f45">
-<link rel="canonical" href="https://drnaushad.github.io/GlucoSentinel/about.html">
-<meta property="og:type" content="website"><meta property="og:url" content="https://drnaushad.github.io/GlucoSentinel/about.html"><meta property="og:title" content="GlucoSentinel: does a low-glucose alert need AI?">
+<link rel="canonical" href="https://drnaushad.github.io/GlucoSentinel/about">
+<meta property="og:type" content="website"><meta property="og:url" content="https://drnaushad.github.io/GlucoSentinel/about"><meta property="og:title" content="GlucoSentinel: does a low-glucose alert need AI?">
 <meta property="og:description" content="Low-glucose warnings tested on recordings from 3,256 people with type 1 diabetes. Research, not a medical device.">
 <meta property="og:image" content="https://drnaushad.github.io/GlucoSentinel/share.png"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%20512%20512%22%3E%3Crect%20width=%22512%22%20height=%22512%22%20rx=%22112%22%20fill=%22%23113f45%22/%3E%3Cpath%20d=%22M96%20196C150%20100%20216%20118%20254%20190S318%20292%20372%20292%22%20fill=%22none%22%20stroke=%22%23fff%22%20stroke-width=%2238%22%20stroke-linecap=%22round%22/%3E%3Ccircle%20cx=%22384%22%20cy=%22292%22%20r=%2240%22%20fill=%22%23fff%22/%3E%3Cpath%20d=%22M96%20384H416%22%20stroke=%22%23fff%22%20stroke-opacity=%22.6%22%20stroke-width=%2222%22%20stroke-linecap=%22round%22%20stroke-dasharray=%2244%2048%22/%3E%3C/svg%3E">
@@ -21,24 +21,28 @@ nav{display:flex;flex-wrap:wrap;gap:0 22px}nav a{color:inherit;font-weight:650;t
 .band{background:var(--band);color:#fff;padding:52px 0 56px;--mute:rgb(255 255 255/.84);--act:#fff}.band h1{font:800 clamp(38px,6vw,66px)/1.04 var(--f);max-width:17ch}.nw{white-space:nowrap}.band .lead{font-size:clamp(19px,2vw,22px);max-width:54ch;margin:18px 0 24px}
 .btn{display:inline-flex;align-items:center;min-height:50px;padding:0 22px;border-radius:8px;font-weight:700;text-decoration:none;border:1.5px solid var(--act);background:var(--act);color:var(--bg)}.band .btn{color:#152022}.btn.two{background:transparent;color:var(--act)}.btns{display:flex;flex-wrap:wrap;gap:12px}
 :is(a,summary):focus-visible{outline:3px solid var(--act);outline-offset:3px}
-.arms{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 48px;margin-top:44px;padding-top:26px;border-top:1px solid rgb(255 255 255/.3)}.arm p{margin:0}.arm .n{display:block;font:800 60px/1 var(--f);font-variant-numeric:tabular-nums}
+.intro{display:grid;grid-template-columns:minmax(0,1fr) 264px;gap:48px}.intro>div{padding-bottom:44px}.phone{align-self:end;width:264px;height:440px;object-fit:cover;object-position:top;border:8px solid #0a2529;border-bottom:0;border-radius:34px 34px 0 0;background:#fff}
+.arms{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 48px;padding-top:26px;border-top:1px solid rgb(255 255 255/.3)}.arm p{margin:0}.arm .n{display:block;font:800 60px/1 var(--f);font-variant-numeric:tabular-nums}
 .dots{display:grid;grid-template-columns:repeat(20,1fr);gap:5px;margin:16px 0 12px}.dots i{aspect-ratio:1;border-radius:50%;background:#fff}.dots i.m{background:none;border:1.5px solid rgb(255 255 255/.5)}
 section{padding-top:60px}.f{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr) 190px;gap:6px 36px;padding:22px 0;border-top:1px solid var(--line);align-items:start}.f p{margin:0}.f:first-of-type{margin-top:22px}.st{font-weight:700;font-size:15px}
-.use{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:26px 44px;margin-top:22px}.use ul,.lim{padding-left:20px;margin:8px 0}li{margin:7px 0}
+.use{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:26px 44px;margin-top:22px}.use :is(ul,ol),.lim{padding-left:20px;margin:8px 0}li{margin:7px 0}
 figure{margin:34px 0 0}figure img{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:12px}figcaption{font-size:15px;color:var(--mute);margin-top:8px}
 .lim{columns:2;column-gap:48px;max-width:none}.lim li{break-inside:avoid}.stop{background:var(--soft);border-radius:12px;padding:20px 24px;margin-top:20px}.stop p{max-width:80ch}
 footer{margin-top:64px;padding-bottom:44px}footer p{border-top:1px solid var(--line);padding-top:22px;max-width:none}
+@media(max-width:920px){.intro{grid-template-columns:minmax(0,1fr)}.phone{display:none}}
 @media(max-width:800px){.arms{grid-template-columns:minmax(0,1fr);gap:30px}.arm{max-width:440px}.f{grid-template-columns:minmax(0,1fr)}.lim{columns:1}.band{padding:36px 0 40px}section{padding-top:46px}nav{gap:0 18px;font-size:16px}h2{font-size:28px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
-<header class="wrap"><span class="brand"><svg class="logo" viewBox="0 0 512 512" aria-hidden="true"><rect width="512" height="512" rx="112" fill="#113f45"/><path d="M96 196C150 100 216 118 254 190S318 292 372 292" fill="none" stroke="#fff" stroke-width="38" stroke-linecap="round"/><circle cx="384" cy="292" r="40" fill="#fff"/><path d="M96 384H416" stroke="#fff" stroke-opacity=".6" stroke-width="22" stroke-linecap="round" stroke-dasharray="44 48"/></svg>GlucoSentinel</span><nav aria-label="On this page"><a href="#results">Results</a><a href="#use">Uses</a><a href="#limits">Limits</a><a href="#check">Check our work</a></nav></header>
+<header class="wrap"><span class="brand"><svg class="logo" viewBox="0 0 512 512" aria-hidden="true"><rect width="512" height="512" rx="112" fill="#113f45"/><path d="M96 196C150 100 216 118 254 190S318 292 372 292" fill="none" stroke="#fff" stroke-width="38" stroke-linecap="round"/><circle cx="384" cy="292" r="40" fill="#fff"/><path d="M96 384H416" stroke="#fff" stroke-opacity=".6" stroke-width="22" stroke-linecap="round" stroke-dasharray="44 48"/></svg>GlucoSentinel</span><nav aria-label="On this page"><a href="#results">Results</a><a href="#use">Uses</a><a href="#get">Get the app</a><a href="#limits">Limits</a><a href="#check">Check our work</a></nav></header>
 <main>
 <div class="band"><div class="wrap">
+  <div class="intro"><div>
   <h1>Does a <span class="nw">low-glucose</span> alert need AI?</h1>
   <p class="lead">We tested warnings on recordings from 3,256 people with type 1 diabetes. A simple alert that follows the glucose trend did most of the work.</p>
   <div class="btns"><a class="btn" href="./">Open the free app</a><a class="btn two" href="#results">See the results</a></div>
+  </div><img class="phone" src="app-phone.webp" width="780" height="1560" alt="The app on a phone, showing a 30-minute forecast made from invented demo data."></div>
   <div class="arms" role="group" aria-label="Lows caught out of 100, at the same number of false alerts">
     <div class="arm"><p><b class="n">65</b> of 100 lows caught by a fixed alarm</p><div class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i></div><p class="small mute">Alerts when glucose falls below 80 mg/dL.</p></div>
     <div class="arm"><p><b class="n">82</b> caught by a trend alert</p><div class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i></div><p class="small mute">Continues the last change for 10 minutes. No AI.</p></div>
@@ -62,7 +66,16 @@ footer{margin-top:64px;padding-bottom:44px}footer p{border-top:1px solid var(--l
     <div><h3>If you build or review AI</h3><ul><li><a href="./#research">Test your own low warning</a> against a trend alert, at equal false alerts.</li><li>Read what trials found, quoted word for word.</li></ul></div>
   </div>
   <p><b>Your files stay on your device.</b> The app reads them in your browser and does not upload them. There is no account and no cost.</p>
-  <figure><img src="app-view.webp" width="1366" height="560" loading="lazy" alt="The app’s patient page: a 30-minute forecast next to a chart of the last six hours of glucose."><figcaption>The app with invented demo data, not a real person.</figcaption></figure>
+  <figure><img src="app-view.webp" width="1366" height="768" loading="lazy" alt="The app’s patient page: a 30-minute forecast next to a chart of the last six hours of glucose."><figcaption>The app with invented demo data, not a real person.</figcaption></figure>
+</section>
+
+<section id="get" class="wrap"><h2>Put it on your phone or computer</h2>
+  <p>It then has its own icon and window, and opens without internet. There is no app store and no account.</p>
+  <div class="use">
+    <div><h3>iPhone or iPad</h3><ol><li>Open <a href="./">the app</a> in Safari.</li><li>Press Share.</li><li>Choose “Add to Home Screen”.</li></ol></div>
+    <div><h3>Android phone</h3><ol><li>Open <a href="./">the app</a> in Chrome.</li><li>Press “Install” at the top, or in the browser’s menu.</li></ol></div>
+    <div><h3>Windows, Mac or Linux</h3><ol><li>Open <a href="./">the app</a> in Chrome or Edge.</li><li>Press “Install” at the top.</li><li>To open a sensor file, right-click it and choose GlucoSentinel under “Open with”, or drop it on the page.</li></ol></div>
+  </div>
 </section>
 
 <section id="limits" class="wrap"><h2>What it cannot do</h2>

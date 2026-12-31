@@ -27,7 +27,7 @@ h1{font:800 24px/1 var(--f);margin:0}h2{font:750 27px/1.15 var(--f);margin:0 0 6
 .nw{white-space:nowrap}.pass{color:var(--ok);font-weight:700}.fail{color:var(--low);font-weight:700}.st{font-weight:700;white-space:nowrap}.po{display:none}
 /* header: the open tab is part of the band below it */
 header .proto{margin:0;padding:8px 0;max-width:none}
-.top{display:flex;gap:8px 28px;align-items:flex-end}.top h1{padding-bottom:9px}.top select{margin:0 0 8px auto}
+.top{display:flex;gap:8px 28px;align-items:flex-end}.top h1{padding-bottom:9px}.top select{margin:0 0 8px}.top nav{margin-right:auto}#instop{margin-bottom:8px}body:has(#v-check:not([hidden])) #unit{display:none} /* that view has its own unit, next to the numbers */
 nav{display:flex;gap:4px}nav a{font-weight:650;text-decoration:none;padding:0 18px;min-height:50px;display:flex;align-items:center;border-radius:10px 10px 0 0;white-space:nowrap}nav a:hover{background:var(--soft)}nav a[aria-current]{background:var(--band);color:#fff}
 .band{background:var(--band);color:#fff;margin-inline:calc(50% - 50vw);padding:22px max(20px,calc(50vw - 600px)) 34px;--ink:#fff;--mute:rgb(255 255 255/.84);--line:rgb(255 255 255/.3);--edge:rgb(255 255 255/.6);--act:#fff;--soft:rgb(255 255 255/.12)}
 .band h2{font-size:clamp(30px,4vw,42px);line-height:1.08}
@@ -83,11 +83,13 @@ table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}th,t
 #lsmap button[aria-pressed=true]{outline:3px solid var(--ink);outline-offset:-3px}#lsmap{min-width:560px}#lslist{list-style:none;padding:0;margin:0}#lslist li{padding:12px 0;border-top:1px solid var(--line)}#lslist p{margin:2px 0}#ask th:first-child{width:36%}
 .llm{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px;margin-top:14px}pre{overflow-x:auto;background:var(--soft);padding:12px;border-radius:8px}.card pre{white-space:pre-wrap;background:none;padding:0;font:16px/1.5 var(--f)}mark{background:color-mix(in srgb,var(--low) 25%,transparent);color:inherit;outline:1px solid var(--low)}.tag{display:inline-block;font-weight:700;font-size:14px;padding:2px 9px;margin:4px 6px 4px 0;border:1.5px solid currentColor;border-radius:6px}
 @media(max-width:860px){.hero,.ckgrid{grid-template-columns:minmax(0,1fr);gap:20px}#chart{height:240px}}
-@media(max-width:760px){.top{flex-wrap:wrap;gap:0}.top h1{padding:10px 0}.top select{margin-bottom:6px}nav{order:3;width:100%;gap:2px}nav a{flex:1 1 auto;justify-content:center;padding:0 5px;font-size:15px;letter-spacing:-.01em}.band{padding-bottom:26px}section{padding:28px 0}h2{font-size:24px}
+@media(max-width:760px){.top{flex-wrap:wrap;gap:0}.top h1{padding:10px 0;margin-right:auto}.top nav{margin:0}.top select,#instop{margin:0 0 6px 8px}nav{order:3;width:100%;gap:2px}nav a{flex:1 1 auto;justify-content:center;padding:0 5px;font-size:15px;letter-spacing:-.01em}.band{padding-bottom:26px}section{padding:28px 0}h2{font-size:24px}
 #list li{grid-template-columns:26px minmax(0,1fr) auto}#list .why,#list .mini{grid-column:2/-1}#list button{grid-column:3;grid-row:1}}
 @media screen and (max-width:640px){body{font-size:16px}.row{grid-template-columns:14px minmax(0,1fr) 58px 62px}.row .g{display:none}.ev{grid-template-columns:minmax(0,1fr)}.band .bar .file,.band .bar button,.bar select{flex:1 1 auto;justify-content:center}.hd .bar,.hd h2{width:100%}#rtabs{display:grid;grid-template-columns:1fr 1fr}#rtabs button{justify-content:center;font-size:15px;padding:6px 10px}.sec>summary{flex-wrap:wrap}.sec>summary h2{flex:1}.sec>summary span{flex-basis:100%;padding-left:25px}
 .cards thead{display:none}.cards tr{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}.cards td{border:0;padding:0}.cards td:first-child,.cards td.w{flex-basis:100%}
 .res td,.res th{padding-right:8px;font-size:14px}#warngrid td,#warngrid th{padding:7px 4px;font-size:13px}.fr{grid-template-columns:minmax(0,1fr) auto;gap:0 10px;padding:4px 0}.fr .t{grid-column:1/-1;grid-row:2}.fr.ax .t{grid-row:auto}}
+@media screen and (max-width:480px){.top:has(#instop:not([hidden])) :is(#unit,#instop){padding:0 5px;font-size:14px;margin-left:6px}.top:has(#instop:not([hidden])) h1{font-size:18px;gap:7px}}
+@media screen and (max-width:389px){.top:has(#instop:not([hidden])) .logo{display:none}}
 @media screen and (max-width:380px){nav{display:grid;grid-template-columns:1fr 1fr;padding-bottom:8px}nav a{border-radius:10px;min-height:44px}} /* four names do not fit one row */
 @media print{@page{size:A4;margin:12mm}:root{color-scheme:light}body{font-size:12px}.np,nav,.top select,footer details,footer .mute,.bar,#v-patient>*:not(#sheet),#v-check>*:not(.ckgrid),.ckgrid>*:not(#card),#list button{display:none!important}.po{display:block}.wrap{max-width:none;padding:0}
 .band{background:none;color:#111;margin:0;padding:0;--ink:#111;--mute:#555;--line:#ddd}.band h2,h2{font-size:18px;margin-top:6px}.small,th,.row .g,.sec>summary span{font-size:11px}section{border:0;padding:8px 0}.two{grid-template-columns:1fr 1fr;gap:20px}#agp{height:auto}.figs{grid-template-columns:repeat(6,1fr);gap:8px;margin-top:8px}.figs strong{font-size:17px}.row{padding:3px 0;grid-template-columns:12px minmax(0,1fr) 44px 74px 50px}td,th{padding:5px 8px 5px 0}.stack{height:26px;margin:6px 0}.stack span{font-size:11px}.seg button{min-height:0;padding:3px 7px;font-size:11px}h1{padding:0!important;font-size:15px}
@@ -97,9 +99,9 @@ table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}th,t
 </head>
 <body>
 <header class="wrap">
-  <p class="proto small mute np">Research prototype, not a medical device. Files are read in this browser and never uploaded. <a href="https://drnaushad.github.io/GlucoSentinel/about.html" target="_blank" rel="noopener">About</a></p>
+  <p class="proto small mute np">Research prototype, not a medical device. Files are read in this browser and never uploaded. <a href="https://drnaushad.github.io/GlucoSentinel/about" target="_blank" rel="noopener">About</a></p>
   <div class="top"><h1><svg class="logo np" viewBox="0 0 512 512" aria-hidden="true"><rect width="512" height="512" rx="112" fill="#113f45"/><path d="M96 196C150 100 216 118 254 190S318 292 372 292" fill="none" stroke="#fff" stroke-width="38" stroke-linecap="round"/><circle cx="384" cy="292" r="40" fill="#fff"/><path d="M96 384H416" stroke="#fff" stroke-opacity=".6" stroke-width="22" stroke-linecap="round" stroke-dasharray="44 48"/></svg>GlucoSentinel</h1>
-  <nav aria-label="Views"><a href="#patient">One patient</a><a href="#clinic">My clinic</a><a href="#check">Quick check</a><a href="#research">Evidence</a></nav><select id="unit" class="np" aria-label="Glucose unit"><option value="mg">mg/dL</option><option value="mmol">mmol/L</option></select></div>
+  <nav aria-label="Views"><a href="#patient">One patient</a><a href="#clinic">My clinic</a><a href="#check">Quick check</a><a href="#research">Evidence</a></nav><button id="instop" type="button" class="np" hidden>Install</button><select id="unit" class="np" aria-label="Glucose unit"><option value="mg">mg/dL</option><option value="mmol">mmol/L</option></select></div>
 </header>
 
 <main class="wrap">
@@ -442,7 +444,7 @@ table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}th,t
   <p><b>Research prototype, not a medical device.</b> Do not use it to make treatment decisions. Forecasts are not validated for clinical use. A low-glucose alert here does not replace a CGM's own alarms or a fingerstick check.</p>
   <p class="mute">Data stays in this browser: files are read locally and never uploaded. Demo data is synthetic, generated by a seeded simulator.</p>
   <div class="about np">
-    <div><h2>About</h2><p>GlucoSentinel reads glucose sensor records, tests low-glucose warnings and shows the research behind them. Made by Mohammad Naushad Alam as open research. <a href="https://drnaushad.github.io/GlucoSentinel/about.html" target="_blank" rel="noopener">Project website</a></p></div>
+    <div><h2>About</h2><p>GlucoSentinel reads glucose sensor records, tests low-glucose warnings and shows the research behind them. Made by Mohammad Naushad Alam as open research. <a href="https://drnaushad.github.io/GlucoSentinel/about" target="_blank" rel="noopener">Project website</a></p></div>
     <div><h2>What the study found</h2><p>Warnings were tested in 24 data sets with 3,256 people. In one registered test the best model caught 3.3 percentage points more lows than a simple trend alert. The plan asked for 5, so it was not confirmed. In the latest one, with 21 people, it flagged 6.0 points more lows at least 30 minutes ahead (0.4 to 12.9). That passed, but only narrowly. No benefit to patients has been shown.</p></div>
     <div><h2>Check or cite</h2><p>Alam MN. GlucoSentinel, version 1.1.0. Zenodo, 2026. <a href="https://doi.org/10.5281/zenodo.25782554" target="_blank" rel="noopener">doi:10.5281/zenodo.25782554</a></p><p>Registered plans: <a href="https://osf.io/96wap" target="_blank" rel="noopener">test 1</a>, <a href="https://osf.io/mkwnj" target="_blank" rel="noopener">test 2</a>, <a href="https://osf.io/tbpy7" target="_blank" rel="noopener">test 3</a>, <a href="https://osf.io/ksf3q" target="_blank" rel="noopener">test 4</a></p></div>
     <div><h2>Code and problems</h2><p><a href="https://github.com/drnaushad/GlucoSentinel" target="_blank" rel="noopener">Source code</a> (MIT license; the trained models are for non-commercial use). <a href="https://github.com/drnaushad/GlucoSentinel/issues" target="_blank" rel="noopener">Report a problem</a>, but never post patient data there.</p></div>
@@ -2384,6 +2386,12 @@ intervention on the outcome. Prefer results or conclusions over background. If t
   function view() { const h = location.hash.slice(1), v = VIEWS.includes(h) ? h : 'patient'; for (const x of VIEWS) $('v-' + x).hidden = x !== v; for (const a of document.querySelectorAll('nav a')) a.hash === '#' + v ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'); }
   addEventListener('hashchange', () => { view(); scrollTo(0, 0); });
   view(); demoClinic();
+  // a file dropped on the page, or opened with the installed app, goes the same way as a chosen one; several files go to the clinic list
+  const take = F => { if (!F.length) return; if (F.length > 1) location.hash = '#clinic'; const el = $(F.length > 1 || !$('v-clinic').hidden ? 'clinicfiles' : 'file'), T = new DataTransfer(); if (el.id === 'file') location.hash = '#patient'; for (const f of F) T.items.add(f); el.files = T.files; el.dispatchEvent(new Event('change')); };
+  const drops = e => [...e.dataTransfer?.types || []].includes('Files');
+  addEventListener('dragover', e => { if (drops(e)) e.preventDefault(); });
+  addEventListener('drop', e => { if (!drops(e)) return; e.preventDefault(); if ($('v-research').hidden) take([...e.dataTransfer.files]); });
+  if (window.launchQueue) launchQueue.setConsumer(async p => { const h = p.targetURL && new URL(p.targetURL).hash; if (h) location.hash = h; take(await Promise.all((p.files || []).map(f => f.getFile()))); });
 
   $('demo').addEventListener('click', demo);
   $('horizon').addEventListener('change', run);
@@ -2420,11 +2428,11 @@ intervention on the outcome. Prefer results or conclusions over background. If t
 // installable and offline on the public web link only: a local copy, or the page inside Claude, asks for nothing
 if (location.protocol === 'https:' && 'serviceWorker' in navigator && !window.claude) {
   for (const [rel, href] of [['manifest', 'manifest.json'], ['apple-touch-icon', 'icon-192.png']]) document.head.append(Object.assign(document.createElement('link'), { rel, href }));
-  const box = document.getElementById('install'), go = document.getElementById('installgo'), how = document.getElementById('installhow'); let ask = null;
+  const box = document.getElementById('install'), bar = document.getElementById('instop'), go = document.getElementById('installgo'), how = document.getElementById('installhow'); let ask = null;
   navigator.serviceWorker.register('sw.js').then(() => { box.hidden = matchMedia('(display-mode: standalone)').matches; }, () => {});
-  addEventListener('beforeinstallprompt', e => { e.preventDefault(); ask = e; go.hidden = false; how.hidden = true; });
-  addEventListener('appinstalled', () => { box.hidden = true; });
-  go.addEventListener('click', () => { ask?.prompt(); ask = null; go.hidden = true; how.hidden = false; });
+  addEventListener('beforeinstallprompt', e => { e.preventDefault(); ask = e; bar.hidden = go.hidden = false; how.hidden = true; });
+  addEventListener('appinstalled', () => { box.hidden = bar.hidden = true; });
+  for (const b of [go, bar]) b.addEventListener('click', () => { ask?.prompt(); ask = null; bar.hidden = go.hidden = true; how.hidden = false; });
 }
 </script>
 </body>

@@ -18,6 +18,11 @@ test('installs as an app on the web link only, and the offline copy holds every 
   for (const i of M.icons) { const b = fs.readFileSync(app(i.src)); assert.equal(`${b.readUInt32BE(16)}x${b.readUInt32BE(20)}`, i.sizes); }
   assert.ok(html.includes("if (location.protocol === 'https:' && 'serviceWorker' in navigator && !window.claude) {")); assert.equal(html.split('serviceWorker.register').length, 2);
   assert.ok(!/<link[^>]+rel="?manifest/.test(html)); // a local copy asks for nothing
+  for (const s of M.screenshots) { const b = fs.readFileSync(app(s.src)), [w, h] = [26, 28].map(i => b.readUInt16LE(i) & 0x3fff); assert.equal(`${w}x${h}`, s.sizes); assert.ok(Math.max(w, h) / Math.min(w, h) <= 2.3); } // Chrome's limit
+  for (const s of M.shortcuts) assert.ok(html.includes(`id="v-${s.url.slice(3)}"`), s.url);
+});
+test('a dropped or opened file goes through the normal checks, and several files are never cut to one', () => {
+  assert.ok(html.includes("el.files = T.files; el.dispatchEvent(new Event('change'))") && html.includes("if (F.length > 1) location.hash = '#clinic'"));
 });
 test('the About text matches the results and the citation file', () => {
   const root = f => fs.readFileSync(path.join(__dirname, '..', f), 'utf8'), about = between('<div class="about np">', '<details>'), cff = root('CITATION.cff'), g = JSON.parse(root('results/stage4-digits.json')).main.gainOverLine[0];
